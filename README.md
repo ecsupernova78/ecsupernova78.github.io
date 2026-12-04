@@ -35,7 +35,7 @@ node scripts/build.mjs
 
 - `name`, `nativeName`, `role`, `department`, `institution`: 이름과 현재 소속
 - `introduction`, `about`: 소개. HTML을 넣지 않는 일반 텍스트입니다.
-- `research`: 연구 관심사. 각 항목은 `title`, `description`, `links`를 가집니다.
+- `research`: 연구 프로젝트와 관측 주제. `title`, `focus`, `description`, `details`(추가 문단), `links`를 사용합니다. `relatedTalks`에는 `talks[].id`를 적으면 발표 페이지의 해당 항목으로 연결됩니다.
 - `publications`, `talks`: 확인된 논문과 발표를 추가하면 메뉴와 본문에 자동으로 나타납니다. 빈 목록은 표시하지 않습니다.
 - `profiles`: Google Scholar, ORCID, NASA ADS, GitHub 주소. 없는 링크는 숨깁니다.
 - `email`: 홈페이지에 공개할 이메일
@@ -45,13 +45,15 @@ node scripts/build.mjs
 - `teaching`, `training`, `service`, `languages`, `books`: 조교 활동, 학교·워크숍 참여, 학술·편집 활동, 언어, 저서 이력
 - `conferenceContributions`: 공동저자 학회 실적. 발표자가 확인된 항목은 별도로 표시하며 학술지 논문과 구분합니다.
 - `talks[].status`: `Scheduled`를 사용하면 예정 발표임을 표시합니다. 날짜가 지났다는 이유로 발표 완료로 자동 변경하지 않습니다.
+- `talks[].id`: 다른 페이지에서 특정 발표를 가리킬 때 사용하는 고유 영문 ID. 한 번 공개한 ID는 유지합니다.
+- `academicActivities`: 발표 실적과 별도로 기록하는 회의·연구실 학술 활동 참여. 연구 방문과 현장 측정은 `experience`, 학교는 `training`에서 관리합니다.
 - `site.updated`: 확인된 내용을 수정한 날짜
 
 항목 작성 예시는 [content/EXAMPLES.md](content/EXAMPLES.md)에 있습니다. 실제 논문·학위·실적 대신 예시를 공개하지 마세요.
 
 ## 공개용 PDF 갱신
 
-PDF는 같은 `content/profile.json`에서 생성합니다. ReportLab이 설치된 Python으로 `scripts/build-cv.py`를 실행하면 `output/pdf/eunchan-lee-cv.pdf`와 배포 자산 `assets/documents/eunchan-lee-cv.pdf`가 함께 갱신됩니다. Windows의 맑은 고딕 글꼴을 기본으로 사용하며 다른 글꼴 디렉터리는 `--font-dir`로 지정합니다. 생성 후 모든 페이지를 렌더링하고 확인합니다.
+PDF는 같은 `content/profile.json`에서 생성합니다. ReportLab이 설치된 Python으로 `scripts/build-cv.py`를 실행하면 `output/pdf/eunchan-lee-cv.pdf`와 배포 자산 `assets/documents/eunchan-lee-cv.pdf`가 함께 갱신됩니다. 원본 CV처럼 US Letter, 가운데 이름, 흑백 세리프 글꼴, 구분선, 우측 날짜를 사용합니다. Windows의 Times New Roman·바탕·맑은 고딕 Bold를 PDF에 포함하며 다른 글꼴 디렉터리는 `--font-dir`로 지정합니다. 생성 후 모든 페이지를 렌더링하고 확인합니다.
 
 Python 도구는 편집할 때만 필요합니다. GitHub Actions는 저장소에 포함된 PDF를 정적 파일로 배포합니다.
 

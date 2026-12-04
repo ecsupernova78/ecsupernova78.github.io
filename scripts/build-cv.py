@@ -1,212 +1,223 @@
-"""Build the public CV from the same verified data as the website.
-
-Run with the bundled Python (ReportLab installed). The site itself stays buildless
-and dependency-free; the generated PDF is committed as a normal website asset.
-"""
-
+"""Generate the public CV in the original centered, ruled, serif format."""
 import argparse
 from datetime import date
 import json
 from pathlib import Path
+import re
 from shutil import copyfile
 from xml.sax.saxutils import escape
-
 from reportlab.lib import colors
-from reportlab.lib.enums import TA_LEFT
-from reportlab.lib.pagesizes import A4
+from reportlab.lib.enums import TA_CENTER, TA_RIGHT
+from reportlab.lib.pagesizes import letter
 from reportlab.lib.styles import ParagraphStyle
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.pdfgen import canvas
-from reportlab.platypus import (
-    SimpleDocTemplate, Paragraph, Spacer, PageBreak, KeepTogether,
-)
+from reportlab.platypus import BaseDocTemplate, PageTemplate, Frame, Paragraph, Spacer, KeepTogether, Table, TableStyle, Flowable, Indenter
 
 ROOT = Path(__file__).resolve().parent.parent
-INK = colors.HexColor('#263238')
-MUTED = colors.HexColor('#596365')
-ACCENT = colors.HexColor('#315b54')
-RULE = colors.HexColor('#cbd4cf')
-
+PAGE_WIDTH, PAGE_HEIGHT = letter
+MARGIN, INDENT = 54, 16
+ENTRY_WIDTH = PAGE_WIDTH - 2 * MARGIN - INDENT
+CJK = re.compile(r'[\u1100-\u11ff\u2e80-\u9fff\uac00-\ud7af]+')
 
 def clean(value):
     return str(value or '').translate(str.maketrans({'–': '-', '—': '-', '‑': '-', '\u00a0': ' '}))
 
-
 def text(value):
-    return escape(clean(value))
+    return CJK.sub(lambda m: f'<font name="Korean">{m.group(0)}</font>', escape(clean(value)))
 
+def short_date(value):
+    value = clean(value)
+    months = {'January':'Jan.', 'February':'Feb.', 'March':'Mar.', 'April':'Apr.', 'June':'Jun.', 'July':'Jul.', 'August':'Aug.', 'September':'Sep.', 'October':'Oct.', 'November':'Nov.', 'December':'Dec.'}
+    for month, short in months.items():
+        value = value.replace(month, short)
+    return value.replace('present', 'Present')
+
+class RuledHeading(Flowable):
+    keepWithNext = True
+    def __init__(self, label):
+        super().__init__()
+        self.label = label.upper()
+        self.spaceBefore, self.spaceAfter = 11, 5
+    def wrap(self, width, height):
+        self.width, self.height = width, 18
+        return self.width, self.height
+    def draw(self):
+        self.canv.setFillColor(colors.black)
+        self.canv.setFont('SerifBold', 11.3)
+        self.canv.drawString(-INDENT, 6, self.label)
+        self.canv.setStrokeColor(colors.black)
+        self.canv.setLineWidth(.45)
+        self.canv.line(-INDENT, 1, self.width, 1)
 
 class NumberedCanvas(canvas.Canvas):
     updated_label = ''
-
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         self.saved = []
-
     def showPage(self):
         self.saved.append(dict(self.__dict__))
         self._startPage()
-
     def save(self):
         total = len(self.saved)
         for state in self.saved:
             self.__dict__.update(state)
-            self.setStrokeColor(RULE)
-            self.setLineWidth(0.4)
-            self.line(44, 36, A4[0] - 44, 36)
-            self.setFont('Body', 8)
-            self.setFillColor(MUTED)
-            self.drawString(44, 23, f'Eunchan Lee  |  Curriculum vitae  |  {self.updated_label}')
-            self.drawRightString(A4[0] - 44, 23, f'{self._pageNumber} / {total}')
+            self.setFont('Serif', 8)
+            self.setFillColor(colors.HexColor('#555555'))
+            self.drawString(MARGIN, 22, f'Eunchan Lee | Updated {self.updated_label}')
+            self.drawRightString(PAGE_WIDTH-MARGIN, 22, f'{self._pageNumber} / {total}')
             canvas.Canvas.showPage(self)
         canvas.Canvas.save(self)
-
 
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--font-dir', default='C:/Windows/Fonts')
-    args = parser.parse_args()
-    font_dir = Path(args.font_dir)
-    pdfmetrics.registerFont(TTFont('Body', str(font_dir / 'malgun.ttf')))
-    pdfmetrics.registerFont(TTFont('BodyBold', str(font_dir / 'malgunbd.ttf')))
-    pdfmetrics.registerFontFamily('Body', normal='Body', bold='BodyBold', italic='Body', boldItalic='BodyBold')
-
-    p = json.loads((ROOT / 'content/profile.json').read_text(encoding='utf-8'))
-    updated_label = date.fromisoformat(p['site']['updated']).strftime('%B %Y')
-    NumberedCanvas.updated_label = updated_label
-    out = ROOT / 'output/pdf/eunchan-lee-cv.pdf'
-    asset = (ROOT / p['cv']['url']).resolve()
-    if not asset.is_relative_to(ROOT / 'assets/documents') or asset.suffix != '.pdf':
+    font_dir = Path(parser.parse_args().font_dir)
+    for name, file in [('Serif','times.ttf'), ('SerifBold','timesbd.ttf'), ('SerifItalic','timesi.ttf'), ('SerifBoldItalic','timesbi.ttf'), ('Korean','batang.ttc'), ('KoreanBold','malgunbd.ttf')]:
+        pdfmetrics.registerFont(TTFont(name, str(font_dir/file)))
+    pdfmetrics.registerFontFamily('Serif', normal='Serif', bold='SerifBold', italic='SerifItalic', boldItalic='SerifBoldItalic')
+    pdfmetrics.registerFontFamily('Korean', normal='Korean', bold='KoreanBold', italic='Korean', boldItalic='KoreanBold')
+    p = json.loads((ROOT/'content/profile.json').read_text(encoding='utf-8'))
+    updated = date.fromisoformat(p['site']['updated']).strftime('%B %Y')
+    NumberedCanvas.updated_label = updated
+    output = ROOT/'output/pdf/eunchan-lee-cv.pdf'
+    asset = (ROOT/p['cv']['url']).resolve()
+    if not asset.is_relative_to(ROOT/'assets/documents') or asset.suffix != '.pdf':
         raise ValueError('CV destination must be a PDF inside assets/documents/.')
-    out.parent.mkdir(parents=True, exist_ok=True)
+    output.parent.mkdir(parents=True, exist_ok=True)
     asset.parent.mkdir(parents=True, exist_ok=True)
-
+    body = ParagraphStyle('Body', fontName='Serif', fontSize=10.5, leading=12.7, textColor=colors.black)
     styles = {
-        'name': ParagraphStyle('name', fontName='Times-Roman', fontSize=24, leading=28, textColor=INK, spaceAfter=4),
-        'body': ParagraphStyle('body', fontName='Body', fontSize=9.5, leading=13.2, textColor=INK, alignment=TA_LEFT),
-        'meta': ParagraphStyle('meta', fontName='Body', fontSize=8.4, leading=11.6, textColor=MUTED),
-        'title': ParagraphStyle('title', fontName='BodyBold', fontSize=9.5, leading=13.2, textColor=INK),
-        'section': ParagraphStyle('section', fontName='BodyBold', fontSize=11, leading=15, textColor=ACCENT, spaceBefore=10, spaceAfter=7, keepWithNext=True),
-        'page-title': ParagraphStyle('page-title', fontName='Times-Roman', fontSize=20, leading=24, textColor=INK, spaceAfter=12, keepWithNext=True),
+        'body': body,
+        'name': ParagraphStyle('Name', parent=body, fontName='SerifBold', fontSize=21, leading=26, alignment=TA_CENTER, spaceAfter=6),
+        'header': ParagraphStyle('Header', parent=body, alignment=TA_CENTER, fontSize=10, leading=13),
+        'meta': ParagraphStyle('Meta', parent=body, fontSize=9.3, leading=11.5),
+        'date': ParagraphStyle('Date', parent=body, fontName='SerifItalic', fontSize=10, leading=12.7, alignment=TA_RIGHT),
+        'subheading': ParagraphStyle('Subheading', parent=body, fontName='SerifItalic', spaceBefore=4, spaceAfter=5, keepWithNext=True),
     }
-    story = []
+    story, pending_heading = [], []
 
-    def para(value, kind='body', markup=False):
-        return Paragraph(value if markup else text(value), styles[kind])
-
-    def heading(value):
-        story.append(para(value, 'section'))
-
+    def para(value, style='body', markup=False):
+        return Paragraph(value if markup else text(value), styles[style])
+    def heading(label):
+        pending_heading.append(RuledHeading(label))
+    def subheading(label):
+        pending_heading.append(para(label, 'subheading'))
     def href(url, label):
-        return f'<a href="{escape(url, {chr(34): "&quot;"})}" color="#315b54">{text(label)}</a>'
-
-    def link_line(items):
-        return para('  |  '.join(href(item['url'], item['label']) for item in items), 'meta', True)
-
-    def entry(item):
-        parts = [para(item['title'], 'title')]
-        if item.get('period'):
-            parts.append(para(item['period'], 'meta'))
-        if item.get('institution'):
+        url = escape(url, {chr(34): '&quot;'})
+        return f'<a href="{url}" color="#000000"><u>{text(label)}</u></a>'
+    def linked(items):
+        return para(' | '.join(href(i['url'],i['label']) for i in items), 'meta', True)
+    def authors(value):
+        parts = re.split(r'(Eunchan Lee|이은찬)', value)
+        return ''.join('<font name="KoreanBold">이은찬</font>' if s == '이은찬' else f'<b>{text(s)}</b>' if s == 'Eunchan Lee' else text(s) for s in parts)
+    def dated_row(label, when):
+        when = short_date(when)
+        right = max(62, min(136, pdfmetrics.stringWidth(when,'SerifItalic',10)+13))
+        row = Table([[para(label, markup=True), para(when,'date')]], colWidths=[ENTRY_WIDTH-right,right], hAlign='LEFT')
+        row.setStyle(TableStyle([('VALIGN',(0,0),(-1,-1),'TOP'), ('LEFTPADDING',(0,0),(-1,-1),0), ('RIGHTPADDING',(0,0),(-1,-1),0), ('TOPPADDING',(0,0),(-1,-1),0), ('BOTTOMPADDING',(0,0),(-1,-1),0)]))
+        return row
+    def block(parts, after=6):
+        # Keep a heading with its first complete entry, including subsections.
+        story.append(KeepTogether(pending_heading+parts+[Spacer(1,after)]))
+        pending_heading.clear()
+    def entry(item, education=False):
+        main = item.get('institution',item['title']) if education else item['title']
+        parts = [dated_row(f'<b>{text(main)}</b>',item.get('period',''))]
+        if education:
+            parts.append(para(item['title']))
+        elif item.get('institution'):
             parts.append(para(item['institution']))
         if item.get('description'):
             parts.append(para(item['description']))
         if item.get('links'):
-            parts.append(link_line(item['links']))
-        story.append(KeepTogether(parts + [Spacer(1, 7)]))
+            parts.append(linked(item['links']))
+        block(parts)
 
-    def entries(label, key):
-        if p.get(key):
-            heading(label)
-            for item in p[key]:
-                entry(item)
-
-    story.append(para(p['name'], 'name'))
-    story.append(para(f"{p['nativeName']}  |  {p['role']}"))
-    story.append(para(f"{p['department']}, {p['institution']['name']}"))
-    story.append(link_line([
-        {'label': p['email'], 'url': f"mailto:{p['email']}"},
-        {'label': 'Homepage', 'url': p['site']['url']},
-        {'label': 'ORCID', 'url': p['profiles']['orcid']},
-        {'label': 'Google Scholar', 'url': p['profiles']['googleScholar']},
-    ]))
-
-    heading('Research interests')
-    story.append(para('Low-frequency VLBI; observational astronomy; SKA-Low VLBI; fast radio burst observations.'))
-    entries('Education', 'education')
-    entries('Research experience', 'experience')
-    entries('Teaching', 'teaching')
-    entries('Honors and awards', 'awards')
-    if p.get('languages'):
-        for item in p['languages']:
-            story.append(para(f"Languages - {item['title']}: {item['description']}"))
-
-    story.append(PageBreak())
-    story.append(para('Publications', 'page-title'))
-    heading('Journal articles')
+    story.append(para(f"{p['name'].upper()} ({p['nativeName']})",'name'))
+    story.append(para(f"{p['role']}, {p['department']}, {p['institution']['name']}",'header'))
+    contacts = [{'label':p['email'],'url':f"mailto:{p['email']}"}, {'label':'Homepage','url':p['site']['url']}, {'label':'ORCID','url':p['profiles']['orcid']}, {'label':'Google Scholar','url':p['profiles']['googleScholar']}]
+    story.append(para(' | '.join(href(i['url'],i['label']) for i in contacts),'header',True))
+    story.append(Spacer(1,3))
+    story.append(Indenter(left=INDENT))
+    heading('Education')
+    for item in p['education']:
+        entry(item,education=True)
+    heading('Research experience')
+    for item in p['experience']:
+        entry(item)
+    heading('Publications')
+    subheading('Journal articles')
     for item in p['publications']:
-        parts = [para(item['title'], 'title'), para(item['authors']), para(f"{item['venue']} ({item['year']}). In Korean.")]
-        parts.append(link_line(item['links']))
-        story.append(KeepTogether(parts + [Spacer(1, 10)]))
+        block([para(f"{authors(item['authors'])}. ({text(item['year'])}). <b>{text(item['title'])}</b>.",markup=True), para(f"<i>{text(item['venue'])}</i>. In Korean.",markup=True), linked(item['links'])])
     if p.get('books'):
-        heading('Books')
+        subheading('Books')
         for item in p['books']:
-            story.append(KeepTogether([
-                para(item['title'], 'title'), para(item['authors']),
-                para(f"{item['venue']} ({item['year']}). In Korean."), Spacer(1, 8),
-            ]))
-
-    heading('Co-authored conference contributions')
-    for item in p['conferenceContributions']:
-        authors = item['authors']
-        if len(authors) > 180:
-            authors = f"{authors.split(',')[0]} et al. (including Eunchan Lee)"
-        parts = [
-            para(item['title'], 'title'),
-            para(f"{item['date']} | {item['type']} | Co-author", 'meta'),
-            para(authors), para(item['venue']),
-        ]
-        if item.get('presenter'):
-            parts.append(para(f"Presented by {item['presenter']}.", 'meta'))
-        if item.get('links'):
-            parts.append(link_line(item['links']))
-        story.append(KeepTogether(parts + [Spacer(1, 10)]))
-
-    story.append(PageBreak())
-    story.append(para('Presentations and academic activities', 'page-title'))
-    heading('Talks and posters')
+            block([para(f"{authors(item['authors'])}. ({text(item['year'])}). <b>{text(item['title'])}</b>. {text(item['venue'])}.",markup=True)])
+    heading('Conferences')
+    subheading('Talks and posters')
     for item in p['talks']:
-        status = f"{item['status']} | " if item.get('status') else ''
-        parts = [para(item['title'], 'title'), para(f"{status}{item['date']} | {item['type']}", 'meta')]
+        parts = [dated_row(f"<b>{text(item['title'])}</b>",item['date'])]
+        detail = f"{item['status']} | " if item.get('status') else ''
+        parts.append(para(detail+item['type'],'meta'))
         if item.get('authors'):
-            parts.append(para(item['authors']))
+            parts.append(para(authors(item['authors']),markup=True))
         parts.append(para(item['venue']))
         if item.get('links'):
-            parts.append(link_line(item['links']))
-        story.append(KeepTogether(parts + [Spacer(1, 8)]))
-
+            parts.append(linked(item['links']))
+        block(parts)
+    subheading('Co-authored conference contributions')
+    for item in p['conferenceContributions']:
+        names = item['authors']
+        if len(names)>140:
+            names = f"{names.split(',')[0]} et al. (including Eunchan Lee)"
+        parts = [dated_row(f"<b>{text(item['title'])}</b>",item['date']), para(authors(names),markup=True), para(f"{item['type']} | Co-author",'meta'), para(item['venue'])]
+        if item.get('presenter'):
+            parts.append(para(f"Presented by {item['presenter']}.",'meta'))
+        if item.get('links'):
+            parts.append(linked(item['links']))
+        block(parts)
+    heading('Teaching experience')
+    pending_heading.extend([para('<i>Teaching Assistant</i>',markup=True),Spacer(1,3)])
+    for item in p['teaching']:
+        course = item['title'].removeprefix('Teaching Assistant, ')
+        block([dated_row(f"<b>{text(item['institution'])}</b> - {text(course)}",item['period'])],after=3)
+    heading('Awards')
+    for item in p['awards']:
+        entry(item)
     heading('Schools and workshops')
     for item in p['training']:
-        line = f"<b>{text(item['period'])}</b>  {text(item['title'])}"
+        label = f"<b>{text(item['title'])}</b>"
         if item.get('institution'):
-            line += f". {text(item['institution'])}."
-        story.append(para(line, markup=True))
-        story.append(Spacer(1, 4))
+            label += f" ({text(item['institution'])})"
+        parts = [dated_row(label,item['period'])]
+        if item.get('links'):
+            parts.append(linked(item['links']))
+        block(parts,after=5)
+    if p.get('academicActivities'):
+        heading('Meetings and academic activities')
+        for item in p['academicActivities']:
+            parts = [dated_row(f"<b>{text(item['title'])}</b>",item['period'])]
+            if item.get('institution'):
+                parts.append(para(item['institution']))
+            block(parts,after=5)
+    heading('Service and editorial work')
+    for item in p['service']:
+        entry(item)
+    heading('Language proficiency')
+    for item in p['languages']:
+        block([para(f"<b>{text(item['title'])}</b> {text(item['description'])}",markup=True)])
 
-    entries('Service and editorial work', 'service')
-
-    doc = SimpleDocTemplate(
-        str(out), pagesize=A4, rightMargin=44, leftMargin=44,
-        topMargin=38, bottomMargin=49,
-        title='Eunchan Lee - Curriculum Vitae', author='Eunchan Lee',
-        subject=f'Academic CV, updated {updated_label}',
-    )
-    doc.build(story, canvasmaker=NumberedCanvas)
-    copyfile(out, asset)
-    print(f'Built public CV: {out}')
+    document = BaseDocTemplate(str(output), pagesize=letter, rightMargin=MARGIN, leftMargin=MARGIN, topMargin=39, bottomMargin=40, title='Eunchan Lee - Curriculum Vitae',author='Eunchan Lee',subject=f'Academic CV, updated {updated}')
+    # Explicit zero padding keeps right-aligned dates on the same margin as
+    # the section rules, including when a row wraps to a second line.
+    frame = Frame(MARGIN, 40, PAGE_WIDTH-2*MARGIN, PAGE_HEIGHT-39-40, leftPadding=0, rightPadding=0, topPadding=0, bottomPadding=0, id='body')
+    document.addPageTemplates(PageTemplate(id='CV', frames=[frame]))
+    document.build(story,canvasmaker=NumberedCanvas)
+    copyfile(output,asset)
+    print(f'Built public CV: {output}')
     print(f'Website asset: {asset}')
-
 
 if __name__ == '__main__':
     main()

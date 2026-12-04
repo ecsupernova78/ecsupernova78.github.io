@@ -61,6 +61,13 @@ figcaption { color: var(--muted); font-size: .875rem; line-height: 1.5; margin-t
 .research-list { display: grid; gap: 1.65rem; }
 .research-item p { color: #626b6e; margin-top: .25rem; }
 .research-item .text-links { margin-top: .4rem; }
+.research-focus { margin-bottom: .8rem; }
+.page-research .section-content > .text-links { margin-top: 1.3rem; }
+.related-work { margin-top: 1.5rem; }
+.related-work h3 { font-size: .94rem; font-weight: 400; color: var(--muted); }
+.related-work ul { list-style: none; padding: 0; margin-top: .55rem; }
+.related-work li + li { margin-top: .8rem; }
+.related-work li > span { display: block; color: var(--muted); font-size: .875rem; margin-top: .15rem; }
 .text-links { list-style: none; padding: 0; display: flex; flex-wrap: wrap; column-gap: 1.4rem; row-gap: .35rem; }
 .text-links a { display: inline-block; padding-block: .12rem; }
 .software-item + .software-item { margin-top: 2rem; }

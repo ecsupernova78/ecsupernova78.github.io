@@ -3,7 +3,7 @@
     "draft": false,
     "url": "https://ecsupernova78.github.io/",
     "language": "en",
-    "updated": "2026-12-04",
+    "updated": "2026-12-05",
     "description": "Eunchan Lee is a graduate student in the integrated M.S.–Ph.D. program in Physics at KAIST, interested in low-frequency VLBI, SKA-Low VLBI, and fast radio burst observations."
   },
   "name": "Eunchan Lee",
@@ -26,18 +26,32 @@
   },
   "research": [
     {
-      "title": "Low-frequency VLBI",
-      "description": "Very long baseline interferometry at low radio frequencies.",
-      "links": []
+      "title": "LAMBDA-Korea and SKA-Low VLBI",
+      "focus": "Station sensitivity and VLBI simulation",
+      "description": "I calculate station sensitivities and run VLBI simulations for LAMBDA-Korea. This work is directly connected to my research on SKA-Low VLBI.",
+      "details": ["LAMBDA-Korea is part of the KAIST–ATNF effort to connect a Korean low-frequency station to the Australian LAMBDA array. The project prepares for Korea–Australia observations and future participation in SKA-Low VLBI."],
+      "relatedTalks": ["lambda-station-sensitivity", "lambda-burstt-science-preparation"],
+      "links": [
+        { "label": "KAIST–ATNF project", "url": "https://astro.kaist.ac.kr/kaist-atnf-g-hub" },
+        { "label": "Low-frequency VLBI at ObsCAL", "url": "https://astro.kaist.ac.kr/research/low-frequency-vlbi" }
+      ]
     },
     {
-      "title": "SKA-Low VLBI",
-      "description": "VLBI observations with SKA-Low.",
-      "links": []
+      "title": "BURSTT-Pyeongchang",
+      "focus": "Calibration and VLBI cross-correlation",
+      "description": "I work on calibration and VLBI cross-correlation for BURSTT-Pyeongchang. These are the areas I am developing as part of our ongoing BURSTT observing work.",
+      "details": ["My 2026 activities also included a BURSTT research visit to NTU and ASIAA in Taiwan, and RFI measurements at KVN Pyeongchang."],
+      "relatedTalks": ["burstt-instrumentation", "korea-australia-vlbi"],
+      "links": [
+        { "label": "BURSTT project", "url": "https://www.burstt.org/" },
+        { "label": "Fieldwork and visits", "url": "https://astro.kaist.ac.kr/news" }
+      ]
     },
     {
-      "title": "Fast radio bursts",
-      "description": "Observational studies of fast radio bursts.",
+      "title": "Fast radio burst observations",
+      "focus": "Toward VLBI observations of FRBs",
+      "description": "FRB observations are both a current part of my work with BURSTT and a continuing research interest. My goal is to observe FRBs with VLBI.",
+      "details": ["This goal connects my work on BURSTT calibration and cross-correlation with my broader interest in low-frequency VLBI."],
       "links": []
     }
   ],
@@ -73,6 +87,7 @@
   ],
   "talks": [
     {
+      "id": "lambda-station-sensitivity",
       "title": "LAMBDA-Korea: Station Sensitivity and Calibration for Low-Frequency VLBI",
       "date": "9–10 December 2026",
       "status": "Scheduled",
@@ -81,6 +96,7 @@
       "links": []
     },
     {
+      "id": "burstt-instrumentation",
       "title": "Instrumentation, Operation, and Calibration of BURSTT",
       "date": "27 October 2026",
       "type": "Joint presentation",
@@ -89,6 +105,7 @@
       "links": []
     },
     {
+      "id": "lambda-burstt-sparcs",
       "title": "Preparing Low-Frequency VLBI in Korea with LAMBDA and BURSTT",
       "date": "19–23 October 2026",
       "type": "Poster",
@@ -96,6 +113,7 @@
       "links": []
     },
     {
+      "id": "korea-australia-vlbi",
       "title": "Preparing for Korea-Australia Low-Frequency VLBI with LAMBDA and BURSTT-Pyeongchang",
       "date": "14–16 October 2026",
       "type": "Presentation",
@@ -103,6 +121,7 @@
       "links": [{ "label": "Group record", "url": "https://astro.kaist.ac.kr/news" }]
     },
     {
+      "id": "lambda-burstt-science-preparation",
       "title": "Science Preparation with LAMBDA and BURSTT-Pyeongchang",
       "date": "20 August 2026",
       "type": "Talk",
@@ -110,6 +129,7 @@
       "links": [{ "label": "Program", "url": "https://sites.google.com/view/ska-korea/meetings/aug-2026-ska-korea-summer-workshop" }]
     },
     {
+      "id": "korean-sign-language",
       "title": "한국수어의 단어 재인 과정에서 나타나는 사람 및 아바타 수어 영상에 대한 정보처리 양상 비교 연구",
       "date": "February 2023",
       "type": "Talk",
@@ -196,6 +216,20 @@
   ],
   "experience": [
     {
+      "title": "Graduate Researcher, Observational Cosmology and Astrophysics Lab (ObsCAL)",
+      "period": "2026–present",
+      "institution": "KAIST",
+      "description": "Station-sensitivity calculations and VLBI simulations for LAMBDA-Korea and SKA-Low VLBI; calibration and VLBI cross-correlation for BURSTT-Pyeongchang; ongoing FRB observations with BURSTT, with the goal of observing FRBs using VLBI.",
+      "links": []
+    },
+    {
+      "title": "RFI measurement campaign",
+      "period": "17–19 September 2026",
+      "institution": "KVN Pyeongchang, Korea",
+      "description": "Site measurements with an SKA-Low antenna, supporting BURSTT operations and planning for a possible LAMBDA installation.",
+      "links": [{ "label": "Group record", "url": "https://astro.kaist.ac.kr/news" }]
+    },
+    {
       "title": "Research visit: BURSTT data analysis and operations",
       "period": "29 June–10 July 2026",
       "institution": "National Taiwan University and Academia Sinica Institute of Astronomy and Astrophysics, Taiwan",
@@ -218,6 +252,18 @@
     }
   ],
   "teaching": [
+    {
+      "title": "Teaching Assistant, General Physics II",
+      "period": "September–December 2026",
+      "institution": "KAIST",
+      "links": []
+    },
+    {
+      "title": "Teaching Assistant, General Physics I",
+      "period": "March–June 2026",
+      "institution": "KAIST",
+      "links": []
+    },
     {
       "title": "Teaching Assistant, GS1112 General Physics Experiment II",
       "period": "Started September 2025",
@@ -252,6 +298,26 @@
     { "title": "Local Organizing Committee, SKA Korea Summer Workshop", "period": "19–21 August 2026", "institution": "KAIST, Daejeon", "links": [{ "label": "Committee", "url": "https://sites.google.com/view/ska-korea/meetings/aug-2026-ska-korea-summer-workshop" }] },
     { "title": "Chief Editor, GISTNEWS", "period": "March 2022–February 2023", "links": [] },
     { "title": "Reporter, GISTNEWS", "period": "March 2021–February 2022", "links": [] }
+  ],
+  "academicActivities": [
+    {
+      "title": "Town Hall Meeting with the SKAO Director-General",
+      "period": "5 November 2026",
+      "institution": "Yonsei University, Seoul, Korea",
+      "links": [{ "label": "Group record", "url": "https://astro.kaist.ac.kr/news" }]
+    },
+    {
+      "title": "9th KAIST–KASI Network Meeting",
+      "period": "27 August 2026",
+      "institution": "KASI, Daejeon, Korea",
+      "links": [{ "label": "Group record", "url": "https://astro.kaist.ac.kr/news" }]
+    },
+    {
+      "title": "KASI–KAIST SKA-VLBI Meeting",
+      "period": "27 February 2026",
+      "institution": "KASI, Daejeon, Korea",
+      "links": [{ "label": "Group record", "url": "https://astro.kaist.ac.kr/kaist-atnf-g-hub" }]
+    }
   ],
   "languages": [
     { "title": "English", "description": "TOEIC 830.", "links": [] }

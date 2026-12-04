@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 export const root = fileURLToPath(new URL('../', import.meta.url));
 export const output = path.join(root, 'dist');
 const assetRoot = path.join(root, 'assets');
-const additionalLists = ['conferenceContributions', 'books', 'teaching', 'training', 'service', 'languages'];
+const additionalLists = ['conferenceContributions', 'books', 'teaching', 'training', 'service', 'languages', 'academicActivities'];
 const escape = (value = '') => String(value).replace(/[&<>"']/g, (character) => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
 }[character]));
@@ -77,6 +77,17 @@ export async function readProfile({ production = false } = {}) {
         await access(resolved);
       } catch { errors.push(`${label}: local asset does not exist: ${value}`); }
     }
+  }
+  const talkIds = new Set();
+  for (const item of Array.isArray(profile.talks) ? profile.talks : []) {
+    if (!item.id) continue;
+    if (!/^[a-z][a-z0-9-]*$/.test(item.id) || talkIds.has(item.id)) errors.push(`Invalid or duplicate talk id: ${item.id}`);
+    talkIds.add(item.id);
+  }
+  for (const item of Array.isArray(profile.research) ? profile.research : []) {
+    if (item.details && (!Array.isArray(item.details) || item.details.some(value => typeof value !== 'string'))) errors.push(`${item.title}: details must be an array of paragraphs.`);
+    if (item.relatedTalks && !Array.isArray(item.relatedTalks)) errors.push(`${item.title}: relatedTalks must be an array.`);
+    else for (const id of item.relatedTalks || []) if (!talkIds.has(id)) errors.push(`${item.title}: unknown related talk ${id}.`);
   }
   if (production) {
     if (profile.site.draft) errors.push('Production publishing requires site.draft = false after the content is reviewed.');
@@ -180,8 +191,15 @@ function section(id, title, content, subtitle = '') {
 
 function research(profile) {
   if (!profile.research.length) return '';
-  return section('research', 'Research interests', `<div class="research-list">${profile.research.map(item => `
-    <article class="research-item"><h3>${escape(item.title)}</h3><p>${escape(item.description)}</p>${links(item.links)}</article>`).join('')}</div>`);
+  return profile.research.map((item, index) => {
+    const related = (item.relatedTalks || []).map(id => profile.talks.find(talk => talk.id === id));
+    return section(`research-${index + 1}`, escape(item.title), `
+      ${item.focus ? `<h3 class="research-focus">${escape(item.focus)}</h3>` : ''}
+      ${paragraphs([item.description, ...(item.details || [])])}
+      ${related.length ? `<div class="related-work"><h3>Related presentations</h3><ul>${related.map(talk => `<li>${link(`talks.html#presentation-${talk.id}`, talk.title)}<span>${talk.status ? `${escape(talk.status)} · ` : ''}${escape(talk.date)}</span></li>`).join('')}</ul></div>` : ''}
+      ${links(item.links)}
+    `);
+  }).join('');
 }
 
 function publications(profile) {
@@ -200,7 +218,7 @@ function publications(profile) {
 
 function talks(profile) {
   if (!profile.talks.length) return '';
-  return section('talks', 'Presentations', `<ul class="entry-list">${profile.talks.map(item => `<li>
+  return section('talks', 'Presentations', `<ul class="entry-list">${profile.talks.map(item => `<li${item.id ? ` id="presentation-${escape(item.id)}"` : ''}>
     <p class="entry-meta">${item.status ? `<strong class="entry-status">${escape(item.status)}</strong> · ` : ''}${escape(item.date)}${item.type ? ` · ${escape(item.type)}` : ''}</p>
     <h3>${escape(item.title)}</h3>${item.authors ? `<p class="authors">${escape(item.authors)}</p>` : ''}<p>${escape(item.venue)}</p>${links(item.links)}
   </li>`).join('')}</ul>`);
@@ -286,9 +304,10 @@ export function renderCv(profile) {
   const awards = profile.awards.length ? section('awards', 'Honors & awards', cvEntries(profile.awards)) : '';
   const teaching = profile.teaching.length ? section('teaching', 'Teaching', cvEntries(profile.teaching)) : '';
   const training = profile.training.length ? section('training', 'Schools & workshops', cvEntries(profile.training)) : '';
+  const activities = profile.academicActivities.length ? section('activities', 'Meetings & lab activities', cvEntries(profile.academicActivities)) : '';
   const service = profile.service.length ? section('service', 'Service & editorial work', cvEntries(profile.service)) : '';
   const languages = profile.languages.length ? section('languages', 'Languages', cvEntries(profile.languages)) : '';
-  return document(profile, 'cv', current + education + experience + teaching + awards + training + service + languages);
+  return document(profile, 'cv', current + education + experience + teaching + awards + training + activities + service + languages);
 }
 
 export function renderNotFound(profile) {

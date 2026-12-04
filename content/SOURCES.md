@@ -1,6 +1,6 @@
 # Academic record sources
 
-Content checked on 4 December 2026. This file records provenance for future edits and is not part of the deployed website.
+Content checked on 5 December 2026. This file records provenance for future edits and is not part of the deployed website.
 
 ## User-supplied CV
 
@@ -48,3 +48,27 @@ The future IASS meeting in January 2027 lists attendance but gives no talk title
 - [KAIST ObsCAL news](https://astro.kaist.ac.kr/news): KAS Fall and SKA Summer presentations; research visit to NTU/ASIAA, 29 June–10 July 2026.
 
 No unpublished abstracts, private presentation files, or other members' personal details were copied from the group wiki.
+
+## Research roles and teaching: user update, 5 December 2026
+
+The user explicitly supplied the following current responsibilities:
+
+- LAMBDA-Korea: station-sensitivity calculations and VLBI simulations.
+- BURSTT-Pyeongchang: calibration and VLBI cross-correlation.
+- SKA-Low VLBI: directly connected to the LAMBDA-Korea work.
+- FRB observations: ongoing work with BURSTT as well as a research interest; the goal is to observe FRBs with VLBI. No completed VLBI FRB detection is claimed.
+- KAIST teaching assistant: General Physics I, March–June 2026; General Physics II, September–December 2026. No course number or specific teaching duties were supplied.
+
+The Research page connects these roles to the existing presentation records. The KAIST–ATNF and ObsCAL low-frequency VLBI pages provide project context, not evidence that every group responsibility belongs to Eunchan.
+
+## Participation update, 5 December 2026
+
+The user confirmed that “Lab Event” means public ObsCAL News and the previously pasted wiki record.
+
+- News explicitly names Eunchan at the SKAO Director-General town hall (5 November 2026) and the RFI campaign at KVN Pyeongchang (17–19 September 2026).
+- The previously pasted wiki explicitly lists Eunchan at the 9th KAIST–KASI Network Meeting (27 August 2026).
+- News and the KAIST–ATNF G-HUB page explicitly name Eunchan at the KASI–KAIST SKA-VLBI Meeting (27 February 2026).
+- The ALMA, KIAS Astrophysics, and ATNF Radio School attendance records were already verified from the supplied wiki and remain included. ATNF participation remains online; the Narrabri visit by other members is not attributed to Eunchan.
+- Group-only social events, seminar attendance without a named participant, and the November 4 embassy reception are not assumed to be personal attendance records.
+
+The PDF was restyled using the original's US Letter paper, centered name, black serif text, uppercase ruled headings, and right-aligned dates. It retains the current public email; the original private phone number and old email remain omitted.
