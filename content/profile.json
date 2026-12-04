@@ -71,7 +71,93 @@
       "bibtex": "@article{Lee2023KSL,\n  author = {{이은찬} and {백현아} and {최원일} and {김태욱}},\n  title = {한국수어의 단어 재인 과정에서 나타나는 사람 및 아바타 수어 영상에 대한 정보처리 양상 비교 연구},\n  journal = {장애인복지연구},\n  year = {2023},\n  volume = {14},\n  number = {2},\n  pages = {186--209},\n  doi = {10.36064/koddi.2023.14.2.007}\n}"
     }
   ],
-  "talks": [],
+  "talks": [
+    {
+      "title": "LAMBDA-Korea: Station Sensitivity and Calibration for Low-Frequency VLBI",
+      "date": "9–10 December 2026",
+      "status": "Scheduled",
+      "type": "Poster",
+      "venue": "Top-Tier & G-Hub Global Symposium, Conrad Seoul, Seoul, Korea",
+      "links": []
+    },
+    {
+      "title": "Instrumentation, Operation, and Calibration of BURSTT",
+      "date": "27 October 2026",
+      "type": "Joint presentation",
+      "authors": "Eunchan Lee and Thanawat Nakmorn",
+      "venue": "LAMBDA-Korea Mini-workshop, KAIST, Daejeon, Korea",
+      "links": []
+    },
+    {
+      "title": "Preparing Low-Frequency VLBI in Korea with LAMBDA and BURSTT",
+      "date": "19–23 October 2026",
+      "type": "Poster",
+      "venue": "SPARCS XIV: The SKAO Awakens, Seoul MICE Plaza, Seoul, Korea",
+      "links": []
+    },
+    {
+      "title": "Preparing for Korea-Australia Low-Frequency VLBI with LAMBDA and BURSTT-Pyeongchang",
+      "date": "14–16 October 2026",
+      "type": "Presentation",
+      "venue": "2026 Fall Korean Astronomical Society Meeting, Gwacheon National Science Museum, Korea",
+      "links": [{ "label": "Group record", "url": "https://astro.kaist.ac.kr/news" }]
+    },
+    {
+      "title": "Science Preparation with LAMBDA and BURSTT-Pyeongchang",
+      "date": "20 August 2026",
+      "type": "Talk",
+      "venue": "2026 SKA Korea Summer Workshop, KAIST, Daejeon, Korea",
+      "links": [{ "label": "Program", "url": "https://sites.google.com/view/ska-korea/meetings/aug-2026-ska-korea-summer-workshop" }]
+    },
+    {
+      "title": "한국수어의 단어 재인 과정에서 나타나는 사람 및 아바타 수어 영상에 대한 정보처리 양상 비교 연구",
+      "date": "February 2023",
+      "type": "Talk",
+      "authors": "이은찬, 백현아, 최원일",
+      "venue": "2023 한국 인지 및 생물 심리학회 연차 학술대회",
+      "links": []
+    }
+  ],
+  "conferenceContributions": [
+    {
+      "title": "Investigation of the Electronic Thermal Conductivity of Iron in the Warm Dense Matter Regime",
+      "date": "11–16 October 2026",
+      "type": "Conference abstract",
+      "role": "Co-author",
+      "authors": "Eman Elgizawi, Gyusang Lee, Changhoo Lee, Kyungbae Lee, Sang Han Park, Gyeongbo Kang, Abhishek Katoch, Beomsuk Kwon, Eunchan Lee, Gisu Park, Hyeongi Choi, and Byoung Ick Cho",
+      "presenter": "Eman Elgizawi",
+      "venue": "10th Asia-Pacific Conference on Plasma Physics (AAPPS-DPP 2026), BPEX, Busan, Korea",
+      "links": [{ "label": "Abstract (PDF)", "url": "https://www.aappsdpp.org/DPP2026/html/3contents/pdf/A5610.pdf" }]
+    },
+    {
+      "title": "Low-Frequency Radio Astronomy Instrumentation in Korea",
+      "date": "7–11 September 2026",
+      "type": "Poster",
+      "role": "Co-author",
+      "authors": "Junhan Kim, Jiwon Jang, Eunchan Lee, and Thanawat Nakmorn",
+      "venue": "United Nations/Republic of Korea Workshop on the International Space Weather Initiative, Glad Hotel Yeouido, Seoul, Korea",
+      "links": []
+    },
+    {
+      "title": "Frustrated Brunel heating by relativistic gyromagnetic effects in ultra-intense laser-matter interactions",
+      "date": "20 November 2025",
+      "type": "Oral conference contribution",
+      "role": "Co-author",
+      "authors": "Kyungbae Lee, Changhoo Lee, Jeongwoo Nam, Hyeonjin Lee, Gyusang Lee, Janghyup Sohn, Elgizawi Eman, Eunchan Lee, Leejin Bae, Chul Min Kim, and Byoung-ick Cho",
+      "presenter": "Kyungbae Lee",
+      "venue": "67th Annual Meeting of the APS Division of Plasma Physics, abstract TO07.00008",
+      "links": [{ "label": "Abstract", "url": "https://meetings-archive.aps.org/dpp/2025/to07/8/" }]
+    }
+  ],
+  "books": [
+    {
+      "title": "지스트의 온도",
+      "authors": "이은찬, 심수연, 김현아, 최승규, 윤세림, 이수민",
+      "year": "2023",
+      "venue": "퍼플 · ISBN 9788924119091",
+      "links": []
+    }
+  ],
   "software": [
     {
       "title": "Mutual Visibility",
@@ -82,8 +168,87 @@
       ]
     }
   ],
-  "cv": { "url": "", "updated": "", "note": "" },
-  "education": [],
-  "experience": [],
-  "awards": []
+  "cv": {
+    "url": "assets/documents/eunchan-lee-cv.pdf",
+    "updated": "December 2026",
+    "note": "",
+    "sourceDate": "2025-11-05"
+  },
+  "education": [
+    {
+      "title": "Physics and Photon Science",
+      "period": "Entered March 2021",
+      "institution": "Gwangju Institute of Science and Technology (GIST)",
+      "description": "Undergraduate studies. Minors in Mathematics and Mind and Behavior are listed in the November 2025 CV.",
+      "links": []
+    },
+    {
+      "title": "Summer Session",
+      "period": "June–August 2025",
+      "institution": "Boston University",
+      "links": []
+    }
+  ],
+  "experience": [
+    {
+      "title": "Research visit: BURSTT data analysis and operations",
+      "period": "29 June–10 July 2026",
+      "institution": "National Taiwan University and Academia Sinica Institute of Astronomy and Astrophysics, Taiwan",
+      "description": "Collaborative work on data analysis and operations for the Bustling Universe Radio Survey Telescope in Taiwan (BURSTT).",
+      "links": [{ "label": "Group record", "url": "https://astro.kaist.ac.kr/news" }]
+    },
+    {
+      "title": "Student Intern, High Energy Density Physics Laboratory",
+      "period": "Started May 2024",
+      "institution": "GIST · Supervisor: Prof. Byoung-Ick Cho",
+      "description": "Temperature scaling of hot electrons in relativistic laser–solid interactions using particle-in-cell simulations; double plasma mirror reflectance at the IBS-CoReLS 150 TW laser facility.",
+      "links": []
+    },
+    {
+      "title": "Student Intern, Language Cognition and Brain Laboratory",
+      "period": "July 2022–August 2023",
+      "institution": "GIST · Supervisor: Prof. Won-Il Choi",
+      "description": "Information processing of human and avatar sign videos during Korean Sign Language word recognition.",
+      "links": []
+    }
+  ],
+  "teaching": [
+    {
+      "title": "Teaching Assistant, GS1112 General Physics Experiment II",
+      "period": "Started September 2025",
+      "institution": "GIST",
+      "links": []
+    },
+    {
+      "title": "Teaching Assistant, PS4208 Introduction to Astrophysics",
+      "period": "March–June 2025",
+      "institution": "GIST",
+      "links": []
+    }
+  ],
+  "awards": [
+    {
+      "title": "First place, GIST Famelab",
+      "period": "May 2023",
+      "links": []
+    }
+  ],
+  "training": [
+    { "title": "9th ALMA Summer School", "period": "27–31 July 2026", "links": [] },
+    { "title": "KIAS Astrophysics Summer School: Extragalactic Astronomy and Cosmology", "period": "13–16 July 2026", "links": [] },
+    { "title": "ATNF Radio School", "period": "1–5 June 2026", "institution": "Online participation", "links": [] },
+    { "title": "73rd Workshop on Gravitational Wave and Numerical Relativity", "period": "November 2024", "institution": "APCTP, Pohang", "links": [] },
+    { "title": "1st IBS CTPU-CGA Winter Camp", "period": "February 2024", "institution": "IBS, Daejeon", "links": [] },
+    { "title": "Numerical Relativity and Gravitational Wave Winter School", "period": "February 2023", "institution": "UNIST, Ulsan", "links": [] },
+    { "title": "Radio Summer School", "period": "August 2021", "institution": "Seoul National University · Online", "links": [] },
+    { "title": "Numerical Relativity and Gravitational Wave Summer School", "period": "August 2021", "institution": "KASI · Online", "links": [] }
+  ],
+  "service": [
+    { "title": "Local Organizing Committee, SKA Korea Summer Workshop", "period": "19–21 August 2026", "institution": "KAIST, Daejeon", "links": [{ "label": "Committee", "url": "https://sites.google.com/view/ska-korea/meetings/aug-2026-ska-korea-summer-workshop" }] },
+    { "title": "Chief Editor, GISTNEWS", "period": "March 2022–February 2023", "links": [] },
+    { "title": "Reporter, GISTNEWS", "period": "March 2021–February 2022", "links": [] }
+  ],
+  "languages": [
+    { "title": "English", "description": "TOEIC 830, as recorded in the November 2025 CV.", "links": [] }
+  ]
 }

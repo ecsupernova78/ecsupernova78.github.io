@@ -67,6 +67,10 @@ figcaption { color: var(--muted); font-size: .875rem; line-height: 1.5; margin-t
 .entry-list { list-style: none; padding: 0; }
 .entry-list > li + li { border-top: 1px solid var(--rule); margin-top: 1.75rem; padding-top: 1.75rem; }
 .entry-meta { color: var(--muted); font-size: .875rem; margin-bottom: .35rem; }
+.entry-status { color: var(--accent); font-weight: 600; }
+.author-details { color: var(--muted); font-size: .9rem; margin-top: .6rem; }
+.author-details summary { cursor: pointer; width: fit-content; color: var(--accent); }
+.author-details p { margin-top: .5rem; }
 .entry-list h3 { font-size: 1.05rem; }
 .entry-list p + p { margin-top: .35rem; }
 .entry-list .text-links { margin-top: .65rem; font-size: .9rem; }

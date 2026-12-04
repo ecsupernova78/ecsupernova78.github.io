@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 export const root = fileURLToPath(new URL('../', import.meta.url));
 export const output = path.join(root, 'dist');
 const assetRoot = path.join(root, 'assets');
+const additionalLists = ['conferenceContributions', 'books', 'teaching', 'training', 'service', 'languages'];
 const escape = (value = '') => String(value).replace(/[&<>"']/g, (character) => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
 }[character]));
@@ -24,6 +25,7 @@ export function validUrl(value, allowLocal = true) {
 
 export async function readProfile({ production = false } = {}) {
   const profile = JSON.parse(await readFile(path.join(root, 'content/profile.json'), 'utf8'));
+  for (const key of additionalLists) profile[key] ??= [];
   const errors = [];
   const requireText = (value, label) => {
     if (typeof value !== 'string' || !value.trim()) errors.push(`${label} is required.`);
@@ -41,7 +43,7 @@ export async function readProfile({ production = false } = {}) {
   if (profile.email && !/^[^\s@<>"?]+@[^\s@<>"?]+\.[^\s@<>"?]+$/.test(profile.email)) {
     errors.push('email must be a valid public email address.');
   }
-  for (const key of ['about', 'research', 'publications', 'talks', 'software', 'education', 'experience', 'awards']) {
+  for (const key of ['about', 'research', 'publications', 'talks', 'software', 'education', 'experience', 'awards', ...additionalLists]) {
     if (!Array.isArray(profile[key])) errors.push(`${key} must be an array.`);
   }
   const urls = [
@@ -52,7 +54,7 @@ export async function readProfile({ production = false } = {}) {
     ...Object.entries(profile.profiles || {}).map(([key, value]) => [`profiles.${key}`, value, false])
   ];
   if (profile.portrait?.src && !profile.portrait.alt?.trim()) errors.push('portrait.alt is required for a portrait.');
-  for (const key of ['research', 'publications', 'talks', 'software', 'education', 'experience', 'awards']) {
+  for (const key of ['research', 'publications', 'talks', 'software', 'education', 'experience', 'awards', ...additionalLists]) {
     for (const [index, item] of (Array.isArray(profile[key]) ? profile[key] : []).entries()) {
       requireText(item.title, `${key}[${index}].title`);
       if (item.links && !Array.isArray(item.links)) {
@@ -106,6 +108,7 @@ function navigation(profile, page) {
   if (profile.research.length) items.push({ label: 'Research', url: `${prefix}#research` });
   if (profile.publications.length) items.push({ label: 'Publications', url: `${prefix}#publications` });
   if (profile.talks.length) items.push({ label: 'Talks', url: `${prefix}#talks` });
+  else if (profile.conferenceContributions.length) items.push({ label: 'Talks', url: `${prefix}#conference-contributions` });
   if (profile.software.length) items.push({ label: 'Software', url: `${prefix}#software` });
   if (hasCv(profile)) items.push({ label: 'CV', url: 'cv.html' });
   if (profile.email) items.push({ label: 'Contact', url: `${prefix}#contact` });
@@ -196,8 +199,27 @@ function publications(profile) {
 function talks(profile) {
   if (!profile.talks.length) return '';
   return section('talks', 'Talks & posters', `<ul class="entry-list">${profile.talks.map(item => `<li>
-    <p class="entry-meta">${escape(item.date)}${item.type ? ` · ${escape(item.type)}` : ''}</p>
-    <h3>${escape(item.title)}</h3><p>${escape(item.venue)}</p>${links(item.links)}
+    <p class="entry-meta">${item.status ? `<strong class="entry-status">${escape(item.status)}</strong> · ` : ''}${escape(item.date)}${item.type ? ` · ${escape(item.type)}` : ''}</p>
+    <h3>${escape(item.title)}</h3>${item.authors ? `<p class="authors">${escape(item.authors)}</p>` : ''}<p>${escape(item.venue)}</p>${links(item.links)}
+  </li>`).join('')}</ul>`);
+}
+
+function conferenceContributions(profile) {
+  if (!profile.conferenceContributions.length) return '';
+  return section('conference-contributions', 'Co-authored conference contributions', `<ul class="entry-list">${profile.conferenceContributions.map(item => `<li>
+    <p class="entry-meta">${escape(item.date)} · ${escape(item.role)} · ${escape(item.type)}</p>
+    <h3>${escape(item.title)}</h3><p>${escape(item.venue)}</p>
+    ${item.presenter ? `<p class="entry-description">Presented by ${escape(item.presenter)}.</p>` : ''}
+    ${item.authors ? `<details class="author-details"><summary>Authors</summary><p>${escape(item.authors)}</p></details>` : ''}
+    ${links(item.links)}
+  </li>`).join('')}</ul>`);
+}
+
+function books(profile) {
+  if (!profile.books.length) return '';
+  return section('books', 'Books', `<ul class="entry-list">${profile.books.map(item => `<li>
+    <p class="entry-meta">${escape(item.year)}</p><h3>${escape(item.title)}</h3>
+    <p class="authors">${escape(item.authors)}</p><p>${escape(item.venue)}</p>${links(item.links)}
   </li>`).join('')}</ul>`);
 }
 
@@ -238,7 +260,7 @@ export function renderHome(profile) {
   </section>`;
   const cv = hasCv(profile) ? section('curriculum-vitae', 'Curriculum vitae', `<p>${escape(profile.role)}<br>${escape(profile.department)}, ${escape(profile.institution.name)}</p><p>${link('cv.html', 'Academic background')}</p>`) : '';
   const contact = profile.email ? section('contact', 'Contact', `<p>${link(`mailto:${profile.email}`, profile.email)}</p><p>${escape(profile.department)}<br>${escape(profile.institution.name)}${profile.location ? `<br>${escape(profile.location)}` : ''}</p>`) : '';
-  return document(profile, 'home', intro + research(profile) + publications(profile) + talks(profile) + software(profile) + cv + contact);
+  return document(profile, 'home', intro + research(profile) + publications(profile) + talks(profile) + conferenceContributions(profile) + software(profile) + cv + contact);
 }
 
 export function renderCv(profile) {
@@ -247,7 +269,11 @@ export function renderCv(profile) {
   const education = profile.education.length ? section('education', 'Education', cvEntries(profile.education)) : '';
   const experience = profile.experience.length ? section('experience', 'Research experience', cvEntries(profile.experience)) : '';
   const awards = profile.awards.length ? section('awards', 'Honors & awards', cvEntries(profile.awards)) : '';
-  return document(profile, 'cv', current + appointment + education + experience + awards + publications(profile) + talks(profile));
+  const teaching = profile.teaching.length ? section('teaching', 'Teaching', cvEntries(profile.teaching)) : '';
+  const training = profile.training.length ? section('training', 'Schools & workshops', cvEntries(profile.training)) : '';
+  const service = profile.service.length ? section('service', 'Service & editorial work', cvEntries(profile.service)) : '';
+  const languages = profile.languages.length ? section('languages', 'Languages', cvEntries(profile.languages)) : '';
+  return document(profile, 'cv', current + appointment + education + experience + teaching + awards + publications(profile) + books(profile) + talks(profile) + conferenceContributions(profile) + training + service + languages);
 }
 
 export function renderNotFound(profile) {

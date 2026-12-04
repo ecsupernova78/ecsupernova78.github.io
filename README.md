@@ -32,9 +32,18 @@ node scripts/build.mjs
 - `portrait`: 사진을 `assets/images/`에 넣고 `src`, `alt`, 필요하면 `caption`을 지정합니다. 사진이 없으면 사진 없는 문서형 구성을 사용합니다.
 - `cv`: PDF를 `assets/documents/`에 넣고 `url`에 파일 경로를 적습니다. 예: `assets/documents/eunchan-lee-cv.pdf`. `updated`는 PDF 자체의 갱신 시점입니다. `note`에 입학 전 CV 등 파일의 범위를 명시할 수 있습니다.
 - `education`, `experience`, `awards`: CV 페이지에 표시할 이력. 없는 날짜나 실적은 추정하지 않습니다.
+- `teaching`, `training`, `service`, `languages`, `books`: 조교 활동, 학교·워크숍 참여, 학술·편집 활동, 언어, 저서 이력
+- `conferenceContributions`: 공동저자 학회 실적. 발표자가 확인된 항목은 별도로 표시하며 학술지 논문과 구분합니다.
+- `talks[].status`: `Scheduled`를 사용하면 예정 발표임을 표시합니다. 날짜가 지났다는 이유로 발표 완료로 자동 변경하지 않습니다.
 - `site.updated`: 확인된 내용을 수정한 날짜
 
 항목 작성 예시는 [content/EXAMPLES.md](content/EXAMPLES.md)에 있습니다. 실제 논문·학위·실적 대신 예시를 공개하지 마세요.
+
+## 공개용 PDF 갱신
+
+PDF는 같은 `content/profile.json`에서 생성합니다. ReportLab이 설치된 Python으로 `scripts/build-cv.py`를 실행하면 `output/pdf/eunchan-lee-cv.pdf`와 배포 자산 `assets/documents/eunchan-lee-cv.pdf`가 함께 갱신됩니다. Windows의 맑은 고딕 글꼴을 기본으로 사용하며 다른 글꼴 디렉터리는 `--font-dir`로 지정합니다. 생성 후 모든 페이지를 렌더링하고 확인합니다.
+
+Python 도구는 편집할 때만 필요합니다. GitHub Actions는 저장소에 포함된 PDF를 정적 파일로 배포합니다.
 
 ## GitHub Pages 배포
 
@@ -65,7 +74,8 @@ GitHub 공식 문서: [GitHub Pages](https://docs.github.com/en/pages/getting-st
 - Mutual Visibility 프로젝트: 사용자가 언급한 기존 작업의 README와 GitHub 저장소.
 - 이메일, ORCID, Google Scholar 및 GitHub 계정: 2026-12-04 사용자 제공·확인.
 - 논문 두 편: 사용자가 본인 논문이라고 확인했으며, 서지정보는 [2025년 KCI 기록](https://www.kci.go.kr/kciportal/landing/article.kci?arti_id=ART003209899)과 [2023년 KCI 기록](https://www.kci.go.kr/kciportal/landing/article.kci?arti_id=ART003030665)으로 검증했습니다. 공식 영문 제목을 사용하되 2025년 기록의 `Confessionin` 붙임 표기만 `Confession in`으로 바로잡았습니다. 공저자 이름과 저널명은 원문 표기를 보존합니다.
-- 입학 연도, 지도교수, 세부 연구 성과, 학회 발표, 수상 실적은 아직 제공되지 않았으므로 기재하지 않았습니다.
-- CV와 사진은 제공받은 후 반영합니다. CV 파일 또는 실제 이력이 없는 동안 공개 화면의 CV 메뉴를 숨깁니다.
+- 학력·경력·조교·수상·학교·저서 이력은 사용자가 제공한 2025년 11월 CV를 바탕으로 반영했습니다. 현재 소속은 사용자가 확인한 KAIST 석박통합과정입니다.
+- 학회 초록 두 건, 사용자가 복사해 준 연구실 행사 기록, 공개 학회 프로그램을 반영했습니다. 자세한 근거와 아직 확인하지 못한 종료일은 [콘텐츠 근거](content/SOURCES.md)에 기록합니다.
+- 사진은 제공받은 후 반영합니다.
 
 외부 분석 스크립트나 방문자 추적, 외부 폰트 호출을 추가하지 않았습니다.

@@ -1,4 +1,5 @@
 dist/
+output/
 .cache/
 node_modules/
 .env
