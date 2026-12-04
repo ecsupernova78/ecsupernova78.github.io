@@ -1,0 +1,255 @@
+import { readFile, access, stat } from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+export const root = fileURLToPath(new URL('../', import.meta.url));
+export const output = path.join(root, 'dist');
+const assetRoot = path.join(root, 'assets');
+const escape = (value = '') => String(value).replace(/[&<>"']/g, (character) => ({
+  '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+}[character]));
+
+export function validUrl(value, allowLocal = true) {
+  if (!value) return true;
+  if (typeof value !== 'string') return false;
+  if (value.startsWith('https://')) {
+    try {
+      const url = new URL(value);
+      return url.protocol === 'https:' && !url.username && !url.password;
+    } catch { return false; }
+  }
+  return allowLocal && /^assets\/[a-zA-Z0-9][a-zA-Z0-9._/ -]*$/.test(value)
+    && !value.split('/').includes('..');
+}
+
+export async function readProfile({ production = false } = {}) {
+  const profile = JSON.parse(await readFile(path.join(root, 'content/profile.json'), 'utf8'));
+  const errors = [];
+  const requireText = (value, label) => {
+    if (typeof value !== 'string' || !value.trim()) errors.push(`${label} is required.`);
+  };
+  requireText(profile.name, 'name');
+  requireText(profile.role, 'role');
+  requireText(profile.institution?.name, 'institution.name');
+  requireText(profile.introduction, 'introduction');
+  requireText(profile.site?.description, 'site.description');
+  if (typeof profile.site?.draft !== 'boolean') errors.push('site.draft must be true or false.');
+  if (!['en', 'ko'].includes(profile.site?.language)) errors.push('site.language must be en or ko.');
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(profile.site?.updated || '') || Number.isNaN(Date.parse(profile.site.updated))) {
+    errors.push('site.updated must be an ISO date (YYYY-MM-DD).');
+  }
+  if (profile.email && !/^[^\s@<>"?]+@[^\s@<>"?]+\.[^\s@<>"?]+$/.test(profile.email)) {
+    errors.push('email must be a valid public email address.');
+  }
+  for (const key of ['about', 'research', 'publications', 'talks', 'software', 'education', 'experience', 'awards']) {
+    if (!Array.isArray(profile[key])) errors.push(`${key} must be an array.`);
+  }
+  const urls = [
+    ['site.url', profile.site?.url, false],
+    ['institution.url', profile.institution?.url, false],
+    ['cv.url', profile.cv?.url, true],
+    ['portrait.src', profile.portrait?.src, true],
+    ...Object.entries(profile.profiles || {}).map(([key, value]) => [`profiles.${key}`, value, false])
+  ];
+  if (profile.portrait?.src && !profile.portrait.alt?.trim()) errors.push('portrait.alt is required for a portrait.');
+  for (const key of ['research', 'publications', 'talks', 'software', 'education', 'experience', 'awards']) {
+    for (const [index, item] of (Array.isArray(profile[key]) ? profile[key] : []).entries()) {
+      requireText(item.title, `${key}[${index}].title`);
+      if (item.links && !Array.isArray(item.links)) {
+        errors.push(`${key}[${index}].links must be an array.`);
+        continue;
+      }
+      for (const [linkIndex, link] of (item.links || []).entries()) {
+        requireText(link.label, `${key}[${index}].links[${linkIndex}].label`);
+        requireText(link.url, `${key}[${index}].links[${linkIndex}].url`);
+        urls.push([`${key}[${index}].links[${linkIndex}].url`, link.url, true]);
+      }
+    }
+  }
+  for (const [label, value, allowLocal] of urls) {
+    if (!validUrl(value, allowLocal)) errors.push(`${label}: use an HTTPS URL or a path inside assets/.`);
+    if (typeof value === 'string' && value.startsWith('assets/') && validUrl(value, true)) {
+      try {
+        const resolved = path.resolve(root, value);
+        if (!resolved.startsWith(assetRoot + path.sep) || !(await stat(resolved)).isFile()) throw new Error();
+        await access(resolved);
+      } catch { errors.push(`${label}: local asset does not exist: ${value}`); }
+    }
+  }
+  if (production) {
+    if (profile.site.draft) errors.push('Production publishing requires site.draft = false after the content is reviewed.');
+    if (!profile.site.url) errors.push('Production publishing requires the final HTTPS address in site.url.');
+  }
+  if (errors.length) throw new Error(errors.join('\n'));
+  return profile;
+}
+
+const link = (url, label, className = '') => `<a href="${escape(url)}"${className ? ` class="${className}"` : ''}>${escape(label)}</a>`;
+const links = (items = []) => items.length ? `<ul class="text-links">${items.map(item => `<li>${link(item.url, item.label)}</li>`).join('')}</ul>` : '';
+const paragraphs = (items = []) => items.map(item => `<p>${escape(item)}</p>`).join('');
+const formattedDate = (value, style = 'long') => new Intl.DateTimeFormat('en', {
+  month: style, year: 'numeric', timeZone: 'UTC'
+}).format(new Date(`${value.slice(0, 10)}T12:00:00Z`));
+
+function academicLinks(profile) {
+  const labels = { googleScholar: 'Google Scholar', orcid: 'ORCID', ads: 'NASA ADS', github: 'GitHub' };
+  return Object.entries(labels).filter(([key]) => profile.profiles[key]).map(([key, label]) => ({ label, url: profile.profiles[key] }));
+}
+
+export function hasCv(profile) {
+  return Boolean(profile.site.draft || profile.cv.url || profile.education.length || profile.experience.length || profile.awards.length);
+}
+
+function navigation(profile, page) {
+  const prefix = page === 'home' ? '' : './';
+  const items = [{ label: 'About', url: `${prefix}#about` }];
+  if (profile.research.length) items.push({ label: 'Research', url: `${prefix}#research` });
+  if (profile.publications.length) items.push({ label: 'Publications', url: `${prefix}#publications` });
+  if (profile.talks.length) items.push({ label: 'Talks', url: `${prefix}#talks` });
+  if (profile.software.length) items.push({ label: 'Software', url: `${prefix}#software` });
+  if (hasCv(profile)) items.push({ label: 'CV', url: 'cv.html' });
+  if (profile.email) items.push({ label: 'Contact', url: `${prefix}#contact` });
+  return items.map(item => `<a href="${item.url}"${page === 'cv' && item.label === 'CV' ? ' aria-current="page"' : ''}>${item.label}</a>`).join('');
+}
+
+function document(profile, page, body) {
+  const title = `${page === 'cv' ? 'Curriculum vitae | ' : ''}${profile.name} | ${profile.institution.name}`;
+  const siteUrl = profile.site.url ? profile.site.url.replace(/\/?$/, '/') : '';
+  const canonical = siteUrl ? new URL(page === 'cv' ? 'cv.html' : './', siteUrl).href : '';
+  const schema = {
+    '@context': 'https://schema.org', '@type': 'Person', name: profile.name,
+    alternateName: profile.nativeName, jobTitle: profile.role,
+    affiliation: { '@type': 'CollegeOrUniversity', name: profile.institution.name, url: profile.institution.url },
+    ...(siteUrl ? { url: siteUrl } : {}),
+    ...(profile.email ? { email: profile.email } : {}),
+    sameAs: academicLinks(profile).map(item => item.url)
+  };
+  return `<!doctype html>
+<html lang="${profile.site.language}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>${escape(title)}</title>
+  <meta name="description" content="${escape(profile.site.description)}">
+  <meta name="theme-color" content="#fcfcfb">
+  ${profile.site.draft ? '<meta name="robots" content="noindex, nofollow">' : ''}
+  ${canonical ? `<link rel="canonical" href="${escape(canonical)}">` : ''}
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="${escape(title)}">
+  <meta property="og:description" content="${escape(profile.site.description)}">
+  ${canonical ? `<meta property="og:url" content="${escape(canonical)}">` : ''}
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script src="assets/site.js" defer></script>
+  <script type="application/ld+json">${JSON.stringify(schema).replace(/</g, '\\u003c')}</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  ${profile.site.draft ? '<aside class="draft-banner"><span class="container">Working draft <span class="draft-detail">· CV and academic links to follow</span></span></aside>' : ''}
+  <header class="site-header container">
+    <a class="site-name" href="./">${escape(profile.name)}</a>
+    <nav class="desktop-nav" aria-label="Main navigation">${navigation(profile, page)}</nav>
+    <details class="mobile-nav">
+      <summary>Menu <span aria-hidden="true">+</span></summary>
+      <nav aria-label="Mobile navigation">${navigation(profile, page)}</nav>
+    </details>
+  </header>
+  <main id="main" class="container" tabindex="-1">${body}</main>
+  <footer class="site-footer container">
+    <p>© ${profile.site.updated.slice(0, 4)} ${escape(profile.name)}<span class="footer-affiliation"> · ${escape(profile.institution.name)}</span></p>
+    <p>Updated <time datetime="${profile.site.updated}">${formattedDate(profile.site.updated)}</time></p>
+  </footer>
+  <p class="screen-reader-only" role="status" id="copy-status"></p>
+</body>
+</html>
+`;
+}
+
+function section(id, title, content, subtitle = '') {
+  return `<section class="content-section" id="${id}" aria-labelledby="${id}-heading">
+    <div class="section-label"><h2 id="${id}-heading">${title}</h2>${subtitle ? `<p>${escape(subtitle)}</p>` : ''}</div>
+    <div class="section-content">${content}</div>
+  </section>`;
+}
+
+function research(profile) {
+  if (!profile.research.length) return '';
+  return section('research', 'Research interests', `<div class="research-list">${profile.research.map(item => `
+    <article class="research-item"><h3>${escape(item.title)}</h3><p>${escape(item.description)}</p>${links(item.links)}</article>`).join('')}</div>`);
+}
+
+function publications(profile) {
+  if (!profile.publications.length) return '';
+  const items = profile.publications.map((item, index) => `<li class="publication">
+    <p class="entry-meta">${escape(item.year)}${item.language ? ` · ${escape(item.language)}` : ''}${item.status && item.status !== 'Published' ? ` · ${escape(item.status)}` : ''}</p>
+    <h3>${escape(item.title)}</h3>
+    ${item.originalTitle ? `<p class="original-title" lang="ko">${escape(item.originalTitle)}</p>` : ''}
+    <p class="authors">${escape(item.authors)}</p>
+    <p class="venue">${escape(item.venue)}</p>
+    ${links(item.links)}
+    ${item.bibtex ? `<details class="citation"><summary>BibTeX</summary><pre id="bibtex-${index}">${escape(item.bibtex)}</pre><button type="button" data-copy-target="bibtex-${index}" hidden>Copy BibTeX</button></details>` : ''}
+  </li>`).join('');
+  return section('publications', 'Publications', `<ol class="entry-list publication-list">${items}</ol>`);
+}
+
+function talks(profile) {
+  if (!profile.talks.length) return '';
+  return section('talks', 'Talks & posters', `<ul class="entry-list">${profile.talks.map(item => `<li>
+    <p class="entry-meta">${escape(item.date)}${item.type ? ` · ${escape(item.type)}` : ''}</p>
+    <h3>${escape(item.title)}</h3><p>${escape(item.venue)}</p>${links(item.links)}
+  </li>`).join('')}</ul>`);
+}
+
+function software(profile) {
+  if (!profile.software.length) return '';
+  return section('software', 'Research software', profile.software.map(item => `<article class="software-item">
+    <h3>${escape(item.title)}${item.subtitle ? ` <span class="native-subtitle" lang="ko">${escape(item.subtitle)}</span>` : ''}</h3>
+    <p>${escape(item.description)}</p>${links(item.links)}
+  </article>`).join(''));
+}
+
+function cvEntries(entries) {
+  return `<ul class="entry-list cv-list">${entries.map(item => `<li>
+    <p class="entry-meta">${escape(item.period || item.year || '')}</p>
+    <h3>${escape(item.title)}</h3>${item.institution ? `<p>${escape(item.institution)}</p>` : ''}
+    ${item.description ? `<p class="entry-description">${escape(item.description)}</p>` : ''}${links(item.links)}
+  </li>`).join('')}</ul>`;
+}
+
+function cvDownload(profile) {
+  if (!profile.cv.url) return '';
+  return `<div class="cv-download">${link(profile.cv.url, 'View CV (PDF)', 'button-link')}${profile.cv.updated ? `<span>Updated ${escape(profile.cv.updated)}</span>` : ''}</div>${profile.cv.note ? `<p class="small-note">${escape(profile.cv.note)}</p>` : ''}`;
+}
+
+export function renderHome(profile) {
+  const portrait = profile.portrait.src ? `<figure class="portrait"><img src="${escape(profile.portrait.src)}" alt="${escape(profile.portrait.alt)}" width="320" height="360">${profile.portrait.caption ? `<figcaption>${escape(profile.portrait.caption)}</figcaption>` : ''}</figure>` : '';
+  const intro = `<section class="introduction${portrait ? ' with-portrait' : ''}" id="about" aria-labelledby="name-heading">
+    <div class="identity">
+      <p class="eyebrow">${escape(profile.department)}, ${escape(profile.institution.name)}</p>
+      <h1 id="name-heading">${escape(profile.name)}</h1>
+      ${profile.nativeName ? `<p class="native-name" lang="ko">${escape(profile.nativeName)}</p>` : ''}
+      <p class="position">${escape(profile.role)}<br>${link(profile.institution.url, profile.institution.name)}</p>
+      ${profile.email ? `<a class="email-link" href="mailto:${escape(profile.email)}">${escape(profile.email)}</a>` : ''}
+      ${links(academicLinks(profile))}
+    </div>
+    <div class="biography"><p class="lead">${escape(profile.introduction)}</p>${paragraphs(profile.about)}${profile.cv.url ? `<p class="intro-cv">${link(profile.cv.url, 'Curriculum vitae (PDF)')}</p>` : ''}</div>
+    ${portrait}
+  </section>`;
+  const cv = hasCv(profile) ? section('curriculum-vitae', 'Curriculum vitae', `<p>${escape(profile.role)}<br>${escape(profile.department)}, ${escape(profile.institution.name)}</p><p>${link('cv.html', 'Academic background')}</p>`) : '';
+  const contact = profile.email ? section('contact', 'Contact', `<p>${link(`mailto:${profile.email}`, profile.email)}</p><p>${escape(profile.department)}<br>${escape(profile.institution.name)}${profile.location ? `<br>${escape(profile.location)}` : ''}</p>`) : '';
+  return document(profile, 'home', intro + research(profile) + publications(profile) + talks(profile) + software(profile) + cv + contact);
+}
+
+export function renderCv(profile) {
+  const current = `<header class="page-intro"><p class="eyebrow">${escape(profile.name)}</p><h1>Curriculum vitae</h1>${cvDownload(profile)}${profile.site.draft && !profile.cv.url ? '<p class="small-note">A full CV will be added here.</p>' : ''}</header>`;
+  const appointment = section('current', 'Current position', `<h3>${escape(profile.role)}</h3><p>${escape(profile.department)}<br>${link(profile.institution.url, profile.institution.name)}</p>`);
+  const education = profile.education.length ? section('education', 'Education', cvEntries(profile.education)) : '';
+  const experience = profile.experience.length ? section('experience', 'Research experience', cvEntries(profile.experience)) : '';
+  const awards = profile.awards.length ? section('awards', 'Honors & awards', cvEntries(profile.awards)) : '';
+  return document(profile, 'cv', current + appointment + education + experience + awards + publications(profile) + talks(profile));
+}
+
+export function renderNotFound(profile) {
+  return `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Page not found | ${escape(profile.name)}</title><style>body{max-width:36rem;margin:15vh auto;padding:1.5rem;font:1.1rem/1.7 Georgia,serif;color:#242e32}a{color:#315b54}</style><h1>Page not found</h1><p>This page may have moved.</p><a href="${escape(profile.site.url || './')}">Return to ${escape(profile.name)}’s homepage</a></html>`;
+}

@@ -1,0 +1,71 @@
+# Eunchan Lee — personal academic homepage
+
+이은찬의 영문 연구자 홈페이지입니다. 흰 배경, 문서형 레이아웃, 차분한 초록색 링크를 사용합니다. Node.js의 기본 기능만으로 완성된 HTML을 생성하며, 페이지 내용과 메뉴는 JavaScript를 꺼도 표시됩니다.
+
+## 로컬 미리보기
+
+Node.js 22 이상에서 실행합니다. 패키지 설치는 필요 없습니다.
+
+```powershell
+node scripts/preview.mjs
+```
+
+브라우저에서 http://127.0.0.1:4173 으로 접속합니다. `content/profile.json` 또는 `assets/` 수정 시 자동으로 다시 생성되며 브라우저 새로고침으로 확인할 수 있습니다. 템플릿인 `scripts/site.mjs`를 수정했다면 미리보기 서버를 다시 시작하세요.
+
+```powershell
+node scripts/check.mjs
+node scripts/build.mjs
+```
+
+생성된 `dist/index.html`을 직접 열어도 홈페이지를 확인할 수 있습니다.
+
+## 내용 수정
+
+내용은 `content/profile.json`, 디자인은 `assets/styles.css`, HTML 생성은 `scripts/site.mjs`에서 관리합니다. 앞으로 이 프로젝트 대화에 수정 내용을 보내주면 같은 파일에 반영합니다.
+
+- `name`, `nativeName`, `role`, `department`, `institution`: 이름과 현재 소속
+- `introduction`, `about`: 소개. HTML을 넣지 않는 일반 텍스트입니다.
+- `research`: 연구 관심사. 각 항목은 `title`, `description`, `links`를 가집니다.
+- `publications`, `talks`: 확인된 논문과 발표를 추가하면 메뉴와 본문에 자동으로 나타납니다. 빈 목록은 표시하지 않습니다.
+- `profiles`: Google Scholar, ORCID, NASA ADS, GitHub 주소. 없는 링크는 숨깁니다.
+- `email`: 홈페이지에 공개할 이메일
+- `portrait`: 사진을 `assets/images/`에 넣고 `src`, `alt`, 필요하면 `caption`을 지정합니다. 사진이 없으면 사진 없는 문서형 구성을 사용합니다.
+- `cv`: PDF를 `assets/documents/`에 넣고 `url`에 파일 경로를 적습니다. 예: `assets/documents/eunchan-lee-cv.pdf`. `updated`는 PDF 자체의 갱신 시점입니다. `note`에 입학 전 CV 등 파일의 범위를 명시할 수 있습니다.
+- `education`, `experience`, `awards`: CV 페이지에 표시할 이력. 없는 날짜나 실적은 추정하지 않습니다.
+- `site.updated`: 확인된 내용을 수정한 날짜
+
+항목 작성 예시는 [content/EXAMPLES.md](content/EXAMPLES.md)에 있습니다. 실제 논문·학위·실적 대신 예시를 공개하지 마세요.
+
+## GitHub Pages 배포
+
+배포 대상은 [ecsupernova78.github.io](https://ecsupernova78.github.io/)이며 저장소 이름은 `ecsupernova78.github.io`입니다. 다른 프로젝트 저장소의 하위 경로에도 상대 링크가 작동합니다.
+
+1. 저장소를 만들고 이 소스를 `main`에 올립니다.
+2. 저장소의 **Settings → Pages → Build and deployment → Source**에서 **GitHub Actions**를 선택합니다.
+3. `site.url`에 최종 HTTPS 주소를 적고 실제 내용 확인 후 `site.draft`를 `false`로 변경합니다.
+4. `main`에 push하면 `.github/workflows/pages.yml`이 내용·내부 링크를 확인하고 배포합니다.
+
+`node scripts/build.mjs --production`은 draft 상태이거나 최종 주소가 없는 경우 실패합니다. 로컬 작업 초안이 공개되는 것을 막기 위한 프로젝트 동작입니다. 실제 승인 여부는 사용자와의 대화에서 확인합니다.
+
+GitHub 공식 문서: [GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages), [사용자 지정 워크플로](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages).
+
+## Render 대안
+
+동일 저장소를 Render의 **Static Site**로 연결하거나 `render.yaml`로 생성합니다.
+
+- Build command: `node scripts/check.mjs && node scripts/build.mjs --production`
+- Publish directory: `dist`
+- `site.url`: 실제 Render URL 또는 사용자 도메인
+
+별도 백엔드·데이터베이스·유료 Web Service가 필요하지 않습니다. [Render Static Sites 안내](https://render.com/docs/static-sites).
+
+## 현재 내용의 근거
+
+- 이름, 소속, 학위과정, 연구 관심사, 영문 중심 구성: 2026-12-04 사용자 제공.
+- Mutual Visibility 프로젝트: 사용자가 언급한 기존 작업의 README와 GitHub 저장소.
+- 이메일, ORCID, Google Scholar 및 GitHub 계정: 2026-12-04 사용자 제공·확인.
+- 논문 두 편: 사용자가 본인 논문이라고 확인했으며, 서지정보는 [2025년 KCI 기록](https://www.kci.go.kr/kciportal/landing/article.kci?arti_id=ART003209899)과 [2023년 KCI 기록](https://www.kci.go.kr/kciportal/landing/article.kci?arti_id=ART003030665)으로 검증했습니다. 공식 영문 제목을 사용하되 2025년 기록의 `Confessionin` 붙임 표기만 `Confession in`으로 바로잡았습니다. 공저자 이름과 저널명은 원문 표기를 보존합니다.
+- 입학 연도, 지도교수, 세부 연구 성과, 학회 발표, 수상 실적은 아직 제공되지 않았으므로 기재하지 않았습니다.
+- CV와 사진은 제공받은 후 반영합니다. CV 파일 또는 실제 이력이 없는 동안 공개 화면의 CV 메뉴를 숨깁니다.
+
+외부 분석 스크립트나 방문자 추적, 외부 폰트 호출을 추가하지 않았습니다.

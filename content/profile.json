@@ -1,0 +1,89 @@
+{
+  "site": {
+    "draft": false,
+    "url": "https://ecsupernova78.github.io/",
+    "language": "en",
+    "updated": "2026-12-04",
+    "description": "Eunchan Lee is a graduate student in the integrated M.S.–Ph.D. program in Physics at KAIST, interested in low-frequency VLBI, SKA-Low VLBI, and fast radio burst observations."
+  },
+  "name": "Eunchan Lee",
+  "nativeName": "이은찬",
+  "role": "Integrated M.S.–Ph.D. student",
+  "department": "Department of Physics",
+  "institution": { "name": "KAIST", "url": "https://www.kaist.ac.kr/en/" },
+  "email": "eunchan_supernova@kaist.ac.kr",
+  "location": "",
+  "portrait": { "src": "", "alt": "Eunchan Lee", "caption": "" },
+  "introduction": "I am a graduate student in the integrated M.S.–Ph.D. program in the Department of Physics at KAIST.",
+  "about": [
+    "My research interests lie in observational astronomy, particularly low-frequency very long baseline interferometry (VLBI), SKA-Low VLBI, and observations of fast radio bursts (FRBs)."
+  ],
+  "profiles": {
+    "googleScholar": "https://scholar.google.com/citations?user=Y5hZkmEAAAAJ&hl=en",
+    "orcid": "https://orcid.org/0009-0006-9691-5118",
+    "ads": "",
+    "github": "https://github.com/ecsupernova78"
+  },
+  "research": [
+    {
+      "title": "Low-frequency VLBI",
+      "description": "Very long baseline interferometry at low radio frequencies.",
+      "links": []
+    },
+    {
+      "title": "SKA-Low VLBI",
+      "description": "VLBI observations with SKA-Low.",
+      "links": []
+    },
+    {
+      "title": "Fast radio bursts",
+      "description": "Observational studies of fast radio bursts.",
+      "links": []
+    }
+  ],
+  "publications": [
+    {
+      "title": "A Study on the Transformation of Biblical Motifs and the Layered Meanings of Confession in Yi Sang’s “A Poem Like This”",
+      "originalTitle": "이상의 ｢이런詩｣에 나타난 성경 모티프의 변용과 고백의 중층적 의미 연구",
+      "authors": "이은찬, 이수정",
+      "year": "2025",
+      "venue": "한국학연구, 77, 271–292",
+      "language": "In Korean",
+      "status": "Published",
+      "links": [
+        { "label": "DOI", "url": "https://doi.org/10.23033/inhaks.2025..77.009" },
+        { "label": "Journal record", "url": "https://www.kci.go.kr/kciportal/landing/article.kci?arti_id=ART003209899" }
+      ],
+      "bibtex": "@article{Lee2025YiSang,\n  author = {{이은찬} and {이수정}},\n  title = {이상의 ｢이런詩｣에 나타난 성경 모티프의 변용과 고백의 중층적 의미 연구},\n  journal = {한국학연구},\n  year = {2025},\n  number = {77},\n  pages = {271--292},\n  doi = {10.23033/inhaks.2025..77.009}\n}"
+    },
+    {
+      "title": "A Comparative Study on Information Processing of Human and Avatar Sign Words during Korean Sign Language Word Recognition",
+      "originalTitle": "한국수어의 단어 재인 과정에서 나타나는 사람 및 아바타 수어 영상에 대한 정보처리 양상 비교 연구",
+      "authors": "이은찬, 백현아, 최원일, 김태욱",
+      "year": "2023",
+      "venue": "장애인복지연구, 14(2), 186–209",
+      "language": "In Korean",
+      "status": "Published",
+      "links": [
+        { "label": "DOI", "url": "https://doi.org/10.36064/koddi.2023.14.2.007" },
+        { "label": "Journal record", "url": "https://www.kci.go.kr/kciportal/landing/article.kci?arti_id=ART003030665" }
+      ],
+      "bibtex": "@article{Lee2023KSL,\n  author = {{이은찬} and {백현아} and {최원일} and {김태욱}},\n  title = {한국수어의 단어 재인 과정에서 나타나는 사람 및 아바타 수어 영상에 대한 정보처리 양상 비교 연구},\n  journal = {장애인복지연구},\n  year = {2023},\n  volume = {14},\n  number = {2},\n  pages = {186--209},\n  doi = {10.36064/koddi.2023.14.2.007}\n}"
+    }
+  ],
+  "talks": [],
+  "software": [
+    {
+      "title": "Mutual Visibility",
+      "subtitle": "공통하늘",
+      "description": "A tool for finding when astronomical targets are simultaneously visible from multiple observing sites.",
+      "links": [
+        { "label": "Source code", "url": "https://github.com/ecsupernova78/Project_mutual_visibility_260811" }
+      ]
+    }
+  ],
+  "cv": { "url": "", "updated": "", "note": "" },
+  "education": [],
+  "experience": [],
+  "awards": []
+}

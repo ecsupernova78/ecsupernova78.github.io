@@ -1,0 +1,14 @@
+{
+  "name": "eunchan-lee-homepage",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Eunchan Lee — personal academic homepage",
+  "scripts": {
+    "dev": "node scripts/preview.mjs",
+    "build": "node scripts/build.mjs",
+    "build:production": "node scripts/build.mjs --production",
+    "check": "node scripts/check.mjs"
+  },
+  "engines": { "node": ">=22" }
+}

@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: eunchan-lee-homepage
+    runtime: static
+    buildCommand: node scripts/check.mjs && node scripts/build.mjs --production
+    staticPublishPath: ./dist
+    autoDeployTrigger: commit
+    envVars:
+      - key: NODE_VERSION
+        value: 24
+    headers:
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin
