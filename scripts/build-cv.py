@@ -183,7 +183,7 @@ def main():
     for item in p['teaching']:
         course = item['title'].removeprefix('Teaching Assistant, ')
         block([dated_row(f"<b>{text(item['institution'])}</b> - {text(course)}",item['period'])],after=3)
-    heading('Awards')
+    heading('Honors and scholarships')
     for item in p['awards']:
         entry(item)
     heading('Schools and workshops')

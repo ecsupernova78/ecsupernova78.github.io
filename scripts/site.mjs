@@ -148,7 +148,7 @@ function document(profile, page, body) {
   <meta name="color-scheme" content="light">
   <title>${escape(title)}</title>
   <meta name="description" content="${escape(profile.site.description)}">
-  <meta name="theme-color" content="#fcfcfb">
+  <meta name="theme-color" content="${page === 'home' ? '#10151d' : '#ffffff'}">
   ${profile.site.draft ? '<meta name="robots" content="noindex, nofollow">' : ''}
   ${canonical ? `<link rel="canonical" href="${escape(canonical)}">` : ''}
   <meta property="og:type" content="profile">
@@ -156,6 +156,7 @@ function document(profile, page, body) {
   <meta property="og:description" content="${escape(profile.site.description)}">
   ${canonical ? `<meta property="og:url" content="${escape(canonical)}">` : ''}
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/noto-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/styles.css">
   <script src="assets/site.js" defer></script>
   <script type="application/ld+json">${JSON.stringify(schema).replace(/</g, '\\u003c')}</script>
@@ -163,13 +164,15 @@ function document(profile, page, body) {
 <body class="page-${page}">
   <a class="skip-link" href="#main">Skip to content</a>
   ${profile.site.draft ? '<aside class="draft-banner"><span class="container">Working draft <span class="draft-detail">· CV and academic links to follow</span></span></aside>' : ''}
-  <header class="site-header container">
+  <header class="site-header">
+    <div class="header-inner container">
     <a class="site-name" href="./">${escape(profile.name)}</a>
     <nav class="desktop-nav" aria-label="Main navigation">${navigation(profile, page)}</nav>
     <details class="mobile-nav">
       <summary>Menu <span aria-hidden="true">+</span></summary>
       <nav aria-label="Mobile navigation">${navigation(profile, page)}</nav>
     </details>
+    </div>
   </header>
   <main id="main" class="container" tabindex="-1">${body}</main>
   <footer class="site-footer container">
@@ -251,38 +254,39 @@ function software(profile) {
   </article>`).join(''));
 }
 
-function cvEntries(entries) {
+function cvEntries(entries, education = false) {
   return `<ul class="entry-list cv-list">${entries.map(item => `<li>
-    <p class="entry-meta">${escape(item.period || item.year || '')}</p>
-    <h3>${escape(item.title)}</h3>${item.institution ? `<p>${escape(item.institution)}</p>` : ''}
+    <div class="entry-heading"><h3>${escape(education ? item.institution || item.title : item.title)}</h3>
+    <p class="entry-meta">${escape(item.period || item.year || '')}</p></div>
+    ${education ? `<p class="entry-institution">${escape(item.title)}</p>` : item.institution ? `<p class="entry-institution">${escape(item.institution)}</p>` : ''}
     ${item.description ? `<p class="entry-description">${escape(item.description)}</p>` : ''}${links(item.links)}
   </li>`).join('')}</ul>`;
 }
 
 function cvDownload(profile) {
   if (!profile.cv.url) return '';
-  return `<div class="cv-download">${link(profile.cv.url, 'View CV (PDF)', 'button-link')}${profile.cv.updated ? `<span>Updated ${escape(profile.cv.updated)}</span>` : ''}</div>${profile.cv.note ? `<p class="small-note">${escape(profile.cv.note)}</p>` : ''}`;
+  return `<div class="cv-download"><p><strong>Full CV</strong><span>PDF${profile.cv.updated ? ` · Updated ${escape(profile.cv.updated)}` : ''}</span></p><div class="cv-actions">${link(profile.cv.url, 'View PDF', 'button-link')}<a class="button-link" href="${escape(profile.cv.url)}" download>Download</a></div></div>${profile.cv.note ? `<p class="small-note">${escape(profile.cv.note)}</p>` : ''}`;
 }
 
 export function renderHome(profile) {
   const portrait = profile.portrait.src ? `<figure class="portrait"><img src="${escape(profile.portrait.src)}" alt="${escape(profile.portrait.alt)}" width="320" height="360">${profile.portrait.caption ? `<figcaption>${escape(profile.portrait.caption)}</figcaption>` : ''}</figure>` : '';
-  const intro = `<section class="introduction${portrait ? ' with-portrait' : ''}" id="about" aria-labelledby="name-heading">
+  const intro = `<section class="introduction container${portrait ? ' with-portrait' : ''}" id="about" aria-labelledby="name-heading">
     <div class="identity">
       <p class="eyebrow">${escape(profile.department)}, ${escape(profile.institution.name)}</p>
       <h1 id="name-heading">${escape(profile.name)}</h1>
       ${profile.nativeName ? `<p class="native-name" lang="ko">${escape(profile.nativeName)}</p>` : ''}
-      <p class="position">${escape(profile.role)}<br>${link(profile.institution.url, profile.institution.name)}</p>
-      ${profile.email ? `<a class="email-link" href="mailto:${escape(profile.email)}">${escape(profile.email)}</a>` : ''}
+      <p class="position">${escape(profile.role)}</p>
+      <div class="hero-actions">${profile.email ? `<a class="button-link email-link" href="mailto:${escape(profile.email)}">${escape(profile.email)}</a>` : ''}${profile.cv.url ? link(profile.cv.url, 'Curriculum vitae', 'button-link') : ''}</div>
       ${links(academicLinks(profile))}
     </div>
-    <div class="biography"><p class="lead">${escape(profile.introduction)}</p>${paragraphs(profile.about)}${profile.cv.url ? `<p class="intro-cv">${link(profile.cv.url, 'Curriculum vitae (PDF)')}</p>` : ''}</div>
+    <div class="biography"><p class="lead">${escape(profile.introduction)}</p>${paragraphs(profile.about)}</div>
     ${portrait}
   </section>`;
   return document(profile, 'home', intro);
 }
 
 function pageIntro(profile, title, content = '') {
-  return `<header class="page-intro"><p class="eyebrow">${escape(profile.name)}</p><h1>${escape(title)}</h1>${content}</header>`;
+  return `<header class="page-intro"><h1>${escape(title)}</h1>${content}</header>`;
 }
 
 export function renderResearch(profile) {
@@ -298,10 +302,10 @@ export function renderTalks(profile) {
 }
 
 export function renderCv(profile) {
-  const current = `<header class="page-intro"><p class="eyebrow">${escape(profile.name)}</p><h1>Curriculum vitae</h1>${cvDownload(profile)}${profile.site.draft && !profile.cv.url ? '<p class="small-note">A full CV will be added here.</p>' : ''}</header>`;
-  const education = profile.education.length ? section('education', 'Education', cvEntries(profile.education)) : '';
+  const current = `<header class="page-intro"><h1>Curriculum vitae</h1>${cvDownload(profile)}${profile.site.draft && !profile.cv.url ? '<p class="small-note">A full CV will be added here.</p>' : ''}</header>`;
+  const education = profile.education.length ? section('education', 'Education', cvEntries(profile.education, true)) : '';
   const experience = profile.experience.length ? section('experience', 'Research experience', cvEntries(profile.experience)) : '';
-  const awards = profile.awards.length ? section('awards', 'Honors & awards', cvEntries(profile.awards)) : '';
+  const awards = profile.awards.length ? section('awards', 'Honors & scholarships', cvEntries(profile.awards)) : '';
   const teaching = profile.teaching.length ? section('teaching', 'Teaching', cvEntries(profile.teaching)) : '';
   const training = profile.training.length ? section('training', 'Schools & workshops', cvEntries(profile.training)) : '';
   const activities = profile.academicActivities.length ? section('activities', 'Meetings & lab activities', cvEntries(profile.academicActivities)) : '';
@@ -311,5 +315,5 @@ export function renderCv(profile) {
 }
 
 export function renderNotFound(profile) {
-  return `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Page not found | ${escape(profile.name)}</title><style>body{max-width:36rem;margin:15vh auto;padding:1.5rem;font:1.1rem/1.7 Georgia,serif;color:#242e32}a{color:#315b54}</style><h1>Page not found</h1><p>This page may have moved.</p><a href="${escape(profile.site.url || './')}">Return to ${escape(profile.name)}’s homepage</a></html>`;
+  return `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Page not found | ${escape(profile.name)}</title><style>body{max-width:36rem;margin:15vh auto;padding:1.5rem;font:1.1rem/1.7 'Segoe UI',sans-serif;color:#161a20}a{color:#8a6a2f}</style><h1>Page not found</h1><p>This page may have moved.</p><a href="${escape(profile.site.url || './')}">Return to ${escape(profile.name)}’s homepage</a></html>`;
 }

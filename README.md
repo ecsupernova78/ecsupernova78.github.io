@@ -1,6 +1,6 @@
 # Eunchan Lee — personal academic homepage
 
-이은찬의 영문 연구자 홈페이지입니다. 흰 배경, 문서형 레이아웃, 차분한 초록색 링크를 사용합니다. Node.js의 기본 기능만으로 완성된 HTML을 생성하며, 페이지 내용과 메뉴는 JavaScript를 꺼도 표시됩니다.
+이은찬의 영문 연구자 홈페이지입니다. Minjae Kim 사이트를 참고한 짙은 남색 첫 화면, 금색 강조, 산세리프 서체와 흰 배경의 문서형 세부 페이지를 사용합니다. Node.js의 기본 기능만으로 완성된 HTML을 생성하며, 페이지 내용과 메뉴는 JavaScript를 꺼도 표시됩니다. Noto Sans 영문 서체는 `assets/fonts/`에 라이선스와 함께 포함되어 있습니다.
 
 ## 로컬 미리보기
 

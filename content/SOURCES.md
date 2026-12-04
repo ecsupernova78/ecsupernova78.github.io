@@ -72,3 +72,9 @@ The user confirmed that “Lab Event” means public ObsCAL News and the previou
 - Group-only social events, seminar attendance without a named participant, and the November 4 embassy reception are not assumed to be personal attendance records.
 
 The PDF was restyled using the original's US Letter paper, centered name, black serif text, uppercase ruled headings, and right-aligned dates. It retains the current public email; the original private phone number and old email remain omitted.
+
+## Scholarship and theme update, 5 December 2026
+
+- The user confirmed selection for the National Research Foundation of Korea's 2026 석사우수장학금. “Master's Excellence Scholarship” is a descriptive English translation; the supplied Korean name is retained. No award amount, selection month, or grant identifier was supplied.
+- The user requested the overall format of [Minjae Kim's homepage](https://minjaekim0827.github.io/): a dark navy introduction, restrained gold accents, sans-serif typography, and narrow white pages for detailed academic records. Existing separate page URLs remain in use.
+- No photographs or personal text were copied from the reference. Noto Sans is self-hosted under the SIL Open Font License; its license is included in `assets/fonts/OFL.txt`.
