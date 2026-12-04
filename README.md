@@ -19,6 +19,16 @@ node scripts/build.mjs
 
 생성된 `dist/index.html`을 직접 열어도 홈페이지를 확인할 수 있습니다.
 
+## 페이지 구성
+
+- `/`: 이름, 소속, 소개, 이메일과 학술 프로필
+- `/research.html`: 연구 관심사와 Mutual Visibility 소프트웨어
+- `/publications.html`: 학술지 논문과 저서
+- `/talks.html`: 발표·포스터와 공동저자 학회 실적
+- `/cv.html`: 학력·경력·교육·학술 활동 및 전체 PDF CV
+
+상단 메뉴는 별도 HTML 페이지로 연결됩니다. 각 페이지는 직접 접속하거나 새로고침할 수 있고 현재 메뉴가 표시됩니다. 새 페이지를 추가할 때는 `scripts/site.mjs`의 `sitePages()`에 등록하면 메뉴·빌드·사이트맵·링크 검증에 함께 반영됩니다.
+
 ## 내용 수정
 
 내용은 `content/profile.json`, 디자인은 `assets/styles.css`, HTML 생성은 `scripts/site.mjs`에서 관리합니다. 앞으로 이 프로젝트 대화에 수정 내용을 보내주면 같은 파일에 반영합니다.

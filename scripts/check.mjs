@@ -1,17 +1,23 @@
 import { readFile, stat } from 'node:fs/promises';
 import path from 'node:path';
 import { build } from './build.mjs';
-import { output, hasCv } from './site.mjs';
+import { output, sitePages } from './site.mjs';
 
 try {
   const profile = await build();
   const failures = [];
   const pages = new Map();
-  for (const name of ['index.html', ...(hasCv(profile) ? ['cv.html'] : [])]) pages.set(name, await readFile(path.join(output, name), 'utf8'));
+  for (const { file } of sitePages(profile)) pages.set(file, await readFile(path.join(output, file), 'utf8'));
   for (const [name, html] of pages) {
     const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(match => match[1]);
     if (new Set(ids).size !== ids.length) failures.push(`${name}: duplicate HTML IDs.`);
     if ([...html.matchAll(/<h1\b/g)].length !== 1) failures.push(`${name}: must contain one h1.`);
+    const canonical = new URL(name === 'index.html' ? './' : name, profile.site.url || 'https://preview.invalid/').href;
+    if (profile.site.url && !html.includes(`rel="canonical" href="${canonical}"`)) failures.push(`${name}: incorrect canonical URL.`);
+    for (const nav of html.matchAll(/<nav\b[^>]*>([\s\S]*?)<\/nav>/g)) {
+      if (/href="[^\"]*#/.test(nav[1])) failures.push(`${name}: navigation must link to separate pages.`);
+      if ([...nav[1].matchAll(/aria-current="page"/g)].length !== 1) failures.push(`${name}: navigation must identify the current page.`);
+    }
     for (const match of html.matchAll(/\b(?:href|src)="([^"]*)"/g)) {
       const value = match[1].replace(/&amp;/g, '&');
       if (!value) { failures.push(`${name}: empty link.`); continue; }
@@ -32,6 +38,7 @@ try {
     if (profile.site.draft && !html.includes('noindex, nofollow')) failures.push(`${name}: draft must be excluded from search indexing.`);
     if (!profile.site.draft && html.includes('Working draft')) failures.push(`${name}: published page contains draft notice.`);
   }
+  if (/<section[^>]*id="(?:research|publications|talks|software)"/.test(pages.get('index.html'))) failures.push('Home should contain only the profile introduction.');
   if (failures.length) throw new Error(failures.join('\n'));
   console.log('Passed: content validation, generated pages, unique headings/IDs, local links, anchors, assets, and draft metadata.');
 } catch (error) {

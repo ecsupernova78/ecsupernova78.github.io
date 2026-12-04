@@ -102,23 +102,25 @@ export function hasCv(profile) {
   return Boolean(profile.site.draft || profile.cv.url || profile.education.length || profile.experience.length || profile.awards.length);
 }
 
+export function sitePages(profile) {
+  return [
+    { key: 'home', label: 'Home', title: '', file: 'index.html', url: './', render: renderHome },
+    ...(profile.research.length || profile.software.length ? [{ key: 'research', label: 'Research', title: 'Research', file: 'research.html', url: 'research.html', render: renderResearch }] : []),
+    ...(profile.publications.length || profile.books.length ? [{ key: 'publications', label: 'Publications', title: 'Publications', file: 'publications.html', url: 'publications.html', render: renderPublications }] : []),
+    ...(profile.talks.length || profile.conferenceContributions.length ? [{ key: 'talks', label: 'Talks & posters', title: 'Talks & posters', file: 'talks.html', url: 'talks.html', render: renderTalks }] : []),
+    ...(hasCv(profile) ? [{ key: 'cv', label: 'CV', title: 'Curriculum vitae', file: 'cv.html', url: 'cv.html', render: renderCv }] : [])
+  ];
+}
+
 function navigation(profile, page) {
-  const prefix = page === 'home' ? '' : './';
-  const items = [{ label: 'About', url: `${prefix}#about` }];
-  if (profile.research.length) items.push({ label: 'Research', url: `${prefix}#research` });
-  if (profile.publications.length) items.push({ label: 'Publications', url: `${prefix}#publications` });
-  if (profile.talks.length) items.push({ label: 'Talks', url: `${prefix}#talks` });
-  else if (profile.conferenceContributions.length) items.push({ label: 'Talks', url: `${prefix}#conference-contributions` });
-  if (profile.software.length) items.push({ label: 'Software', url: `${prefix}#software` });
-  if (hasCv(profile)) items.push({ label: 'CV', url: 'cv.html' });
-  if (profile.email) items.push({ label: 'Contact', url: `${prefix}#contact` });
-  return items.map(item => `<a href="${item.url}"${page === 'cv' && item.label === 'CV' ? ' aria-current="page"' : ''}>${item.label}</a>`).join('');
+  return sitePages(profile).map(item => `<a href="${item.url}"${page === item.key ? ' aria-current="page"' : ''}>${escape(item.label)}</a>`).join('');
 }
 
 function document(profile, page, body) {
-  const title = `${page === 'cv' ? 'Curriculum vitae | ' : ''}${profile.name} | ${profile.institution.name}`;
+  const pageInfo = sitePages(profile).find(item => item.key === page);
+  const title = `${pageInfo.title ? `${pageInfo.title} | ` : ''}${profile.name} | ${profile.institution.name}`;
   const siteUrl = profile.site.url ? profile.site.url.replace(/\/?$/, '/') : '';
-  const canonical = siteUrl ? new URL(page === 'cv' ? 'cv.html' : './', siteUrl).href : '';
+  const canonical = siteUrl ? new URL(pageInfo.url, siteUrl).href : '';
   const schema = {
     '@context': 'https://schema.org', '@type': 'Person', name: profile.name,
     alternateName: profile.nativeName, jobTitle: profile.role,
@@ -147,7 +149,7 @@ function document(profile, page, body) {
   <script src="assets/site.js" defer></script>
   <script type="application/ld+json">${JSON.stringify(schema).replace(/</g, '\\u003c')}</script>
 </head>
-<body>
+<body class="page-${page}">
   <a class="skip-link" href="#main">Skip to content</a>
   ${profile.site.draft ? '<aside class="draft-banner"><span class="container">Working draft <span class="draft-detail">· CV and academic links to follow</span></span></aside>' : ''}
   <header class="site-header container">
@@ -193,12 +195,12 @@ function publications(profile) {
     ${links(item.links)}
     ${item.bibtex ? `<details class="citation"><summary>BibTeX</summary><pre id="bibtex-${index}">${escape(item.bibtex)}</pre><button type="button" data-copy-target="bibtex-${index}" hidden>Copy BibTeX</button></details>` : ''}
   </li>`).join('');
-  return section('publications', 'Publications', `<ol class="entry-list publication-list">${items}</ol>`);
+  return section('publications', 'Journal articles', `<ol class="entry-list publication-list">${items}</ol>`);
 }
 
 function talks(profile) {
   if (!profile.talks.length) return '';
-  return section('talks', 'Talks & posters', `<ul class="entry-list">${profile.talks.map(item => `<li>
+  return section('talks', 'Presentations', `<ul class="entry-list">${profile.talks.map(item => `<li>
     <p class="entry-meta">${item.status ? `<strong class="entry-status">${escape(item.status)}</strong> · ` : ''}${escape(item.date)}${item.type ? ` · ${escape(item.type)}` : ''}</p>
     <h3>${escape(item.title)}</h3>${item.authors ? `<p class="authors">${escape(item.authors)}</p>` : ''}<p>${escape(item.venue)}</p>${links(item.links)}
   </li>`).join('')}</ul>`);
@@ -258,14 +260,27 @@ export function renderHome(profile) {
     <div class="biography"><p class="lead">${escape(profile.introduction)}</p>${paragraphs(profile.about)}${profile.cv.url ? `<p class="intro-cv">${link(profile.cv.url, 'Curriculum vitae (PDF)')}</p>` : ''}</div>
     ${portrait}
   </section>`;
-  const cv = hasCv(profile) ? section('curriculum-vitae', 'Curriculum vitae', `<p>${escape(profile.role)}<br>${escape(profile.department)}, ${escape(profile.institution.name)}</p><p>${link('cv.html', 'Academic background')}</p>`) : '';
-  const contact = profile.email ? section('contact', 'Contact', `<p>${link(`mailto:${profile.email}`, profile.email)}</p><p>${escape(profile.department)}<br>${escape(profile.institution.name)}${profile.location ? `<br>${escape(profile.location)}` : ''}</p>`) : '';
-  return document(profile, 'home', intro + research(profile) + publications(profile) + talks(profile) + conferenceContributions(profile) + software(profile) + cv + contact);
+  return document(profile, 'home', intro);
+}
+
+function pageIntro(profile, title, content = '') {
+  return `<header class="page-intro"><p class="eyebrow">${escape(profile.name)}</p><h1>${escape(title)}</h1>${content}</header>`;
+}
+
+export function renderResearch(profile) {
+  return document(profile, 'research', pageIntro(profile, 'Research') + research(profile) + software(profile));
+}
+
+export function renderPublications(profile) {
+  return document(profile, 'publications', pageIntro(profile, 'Publications', links(academicLinks(profile).filter(item => ['Google Scholar', 'ORCID'].includes(item.label)))) + publications(profile) + books(profile));
+}
+
+export function renderTalks(profile) {
+  return document(profile, 'talks', pageIntro(profile, 'Talks & posters') + talks(profile) + conferenceContributions(profile));
 }
 
 export function renderCv(profile) {
   const current = `<header class="page-intro"><p class="eyebrow">${escape(profile.name)}</p><h1>Curriculum vitae</h1>${cvDownload(profile)}${profile.site.draft && !profile.cv.url ? '<p class="small-note">A full CV will be added here.</p>' : ''}</header>`;
-  const appointment = section('current', 'Current position', `<h3>${escape(profile.role)}</h3><p>${escape(profile.department)}<br>${link(profile.institution.url, profile.institution.name)}</p>`);
   const education = profile.education.length ? section('education', 'Education', cvEntries(profile.education)) : '';
   const experience = profile.experience.length ? section('experience', 'Research experience', cvEntries(profile.experience)) : '';
   const awards = profile.awards.length ? section('awards', 'Honors & awards', cvEntries(profile.awards)) : '';
@@ -273,7 +288,7 @@ export function renderCv(profile) {
   const training = profile.training.length ? section('training', 'Schools & workshops', cvEntries(profile.training)) : '';
   const service = profile.service.length ? section('service', 'Service & editorial work', cvEntries(profile.service)) : '';
   const languages = profile.languages.length ? section('languages', 'Languages', cvEntries(profile.languages)) : '';
-  return document(profile, 'cv', current + appointment + education + experience + teaching + awards + publications(profile) + books(profile) + talks(profile) + conferenceContributions(profile) + training + service + languages);
+  return document(profile, 'cv', current + education + experience + teaching + awards + training + service + languages);
 }
 
 export function renderNotFound(profile) {

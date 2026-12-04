@@ -139,9 +139,8 @@ def main():
     entries('Teaching', 'teaching')
     entries('Honors and awards', 'awards')
     if p.get('languages'):
-        heading('Languages')
         for item in p['languages']:
-            story.append(para(f"{item['title']}: {item['description']}"))
+            story.append(para(f"Languages - {item['title']}: {item['description']}"))
 
     story.append(PageBreak())
     story.append(para('Publications', 'page-title'))

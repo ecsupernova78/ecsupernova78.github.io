@@ -8,7 +8,9 @@ The two-page CV supplied by the user was generated on 5 November 2025. It suppor
 
 The public PDF is generated from the website data using the user's current KAIST affiliation and approved public email. The original CV is not included in the repository.
 
-Unconfirmed end dates are not invented. The GIST education entry currently gives its entry date, and two historical appointments give start dates. Graduation date, completion of the two minors, KAIST admission date, and the end dates of the HEDP internship and GS1112 teaching appointment await user confirmation. GPA is not reproduced because its scale and final value have not been provided.
+The user subsequently supplied GIST graduation in February and KAIST admission in March. The year is interpreted as 2026 from the November 2025 undergraduate CV and the current KAIST enrollment. Education now lists March 2021–February 2026 at GIST and March 2026–present at KAIST.
+
+Unconfirmed appointment end dates are not invented: two historical appointments still give start dates. Completion of the two minors and the end dates of the HEDP internship and GS1112 teaching appointment await user confirmation. The minors are omitted from the completed degree entry until confirmed. GPA is not reproduced because its scale and final value have not been provided.
 
 ## Journal articles
 

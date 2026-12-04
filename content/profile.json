@@ -14,7 +14,7 @@
   "email": "eunchan_supernova@kaist.ac.kr",
   "location": "",
   "portrait": { "src": "", "alt": "Eunchan Lee", "caption": "" },
-  "introduction": "I am a graduate student in the integrated M.S.–Ph.D. program in the Department of Physics at KAIST.",
+  "introduction": "I am a graduate student in observational radio astronomy at KAIST.",
   "about": [
     "My research interests lie in observational astronomy, particularly low-frequency very long baseline interferometry (VLBI), SKA-Low VLBI, and observations of fast radio bursts (FRBs)."
   ],
@@ -176,10 +176,15 @@
   },
   "education": [
     {
-      "title": "Physics and Photon Science",
-      "period": "Entered March 2021",
+      "title": "Integrated M.S.–Ph.D. in Physics",
+      "period": "March 2026–present",
+      "institution": "Korea Advanced Institute of Science and Technology (KAIST)",
+      "links": []
+    },
+    {
+      "title": "B.S. in Physics and Photon Science",
+      "period": "March 2021–February 2026",
       "institution": "Gwangju Institute of Science and Technology (GIST)",
-      "description": "Undergraduate studies. Minors in Mathematics and Mind and Behavior are listed in the November 2025 CV.",
       "links": []
     },
     {
@@ -249,6 +254,6 @@
     { "title": "Reporter, GISTNEWS", "period": "March 2021–February 2022", "links": [] }
   ],
   "languages": [
-    { "title": "English", "description": "TOEIC 830, as recorded in the November 2025 CV.", "links": [] }
+    { "title": "English", "description": "TOEIC 830.", "links": [] }
   ]
 }
