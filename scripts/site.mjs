@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 export const root = fileURLToPath(new URL('../', import.meta.url));
 export const output = path.join(root, 'dist');
 const assetRoot = path.join(root, 'assets');
-const additionalLists = ['conferenceContributions', 'books', 'teaching', 'training', 'service', 'academicActivities'];
+const additionalLists = ['conferenceContributions', 'books', 'teaching', 'training', 'service', 'academicActivities', 'ongoingProjects'];
 const escape = (value = '') => String(value).replace(/[&<>"']/g, (character) => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
 }[character]));
@@ -132,7 +132,7 @@ export function hasCv(profile) {
 export function sitePages(profile) {
   return [
     { key: 'home', label: 'Home', title: '', file: 'index.html', url: './', render: renderHome },
-    ...(profile.research.length || profile.software.length ? [{ key: 'research', label: 'Research', title: 'Research', file: 'research.html', url: 'research.html', render: renderResearch }] : []),
+    ...(profile.research.length || profile.ongoingProjects.length || profile.software.length ? [{ key: 'research', label: 'Research', title: 'Research', file: 'research.html', url: 'research.html', render: renderResearch }] : []),
     ...(profile.publications.length || profile.books.length ? [{ key: 'publications', label: 'Publications', title: 'Publications', file: 'publications.html', url: 'publications.html', render: renderPublications }] : []),
     ...(profile.talks.length || profile.conferenceContributions.length ? [{ key: 'talks', label: 'Talks & posters', title: 'Talks & posters', file: 'talks.html', url: 'talks.html', render: renderTalks }] : []),
     ...(hasCv(profile) ? [{ key: 'cv', label: 'CV', title: 'Curriculum vitae', file: 'cv.html', url: 'cv.html', render: renderCv }] : [])
@@ -221,6 +221,11 @@ function research(profile) {
       ${links(item.links)}
     `);
   }).join('');
+}
+
+function ongoingProjects(profile) {
+  if (!profile.ongoingProjects.length) return '';
+  return section('ongoing-projects', 'Ongoing projects', `<ul class="entry-list compact">${profile.ongoingProjects.map(item => `<li><h3>${escape(item.title)}</h3></li>`).join('')}</ul>`, 'Research planning and data analysis.');
 }
 
 function publications(profile) {
@@ -335,7 +340,7 @@ function pageIntro(profile, title, content = '') {
 }
 
 export function renderResearch(profile) {
-  return document(profile, 'research', pageIntro(profile, 'Research') + research(profile) + software(profile));
+  return document(profile, 'research', pageIntro(profile, 'Research') + research(profile) + ongoingProjects(profile) + software(profile));
 }
 
 export function renderPublications(profile) {

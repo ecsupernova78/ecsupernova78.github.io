@@ -36,6 +36,7 @@ node scripts/build.mjs
 - `name`, `nativeName`, `role`, `department`, `institution`: 이름과 현재 소속
 - `introduction`, `about`: 소개. HTML을 넣지 않는 일반 텍스트입니다.
 - `research`: 연구 프로젝트와 관측 주제. `title`, `focus`, `description`, `details`(추가 문단), `links`를 사용합니다. `relatedTalks`에는 `talks[].id` 또는 `conferenceContributions[].id`를 적으면 발표 페이지의 해당 항목으로 연결됩니다. `shortVenue`는 관련 발표 링크 옆의 짧은 행사명입니다.
+- `ongoingProjects`: 연구 계획·분석 단계의 주제 목록. 각 항목의 `title`을 Research의 Ongoing projects에 표시하며, 논문 실적이나 CV 목록에는 포함하지 않습니다.
 - `publications`, `talks`: 확인된 논문과 발표를 추가하면 메뉴와 본문에 자동으로 나타납니다. 빈 목록은 표시하지 않습니다.
 - `profiles`: Google Scholar, ORCID, NASA ADS, GitHub 주소. 없는 링크는 숨깁니다.
 - `email`: 홈페이지에 공개할 이메일

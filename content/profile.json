@@ -3,7 +3,7 @@
     "draft": false,
     "url": "https://ecsupernova78.github.io/",
     "language": "en",
-    "updated": "2026-12-05",
+    "updated": "2026-12-06",
     "description": "Eunchan Lee is a graduate student in the integrated M.S.–Ph.D. program in Physics at KAIST, interested in low-frequency VLBI, SKA-Low VLBI, and fast radio burst observations."
   },
   "name": "Eunchan Lee",
@@ -44,6 +44,12 @@
         { "label": "BURSTT project", "url": "https://www.burstt.org/" }
       ]
     }
+  ],
+  "ongoingProjects": [
+    { "title": "SKA-Low antenna tilting and VLBI sensitivity" },
+    { "title": "Pulsar detection with BURSTT-Pyeongchang" },
+    { "title": "RFI mitigation for BURSTT observations" },
+    { "title": "VLBI operation of BURSTT-Pyeongchang" }
   ],
   "publications": [
     {
