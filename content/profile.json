@@ -43,8 +43,7 @@
       "details": ["My 2026 activities also included a BURSTT research visit to NTU and ASIAA in Taiwan, and RFI measurements at KVN Pyeongchang."],
       "relatedTalks": ["burstt-instrumentation", "korea-australia-vlbi"],
       "links": [
-        { "label": "BURSTT project", "url": "https://www.burstt.org/" },
-        { "label": "Fieldwork and visits", "url": "https://astro.kaist.ac.kr/news" }
+        { "label": "BURSTT project", "url": "https://www.burstt.org/" }
       ]
     },
     {
@@ -118,7 +117,7 @@
       "date": "14–16 October 2026",
       "type": "Presentation",
       "venue": "2026 Fall Korean Astronomical Society Meeting, Gwacheon National Science Museum, Korea",
-      "links": [{ "label": "Group record", "url": "https://astro.kaist.ac.kr/news" }]
+      "links": []
     },
     {
       "id": "lambda-burstt-science-preparation",
@@ -208,9 +207,11 @@
       "links": []
     },
     {
-      "title": "Summer Session",
+      "title": "Summer Term (visiting student)",
+      "type": "Visiting student",
       "period": "June–August 2025",
       "institution": "Boston University",
+      "description": "Coursework: Solar system, Statistics",
       "links": []
     }
   ],
@@ -227,18 +228,18 @@
       "period": "17–19 September 2026",
       "institution": "KVN Pyeongchang, Korea",
       "description": "Site measurements with an SKA-Low antenna, supporting BURSTT operations and planning for a possible LAMBDA installation.",
-      "links": [{ "label": "Group record", "url": "https://astro.kaist.ac.kr/news" }]
+      "links": []
     },
     {
       "title": "Research visit: BURSTT data analysis and operations",
       "period": "29 June–10 July 2026",
       "institution": "National Taiwan University and Academia Sinica Institute of Astronomy and Astrophysics, Taiwan",
       "description": "Collaborative work on data analysis and operations for the Bustling Universe Radio Survey Telescope in Taiwan (BURSTT).",
-      "links": [{ "label": "Group record", "url": "https://astro.kaist.ac.kr/news" }]
+      "links": []
     },
     {
       "title": "Student Intern, High Energy Density Physics Laboratory",
-      "period": "Started May 2024",
+      "period": "May 2024–January 2026",
       "institution": "GIST · Supervisor: Prof. Byoung-Ick Cho",
       "description": "Temperature scaling of hot electrons in relativistic laser–solid interactions using particle-in-cell simulations; double plasma mirror reflectance at the IBS-CoReLS 150 TW laser facility.",
       "links": []
@@ -266,7 +267,7 @@
     },
     {
       "title": "Teaching Assistant, GS1112 General Physics Experiment II",
-      "period": "Started September 2025",
+      "period": "September–December 2025",
       "institution": "GIST",
       "links": []
     },
@@ -291,9 +292,9 @@
     }
   ],
   "training": [
-    { "title": "9th ALMA Summer School", "period": "27–31 July 2026", "links": [] },
-    { "title": "KIAS Astrophysics Summer School: Extragalactic Astronomy and Cosmology", "period": "13–16 July 2026", "links": [] },
-    { "title": "ATNF Radio School", "period": "1–5 June 2026", "institution": "Online participation", "links": [] },
+    { "title": "9th ALMA Summer School", "period": "27–31 July 2026", "institution": "KASI, Daejeon", "links": [] },
+    { "title": "KIAS Astrophysics Summer School: Extragalactic Astronomy and Cosmology", "period": "13–16 July 2026", "institution": "KIAS, Yangpyeong Hanok Village", "links": [] },
+    { "title": "ATNF Radio School", "period": "1–5 June 2026", "institution": "CSIRO / ATNF · Online", "links": [] },
     { "title": "73rd Workshop on Gravitational Wave and Numerical Relativity", "period": "November 2024", "institution": "APCTP, Pohang", "links": [] },
     { "title": "1st IBS CTPU-CGA Winter Camp", "period": "February 2024", "institution": "IBS, Daejeon", "links": [] },
     { "title": "Numerical Relativity and Gravitational Wave Winter School", "period": "February 2023", "institution": "UNIST, Ulsan", "links": [] },
@@ -310,13 +311,13 @@
       "title": "Town Hall Meeting with the SKAO Director-General",
       "period": "5 November 2026",
       "institution": "Yonsei University, Seoul, Korea",
-      "links": [{ "label": "Group record", "url": "https://astro.kaist.ac.kr/news" }]
+      "links": []
     },
     {
       "title": "9th KAIST–KASI Network Meeting",
       "period": "27 August 2026",
       "institution": "KASI, Daejeon, Korea",
-      "links": [{ "label": "Group record", "url": "https://astro.kaist.ac.kr/news" }]
+      "links": []
     },
     {
       "title": "KASI–KAIST SKA-VLBI Meeting",
@@ -326,6 +327,7 @@
     }
   ],
   "languages": [
-    { "title": "English", "description": "TOEIC 830.", "links": [] }
+    { "title": "Korean", "description": "Native", "links": [] },
+    { "title": "English", "description": "Professional working proficiency (TOEIC 830)", "links": [] }
   ]
 }

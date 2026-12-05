@@ -15,7 +15,7 @@
   --gold: #d5ad60;
   --navy: #10151d;
   --rule: #e4e0d9;
-  --sans: 'Noto Sans', 'Segoe UI', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  --sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
 }
 * { box-sizing: border-box; }
 html { scroll-padding-top: 6rem; }
@@ -95,8 +95,10 @@ figcaption { color: #b2b6be; font-size: .875rem; line-height: 1.5; margin-top: .
 .software-item p { margin-top: .6rem; color: var(--muted); }
 .software-item .text-links { margin-top: .8rem; font-size: .9375rem; }
 .native-subtitle { color: var(--muted); margin-left: .45rem; font-size: 1rem; font-weight: 400; }
-.entry-list { list-style: none; padding: 0; }
-.entry-list > li + li { border-top: 1px solid var(--rule); margin-top: 1.5rem; padding-top: 1.5rem; }
+.entry-list { list-style: none; padding: 0; line-height: 1.6; }
+.entry-list > li + li { border-top: 1px solid var(--rule); margin-top: 1.4rem; padding-top: 1.4rem; }
+.entry-list.compact { line-height: 1.55; }
+.entry-list.compact > li + li { border-top: 0; margin-top: .9rem; padding-top: 0; }
 .entry-meta { color: var(--muted); font-size: .875rem; margin-bottom: .4rem; }
 .entry-status { color: var(--accent); font-weight: 500; }
 .entry-heading { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 1rem; }
@@ -187,6 +189,7 @@ main:focus { outline: none; }
   .identity h1, .eyebrow, .native-name, .position, .biography .lead, .biography > p + p, .identity .text-links { color: #000; }
   .hero-actions .button-link { background: #fff; color: #000; border-color: #999; }
   .introduction, .page-intro { padding-block: 0 1.5rem; }
+  .page-cv .page-intro h1::before { content: 'Eunchan Lee'; display: block; }
   .content-section { margin-bottom: 1.5rem; }
   .section-label { margin-bottom: .75rem; }
   article, .entry-list > li, .cv-download { break-inside: avoid; }

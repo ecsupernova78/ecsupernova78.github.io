@@ -104,6 +104,25 @@ const formattedDate = (value, style = 'long') => new Intl.DateTimeFormat('en', {
   month: style, year: 'numeric', timeZone: 'UTC'
 }).format(new Date(`${value.slice(0, 10)}T12:00:00Z`));
 
+const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const monthPattern = new RegExp(`\\b(${months.join('|')})\\b`, 'g');
+export function dateMarkup(value = '') {
+  // Keep every visible character, including shared months/years in ranges.
+  // A year-only record stays a year; no unknown month is invented.
+  const label = String(value);
+  const sharedYear = label.match(/\b\d{4}\b/g)?.at(-1);
+  const sharedMonth = [...label.matchAll(monthPattern)].at(-1)?.[0];
+  return label.split('–').map(part => {
+    if (!part || part === 'present') return escape(part);
+    const year = part.match(/\b\d{4}\b/)?.[0] || sharedYear;
+    const month = [...part.matchAll(monthPattern)][0]?.[0] || (part.match(/^\d{1,2}$/) ? sharedMonth : undefined);
+    const day = part.match(/^(\d{1,2})(?:\s|$)/)?.[1];
+    if (!year) return escape(part);
+    const iso = year + (month ? `-${String(months.indexOf(month) + 1).padStart(2, '0')}${day ? `-${day.padStart(2, '0')}` : ''}` : '');
+    return `<time datetime="${iso}">${escape(part)}</time>`;
+  }).join('–');
+}
+
 function academicLinks(profile) {
   const labels = { googleScholar: 'Google Scholar', orcid: 'ORCID', ads: 'NASA ADS', github: 'GitHub' };
   return Object.entries(labels).filter(([key]) => profile.profiles[key]).map(([key, label]) => ({ label, url: profile.profiles[key] }));
@@ -154,9 +173,12 @@ function document(profile, page, body) {
   <meta property="og:type" content="profile">
   <meta property="og:title" content="${escape(title)}">
   <meta property="og:description" content="${escape(profile.site.description)}">
+  <meta property="og:image" content="https://ecsupernova78.github.io/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   ${canonical ? `<meta property="og:url" content="${escape(canonical)}">` : ''}
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="assets/fonts/noto-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/styles.css">
   <script src="assets/site.js" defer></script>
   <script type="application/ld+json">${JSON.stringify(schema).replace(/</g, '\\u003c')}</script>
@@ -185,9 +207,9 @@ function document(profile, page, body) {
 `;
 }
 
-function section(id, title, content, subtitle = '') {
+function section(id, title, content, subtitle = '', detailsUrl = '') {
   return `<section class="content-section" id="${id}" aria-labelledby="${id}-heading">
-    <div class="section-label"><h2 id="${id}-heading">${title}</h2>${subtitle ? `<p>${escape(subtitle)}</p>` : ''}</div>
+    <div class="section-label"><h2 id="${id}-heading">${title}</h2>${subtitle ? `<p>${escape(subtitle)}</p>` : ''}${detailsUrl ? `<p>${link(detailsUrl, 'Details →')}</p>` : ''}</div>
     <div class="section-content">${content}</div>
   </section>`;
 }
@@ -199,7 +221,7 @@ function research(profile) {
     return section(`research-${index + 1}`, escape(item.title), `
       ${item.focus ? `<h3 class="research-focus">${escape(item.focus)}</h3>` : ''}
       ${paragraphs([item.description, ...(item.details || [])])}
-      ${related.length ? `<div class="related-work"><h3>Related presentations</h3><ul>${related.map(talk => `<li>${link(`talks.html#presentation-${talk.id}`, talk.title)}<span>${talk.status ? `${escape(talk.status)} · ` : ''}${escape(talk.date)}</span></li>`).join('')}</ul></div>` : ''}
+      ${related.length ? `<div class="related-work"><h3>Related presentations</h3><ul>${related.map(talk => `<li>${link(`talks.html#presentation-${talk.id}`, talk.title)}<span>${talk.status ? `${escape(talk.status)} · ` : ''}${dateMarkup(talk.date)}</span></li>`).join('')}</ul></div>` : ''}
       ${links(item.links)}
     `);
   }).join('');
@@ -208,7 +230,7 @@ function research(profile) {
 function publications(profile) {
   if (!profile.publications.length) return '';
   const items = profile.publications.map((item, index) => `<li class="publication">
-    <p class="entry-meta">${escape(item.year)}${item.language ? ` · ${escape(item.language)}` : ''}${item.status && item.status !== 'Published' ? ` · ${escape(item.status)}` : ''}</p>
+    <p class="entry-meta">${dateMarkup(item.year)}${item.language ? ` · ${escape(item.language)}` : ''}${item.status && item.status !== 'Published' ? ` · ${escape(item.status)}` : ''}</p>
     <h3>${escape(item.title)}</h3>
     ${item.originalTitle ? `<p class="original-title" lang="ko">${escape(item.originalTitle)}</p>` : ''}
     <p class="authors">${escape(item.authors)}</p>
@@ -222,7 +244,7 @@ function publications(profile) {
 function talks(profile) {
   if (!profile.talks.length) return '';
   return section('talks', 'Presentations', `<ul class="entry-list">${profile.talks.map(item => `<li${item.id ? ` id="presentation-${escape(item.id)}"` : ''}>
-    <p class="entry-meta">${item.status ? `<strong class="entry-status">${escape(item.status)}</strong> · ` : ''}${escape(item.date)}${item.type ? ` · ${escape(item.type)}` : ''}</p>
+    <p class="entry-meta">${item.status ? `<strong class="entry-status">${escape(item.status)}</strong> · ` : ''}${dateMarkup(item.date)}${item.type ? ` · ${escape(item.type)}` : ''}</p>
     <h3>${escape(item.title)}</h3>${item.authors ? `<p class="authors">${escape(item.authors)}</p>` : ''}<p>${escape(item.venue)}</p>${links(item.links)}
   </li>`).join('')}</ul>`);
 }
@@ -230,7 +252,7 @@ function talks(profile) {
 function conferenceContributions(profile) {
   if (!profile.conferenceContributions.length) return '';
   return section('conference-contributions', 'Co-authored conference contributions', `<ul class="entry-list">${profile.conferenceContributions.map(item => `<li>
-    <p class="entry-meta">${escape(item.date)} · ${escape(item.role)} · ${escape(item.type)}</p>
+    <p class="entry-meta">${dateMarkup(item.date)} · ${escape(item.role)} · ${escape(item.type)}</p>
     <h3>${escape(item.title)}</h3><p>${escape(item.venue)}</p>
     ${item.presenter ? `<p class="entry-description">Presented by ${escape(item.presenter)}.</p>` : ''}
     ${item.authors ? `<details class="author-details"><summary>Authors</summary><p>${escape(item.authors)}</p></details>` : ''}
@@ -241,7 +263,7 @@ function conferenceContributions(profile) {
 function books(profile) {
   if (!profile.books.length) return '';
   return section('books', 'Books', `<ul class="entry-list">${profile.books.map(item => `<li>
-    <p class="entry-meta">${escape(item.year)}</p><h3>${escape(item.title)}</h3>
+    <p class="entry-meta">${dateMarkup(item.year)}</p><h3>${escape(item.title)}</h3>
     <p class="authors">${escape(item.authors)}</p><p>${escape(item.venue)}</p>${links(item.links)}
   </li>`).join('')}</ul>`);
 }
@@ -254,13 +276,40 @@ function software(profile) {
   </article>`).join(''));
 }
 
-function cvEntries(entries, education = false) {
-  return `<ul class="entry-list cv-list">${entries.map(item => `<li>
-    <div class="entry-heading"><h3>${escape(education ? item.institution || item.title : item.title)}</h3>
-    <p class="entry-meta">${escape(item.period || item.year || '')}</p></div>
-    ${education ? `<p class="entry-institution">${escape(item.title)}</p>` : item.institution ? `<p class="entry-institution">${escape(item.institution)}</p>` : ''}
+function cvEntries(entries, education = false, compact = false) {
+  return `<ul class="entry-list cv-list${compact ? ' compact' : ''}">${entries.map(item => `<li>
+    <div class="entry-heading"><h3>${escape(education && item.type !== 'Visiting student' ? item.institution || item.title : item.title)}</h3>
+    <p class="entry-meta">${dateMarkup(item.period || item.year || '')}</p></div>
+    ${education && item.type !== 'Visiting student' ? `<p class="entry-institution">${escape(item.title)}</p>` : item.institution ? `<p class="entry-institution">${escape(item.institution)}</p>` : ''}
     ${item.description ? `<p class="entry-description">${escape(item.description)}</p>` : ''}${links(item.links)}
   </li>`).join('')}</ul>`;
+}
+
+function ownName(authors) {
+  return String(authors).split(/(Eunchan Lee|이은찬)/g).map(value =>
+    /^(Eunchan Lee|이은찬)$/.test(value) ? `<strong>${escape(value)}</strong>` : escape(value)
+  ).join('');
+}
+
+function cvPublications(profile) {
+  const articles = profile.publications.map(item => `<li>
+    <p class="entry-meta">${dateMarkup(item.year)}${item.language ? ` · ${escape(item.language)}` : ''}</p>
+    <h3>${escape(item.title)}</h3><p class="authors">${ownName(item.authors)} · ${escape(item.venue)}</p>
+  </li>`).join('');
+  const bookItems = profile.books.map(item => `<li>
+    <p class="entry-meta">${dateMarkup(item.year)}</p><h3>${escape(item.title)}</h3>
+    <p class="authors">${ownName(item.authors)} · ${escape(item.venue)}</p>
+  </li>`).join('');
+  return section('publications', 'Publications', `<ul class="entry-list cv-list">${articles}</ul>${bookItems ? `<p class="entry-meta"><strong>Books</strong></p><ul class="entry-list cv-list">${bookItems}</ul>` : ''}`, '', 'publications.html');
+}
+
+function cvPresentations(profile) {
+  const presentationItems = (items) => `<ul class="entry-list cv-list">${items.map(item => `<li>
+    <p class="entry-meta">${item.status ? `<strong class="entry-status">${escape(item.status)}</strong> · ` : ''}${dateMarkup(item.date)} · ${escape(item.type)}</p>
+    <h3>${escape(item.title)}</h3><p>${escape(item.venue)}</p>
+  </li>`).join('')}</ul>`;
+  return section('presentations', 'Presentations', `<p class="entry-meta"><strong>Presentations</strong></p>${presentationItems(profile.talks)}
+    <p class="entry-meta"><strong>Co-authored conference contributions</strong></p>${presentationItems(profile.conferenceContributions)}`, '', 'talks.html');
 }
 
 function cvDownload(profile) {
@@ -302,16 +351,16 @@ export function renderTalks(profile) {
 }
 
 export function renderCv(profile) {
-  const current = `<header class="page-intro"><h1>Curriculum vitae</h1>${cvDownload(profile)}${profile.site.draft && !profile.cv.url ? '<p class="small-note">A full CV will be added here.</p>' : ''}</header>`;
+  const current = `<header class="page-intro"><p class="eyebrow">${escape(profile.role)} · ${escape(profile.department)}, ${escape(profile.institution.name)}<br>
+    ${link(`mailto:${profile.email}`, profile.email)} · ${link(profile.profiles.orcid, 'ORCID')} · ${link(profile.profiles.googleScholar, 'Google Scholar')}</p><h1>Curriculum vitae</h1>${cvDownload(profile)}${profile.site.draft && !profile.cv.url ? '<p class="small-note">A full CV will be added here.</p>' : ''}</header>`;
   const education = profile.education.length ? section('education', 'Education', cvEntries(profile.education, true)) : '';
   const experience = profile.experience.length ? section('experience', 'Research experience', cvEntries(profile.experience)) : '';
-  const awards = profile.awards.length ? section('awards', 'Honors & scholarships', cvEntries(profile.awards)) : '';
+  const awards = profile.awards.length ? section('awards', 'Honors & awards', cvEntries(profile.awards)) : '';
   const teaching = profile.teaching.length ? section('teaching', 'Teaching', cvEntries(profile.teaching)) : '';
-  const training = profile.training.length ? section('training', 'Schools & workshops', cvEntries(profile.training)) : '';
-  const activities = profile.academicActivities.length ? section('activities', 'Meetings & lab activities', cvEntries(profile.academicActivities)) : '';
+  const training = profile.training.length ? section('training', 'Schools & workshops', cvEntries(profile.training, false, true)) : '';
   const service = profile.service.length ? section('service', 'Service & editorial work', cvEntries(profile.service)) : '';
   const languages = profile.languages.length ? section('languages', 'Languages', cvEntries(profile.languages)) : '';
-  return document(profile, 'cv', current + education + experience + teaching + awards + training + activities + service + languages);
+  return document(profile, 'cv', current + education + experience + cvPublications(profile) + cvPresentations(profile) + teaching + awards + service + training + languages);
 }
 
 export function renderNotFound(profile) {

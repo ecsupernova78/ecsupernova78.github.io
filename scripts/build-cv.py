@@ -73,7 +73,9 @@ class NumberedCanvas(canvas.Canvas):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--font-dir', default='C:/Windows/Fonts')
-    font_dir = Path(parser.parse_args().font_dir)
+    parser.add_argument('--output', type=Path, default=ROOT/'output/pdf/eunchan-lee-cv.pdf')
+    args = parser.parse_args()
+    font_dir = Path(args.font_dir)
     for name, file in [('Serif','times.ttf'), ('SerifBold','timesbd.ttf'), ('SerifItalic','timesi.ttf'), ('SerifBoldItalic','timesbi.ttf'), ('Korean','batang.ttc'), ('KoreanBold','malgunbd.ttf')]:
         pdfmetrics.registerFont(TTFont(name, str(font_dir/file)))
     pdfmetrics.registerFontFamily('Serif', normal='Serif', bold='SerifBold', italic='SerifItalic', boldItalic='SerifBoldItalic')
@@ -81,7 +83,9 @@ def main():
     p = json.loads((ROOT/'content/profile.json').read_text(encoding='utf-8'))
     updated = date.fromisoformat(p['site']['updated']).strftime('%B %Y')
     NumberedCanvas.updated_label = updated
-    output = ROOT/'output/pdf/eunchan-lee-cv.pdf'
+    output = args.output.resolve()
+    if not output.is_relative_to(ROOT/'output/pdf') or output.suffix != '.pdf':
+        raise ValueError('Output must be a PDF inside output/pdf/.')
     asset = (ROOT/p['cv']['url']).resolve()
     if not asset.is_relative_to(ROOT/'assets/documents') or asset.suffix != '.pdf':
         raise ValueError('CV destination must be a PDF inside assets/documents/.')

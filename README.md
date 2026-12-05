@@ -1,6 +1,6 @@
 # Eunchan Lee — personal academic homepage
 
-이은찬의 영문 연구자 홈페이지입니다. Minjae Kim 사이트를 참고한 짙은 남색 첫 화면, 금색 강조, 산세리프 서체와 흰 배경의 문서형 세부 페이지를 사용합니다. Node.js의 기본 기능만으로 완성된 HTML을 생성하며, 페이지 내용과 메뉴는 JavaScript를 꺼도 표시됩니다. Noto Sans 영문 서체는 `assets/fonts/`에 라이선스와 함께 포함되어 있습니다.
+이은찬의 영문 연구자 홈페이지입니다. Minjae Kim 사이트를 참고한 짙은 남색 첫 화면, 금색 강조, 시스템 산세리프 서체와 흰 배경의 문서형 세부 페이지를 사용합니다. Node.js의 기본 기능만으로 완성된 HTML을 생성하며, 페이지 내용과 메뉴는 JavaScript를 꺼도 표시됩니다.
 
 ## 로컬 미리보기
 
@@ -25,7 +25,7 @@ node scripts/build.mjs
 - `/research.html`: 연구 관심사와 Mutual Visibility 소프트웨어
 - `/publications.html`: 학술지 논문과 저서
 - `/talks.html`: 발표·포스터와 공동저자 학회 실적
-- `/cv.html`: 학력·경력·교육·학술 활동 및 전체 PDF CV
+- `/cv.html`: 학력·경력·논문·발표·교육·수상·봉사·학교·언어 및 전체 PDF CV
 
 상단 메뉴는 별도 HTML 페이지로 연결됩니다. 각 페이지는 직접 접속하거나 새로고침할 수 있고 현재 메뉴가 표시됩니다. 새 페이지를 추가할 때는 `scripts/site.mjs`의 `sitePages()`에 등록하면 메뉴·빌드·사이트맵·링크 검증에 함께 반영됩니다.
 
@@ -56,6 +56,8 @@ node scripts/build.mjs
 PDF는 같은 `content/profile.json`에서 생성합니다. ReportLab이 설치된 Python으로 `scripts/build-cv.py`를 실행하면 `output/pdf/eunchan-lee-cv.pdf`와 배포 자산 `assets/documents/eunchan-lee-cv.pdf`가 함께 갱신됩니다. 원본 CV처럼 US Letter, 가운데 이름, 흑백 세리프 글꼴, 구분선, 우측 날짜를 사용합니다. Windows의 Times New Roman·바탕·맑은 고딕 Bold를 PDF에 포함하며 다른 글꼴 디렉터리는 `--font-dir`로 지정합니다. 생성 후 모든 페이지를 렌더링하고 확인합니다.
 
 Python 도구는 편집할 때만 필요합니다. GitHub Actions는 저장소에 포함된 PDF를 정적 파일로 배포합니다.
+
+기존 출력 파일을 PDF 뷰어에서 열고 있어 덮어쓸 수 없으면 `--output output/pdf/eunchan-lee-cv-2026-12.pdf`처럼 다른 출력 이름을 지정할 수 있습니다. 웹 다운로드 파일의 URL은 그대로 유지됩니다.
 
 ## GitHub Pages 배포
 

@@ -78,3 +78,15 @@ The PDF was restyled using the original's US Letter paper, centered name, black 
 - The user confirmed selection for the National Research Foundation of Korea's 2026 석사우수장학금. “Master's Excellence Scholarship” is a descriptive English translation; the supplied Korean name is retained. No award amount, selection month, or grant identifier was supplied.
 - The user requested the overall format of [Minjae Kim's homepage](https://minjaekim0827.github.io/): a dark navy introduction, restrained gold accents, sans-serif typography, and narrow white pages for detailed academic records. Existing separate page URLs remain in use.
 - No photographs or personal text were copied from the reference. Noto Sans is self-hosted under the SIL Open Font License; its license is included in `assets/fonts/OFL.txt`.
+
+## Structured CV revision, 5 December 2026
+
+- The user supplied HEDP internship completion in January 2026 and GS1112 teaching completion in December 2025; these replace the previously uncertain end dates.
+- Generic ObsCAL News links were removed from public entries because no article-specific URLs were supplied. This source log retains the original provenance.
+- The user confirmed ALMA School at KASI in Daejeon; the KIAS School at Yangpyeong Hanok Village; CSIRO/ATNF as the Radio School organizer (online participation); and Boston University coursework in Solar system and Statistics.
+- Languages now use the user's wording: Korean, Native; English, Professional working proficiency (TOEIC 830).
+- The web CV uses the user's exact nine-section order. The former standalone Meetings & lab activities section is omitted from this web outline; its records remain in the source data and downloadable PDF.
+- Research replacement descriptions were marked TBD/blank, so that replacement is skipped. Existing descriptions and presentation links remain.
+- Year-only records retain valid `time datetime="YYYY"` values rather than invented months. Other dates use month/day precision from the existing labels, preserving visible text.
+- The requested system font stack replaces the active Noto Sans stack. Colors, font sizes, main layout, body line height, shared navigation/footer, and accessibility features are preserved.
+- Measured at 1440px: CV height 4,731 → 6,031px after adding the publications/presentations; Schools & workshops 839.47 → 647.67px (77.15%). The user explicitly chose to retain the specified design changes rather than further compressing the layout to meet the conflicting height targets.
