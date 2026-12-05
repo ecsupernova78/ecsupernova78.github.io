@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 export const root = fileURLToPath(new URL('../', import.meta.url));
 export const output = path.join(root, 'dist');
 const assetRoot = path.join(root, 'assets');
-const additionalLists = ['conferenceContributions', 'books', 'teaching', 'training', 'service', 'languages', 'academicActivities'];
+const additionalLists = ['conferenceContributions', 'books', 'teaching', 'training', 'service', 'academicActivities'];
 const escape = (value = '') => String(value).replace(/[&<>"']/g, (character) => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
 }[character]));
@@ -79,7 +79,7 @@ export async function readProfile({ production = false } = {}) {
     }
   }
   const talkIds = new Set();
-  for (const item of Array.isArray(profile.talks) ? profile.talks : []) {
+  for (const item of [profile.talks, profile.conferenceContributions].flatMap(items => Array.isArray(items) ? items : [])) {
     if (!item.id) continue;
     if (!/^[a-z][a-z0-9-]*$/.test(item.id) || talkIds.has(item.id)) errors.push(`Invalid or duplicate talk id: ${item.id}`);
     talkIds.add(item.id);
@@ -100,9 +100,6 @@ export async function readProfile({ production = false } = {}) {
 const link = (url, label, className = '') => `<a href="${escape(url)}"${className ? ` class="${className}"` : ''}>${escape(label)}</a>`;
 const links = (items = []) => items.length ? `<ul class="text-links">${items.map(item => `<li>${link(item.url, item.label)}</li>`).join('')}</ul>` : '';
 const paragraphs = (items = []) => items.map(item => `<p>${escape(item)}</p>`).join('');
-const formattedDate = (value, style = 'long') => new Intl.DateTimeFormat('en', {
-  month: style, year: 'numeric', timeZone: 'UTC'
-}).format(new Date(`${value.slice(0, 10)}T12:00:00Z`));
 
 const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const monthPattern = new RegExp(`\\b(${months.join('|')})\\b`, 'g');
@@ -198,8 +195,7 @@ function document(profile, page, body) {
   </header>
   <main id="main" class="container" tabindex="-1">${body}</main>
   <footer class="site-footer container">
-    <p>© ${profile.site.updated.slice(0, 4)} ${escape(profile.name)}<span class="footer-affiliation"> · ${escape(profile.institution.name)}</span></p>
-    <p>Updated <time datetime="${profile.site.updated}">${formattedDate(profile.site.updated)}</time></p>
+    <p>© ${profile.site.updated.slice(0, 4)} ${escape(profile.name)}<span class="footer-affiliation"> / ${escape(profile.institution.name)}</span></p>
   </footer>
   <p class="screen-reader-only" role="status" id="copy-status"></p>
 </body>
@@ -217,11 +213,11 @@ function section(id, title, content, subtitle = '', detailsUrl = '') {
 function research(profile) {
   if (!profile.research.length) return '';
   return profile.research.map((item, index) => {
-    const related = (item.relatedTalks || []).map(id => profile.talks.find(talk => talk.id === id));
+    const related = (item.relatedTalks || []).map(id => [...profile.talks, ...profile.conferenceContributions].find(talk => talk.id === id));
     return section(`research-${index + 1}`, escape(item.title), `
       ${item.focus ? `<h3 class="research-focus">${escape(item.focus)}</h3>` : ''}
       ${paragraphs([item.description, ...(item.details || [])])}
-      ${related.length ? `<div class="related-work"><h3>Related presentations</h3><ul>${related.map(talk => `<li>${link(`talks.html#presentation-${talk.id}`, talk.title)}<span>${talk.status ? `${escape(talk.status)} · ` : ''}${dateMarkup(talk.date)}</span></li>`).join('')}</ul></div>` : ''}
+      ${related.length ? `<div class="related-work"><h3>Related presentations</h3><ul>${related.map(talk => `<li>${link(`talks.html#presentation-${talk.id}`, talk.title)}<span>${talk.status ? `${escape(talk.status)} · ` : ''}${dateMarkup(talk.date)}${talk.shortVenue ? ` · ${escape(talk.shortVenue)}` : ''}${talk.role ? ` · ${escape(talk.role)}` : ''}</span></li>`).join('')}</ul></div>` : ''}
       ${links(item.links)}
     `);
   }).join('');
@@ -245,17 +241,17 @@ function talks(profile) {
   if (!profile.talks.length) return '';
   return section('talks', 'Presentations', `<ul class="entry-list">${profile.talks.map(item => `<li${item.id ? ` id="presentation-${escape(item.id)}"` : ''}>
     <p class="entry-meta">${item.status ? `<strong class="entry-status">${escape(item.status)}</strong> · ` : ''}${dateMarkup(item.date)}${item.type ? ` · ${escape(item.type)}` : ''}</p>
-    <h3>${escape(item.title)}</h3>${item.authors ? `<p class="authors">${escape(item.authors)}</p>` : ''}<p>${escape(item.venue)}</p>${links(item.links)}
+    <h3>${escape(item.title)}</h3>${item.authors ? `<p class="authors">${ownName(item.authors)}</p>` : ''}<p>${escape(item.venue)}</p>${links(item.links)}
   </li>`).join('')}</ul>`);
 }
 
 function conferenceContributions(profile) {
   if (!profile.conferenceContributions.length) return '';
-  return section('conference-contributions', 'Co-authored conference contributions', `<ul class="entry-list">${profile.conferenceContributions.map(item => `<li>
+  return section('conference-contributions', 'Co-authored conference contributions', `<ul class="entry-list">${profile.conferenceContributions.map(item => `<li${item.id ? ` id="presentation-${escape(item.id)}"` : ''}>
     <p class="entry-meta">${dateMarkup(item.date)} · ${escape(item.role)} · ${escape(item.type)}</p>
     <h3>${escape(item.title)}</h3><p>${escape(item.venue)}</p>
     ${item.presenter ? `<p class="entry-description">Presented by ${escape(item.presenter)}.</p>` : ''}
-    ${item.authors ? `<details class="author-details"><summary>Authors</summary><p>${escape(item.authors)}</p></details>` : ''}
+    ${item.authors ? `<details class="author-details"><summary>Authors</summary><p>${ownName(item.authors)}</p></details>` : ''}
     ${links(item.links)}
   </li>`).join('')}</ul>`);
 }
@@ -306,7 +302,7 @@ function cvPublications(profile) {
 function cvPresentations(profile) {
   const presentationItems = (items) => `<ul class="entry-list cv-list">${items.map(item => `<li>
     <p class="entry-meta">${item.status ? `<strong class="entry-status">${escape(item.status)}</strong> · ` : ''}${dateMarkup(item.date)} · ${escape(item.type)}</p>
-    <h3>${escape(item.title)}</h3><p>${escape(item.venue)}</p>
+    <h3>${escape(item.title)}</h3>${item.authors ? `<p class="authors">${ownName(item.authors)}</p>` : ''}<p>${escape(item.venue)}</p>
   </li>`).join('')}</ul>`;
   return section('presentations', 'Presentations', `<p class="entry-meta"><strong>Presentations</strong></p>${presentationItems(profile.talks)}
     <p class="entry-meta"><strong>Co-authored conference contributions</strong></p>${presentationItems(profile.conferenceContributions)}`, '', 'talks.html');
@@ -314,7 +310,7 @@ function cvPresentations(profile) {
 
 function cvDownload(profile) {
   if (!profile.cv.url) return '';
-  return `<div class="cv-download"><p><strong>Full CV</strong><span>PDF${profile.cv.updated ? ` · Updated ${escape(profile.cv.updated)}` : ''}</span></p><div class="cv-actions">${link(profile.cv.url, 'View PDF', 'button-link')}<a class="button-link" href="${escape(profile.cv.url)}" download>Download</a></div></div>${profile.cv.note ? `<p class="small-note">${escape(profile.cv.note)}</p>` : ''}`;
+  return `<div class="cv-download"><p><strong>Full CV</strong><span>PDF</span></p><div class="cv-actions">${link(profile.cv.url, 'View PDF', 'button-link')}<a class="button-link" href="${escape(profile.cv.url)}" download>Download</a></div></div>${profile.cv.note ? `<p class="small-note">${escape(profile.cv.note)}</p>` : ''}`;
 }
 
 export function renderHome(profile) {
@@ -359,8 +355,7 @@ export function renderCv(profile) {
   const teaching = profile.teaching.length ? section('teaching', 'Teaching', cvEntries(profile.teaching)) : '';
   const training = profile.training.length ? section('training', 'Schools & workshops', cvEntries(profile.training, false, true)) : '';
   const service = profile.service.length ? section('service', 'Service & editorial work', cvEntries(profile.service)) : '';
-  const languages = profile.languages.length ? section('languages', 'Languages', cvEntries(profile.languages)) : '';
-  return document(profile, 'cv', current + education + experience + cvPublications(profile) + cvPresentations(profile) + teaching + awards + service + training + languages);
+  return document(profile, 'cv', current + education + experience + cvPublications(profile) + cvPresentations(profile) + teaching + awards + service + training);
 }
 
 export function renderNotFound(profile) {

@@ -35,17 +35,18 @@ node scripts/build.mjs
 
 - `name`, `nativeName`, `role`, `department`, `institution`: 이름과 현재 소속
 - `introduction`, `about`: 소개. HTML을 넣지 않는 일반 텍스트입니다.
-- `research`: 연구 프로젝트와 관측 주제. `title`, `focus`, `description`, `details`(추가 문단), `links`를 사용합니다. `relatedTalks`에는 `talks[].id`를 적으면 발표 페이지의 해당 항목으로 연결됩니다.
+- `research`: 연구 프로젝트와 관측 주제. `title`, `focus`, `description`, `details`(추가 문단), `links`를 사용합니다. `relatedTalks`에는 `talks[].id` 또는 `conferenceContributions[].id`를 적으면 발표 페이지의 해당 항목으로 연결됩니다. `shortVenue`는 관련 발표 링크 옆의 짧은 행사명입니다.
 - `publications`, `talks`: 확인된 논문과 발표를 추가하면 메뉴와 본문에 자동으로 나타납니다. 빈 목록은 표시하지 않습니다.
 - `profiles`: Google Scholar, ORCID, NASA ADS, GitHub 주소. 없는 링크는 숨깁니다.
 - `email`: 홈페이지에 공개할 이메일
 - `portrait`: 사진을 `assets/images/`에 넣고 `src`, `alt`, 필요하면 `caption`을 지정합니다. 사진이 없으면 사진 없는 문서형 구성을 사용합니다.
-- `cv`: PDF를 `assets/documents/`에 넣고 `url`에 파일 경로를 적습니다. 예: `assets/documents/eunchan-lee-cv.pdf`. `updated`는 PDF 자체의 갱신 시점입니다. `note`에 입학 전 CV 등 파일의 범위를 명시할 수 있습니다.
+- `cv`: PDF를 `assets/documents/`에 넣고 `url`에 파일 경로를 적습니다. 예: `assets/documents/eunchan-lee-cv.pdf`. `note`에 파일의 범위를 명시할 수 있습니다. 웹과 PDF에는 갱신 날짜를 표시하지 않습니다.
 - `education`, `experience`, `awards`: CV 페이지에 표시할 이력. 없는 날짜나 실적은 추정하지 않습니다.
-- `teaching`, `training`, `service`, `languages`, `books`: 조교 활동, 학교·워크숍 참여, 학술·편집 활동, 언어, 저서 이력
+- `teaching`, `training`, `service`, `books`: 조교 활동, 학교·워크숍 참여, 학술·편집 활동, 저서 이력
 - `conferenceContributions`: 공동저자 학회 실적. 발표자가 확인된 항목은 별도로 표시하며 학술지 논문과 구분합니다.
 - `talks[].status`: `Scheduled`를 사용하면 예정 발표임을 표시합니다. 날짜가 지났다는 이유로 발표 완료로 자동 변경하지 않습니다.
-- `talks[].id`: 다른 페이지에서 특정 발표를 가리킬 때 사용하는 고유 영문 ID. 한 번 공개한 ID는 유지합니다.
+- `talks[].id`, `conferenceContributions[].id`: 다른 페이지에서 특정 발표를 가리킬 때 사용하는 고유 영문 ID. 한 번 공개한 ID는 유지합니다.
+- `talks[].authors`, `conferenceContributions[].authors`: 발표에 기재된 순서의 전체 저자 명단. CV 웹페이지와 PDF에서 본인 이름을 굵게 표시합니다.
 - `academicActivities`: 발표 실적과 별도로 기록하는 회의·연구실 학술 활동 참여. 연구 방문과 현장 측정은 `experience`, 학교는 `training`에서 관리합니다.
 - `site.updated`: 확인된 내용을 수정한 날짜
 

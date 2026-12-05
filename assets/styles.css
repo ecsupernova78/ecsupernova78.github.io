@@ -100,6 +100,7 @@ figcaption { color: #b2b6be; font-size: .875rem; line-height: 1.5; margin-top: .
 .entry-list.compact { line-height: 1.55; }
 .entry-list.compact > li + li { border-top: 0; margin-top: .9rem; padding-top: 0; }
 .entry-meta { color: var(--muted); font-size: .875rem; margin-bottom: .4rem; }
+.page-cv #presentations .entry-list + .entry-meta { margin-top: 1.6rem; color: var(--accent); }
 .entry-status { color: var(--accent); font-weight: 500; }
 .entry-heading { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 1rem; }
 .entry-heading .entry-meta { max-width: 14rem; text-align: right; margin: 0; }

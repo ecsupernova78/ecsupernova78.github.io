@@ -16,7 +16,7 @@
   "portrait": { "src": "", "alt": "Eunchan Lee", "caption": "" },
   "introduction": "I am a graduate student in observational radio astronomy at KAIST.",
   "about": [
-    "My research interests lie in observational astronomy, particularly low-frequency very long baseline interferometry (VLBI), SKA-Low VLBI, and observations of fast radio bursts (FRBs)."
+    "My research interests include observational astronomy and cosmology, particularly low-frequency very long baseline interferometry (VLBI), SKA-Low VLBI, and observations of fast radio bursts (FRBs)."
   ],
   "profiles": {
     "googleScholar": "https://scholar.google.com/citations?user=Y5hZkmEAAAAJ&hl=en",
@@ -26,32 +26,23 @@
   },
   "research": [
     {
-      "title": "LAMBDA-Korea and SKA-Low VLBI",
-      "focus": "Station sensitivity and VLBI simulation",
-      "description": "I calculate station sensitivities and run VLBI simulations for LAMBDA-Korea. This work is directly connected to my research on SKA-Low VLBI.",
-      "details": ["LAMBDA-Korea is part of the KAIST–ATNF effort to connect a Korean low-frequency station to the Australian LAMBDA array. The project prepares for Korea–Australia observations and future participation in SKA-Low VLBI."],
-      "relatedTalks": ["lambda-station-sensitivity", "lambda-burstt-science-preparation"],
+      "title": "LAMBDA-Korea",
+      "focus": "Toward commissioning an SKA-Low-like station in Korea",
+      "description": "LAMBDA-Korea is developing a Korean low-frequency station to connect with the Low-frequency Australian Megametre Baseline Demonstrator Array (LAMBDA). Within the KAIST–ATNF collaboration, I calculate station sensitivities and run VLBI simulations to help prepare Korea–Australia observations. This work supports the commissioning of a Korean station and future SKA-Low VLBI observations.",
+      "relatedTalks": ["lambda-station-sensitivity", "low-frequency-instrumentation-iswi", "lambda-burstt-science-preparation"],
       "links": [
         { "label": "KAIST–ATNF project", "url": "https://astro.kaist.ac.kr/kaist-atnf-g-hub" },
         { "label": "Low-frequency VLBI at ObsCAL", "url": "https://astro.kaist.ac.kr/research/low-frequency-vlbi" }
       ]
     },
     {
-      "title": "BURSTT-Pyeongchang",
-      "focus": "Calibration and VLBI cross-correlation",
-      "description": "I work on calibration and VLBI cross-correlation for BURSTT-Pyeongchang. These are the areas I am developing as part of our ongoing BURSTT observing work.",
-      "details": ["My 2026 activities also included a BURSTT research visit to NTU and ASIAA in Taiwan, and RFI measurements at KVN Pyeongchang."],
-      "relatedTalks": ["burstt-instrumentation", "korea-australia-vlbi"],
+      "title": "BURSTT Pyeongchang",
+      "focus": "Low-frequency VLBI for BURSTT-Pyeongchang",
+      "description": "I work on calibration and VLBI cross-correlation for BURSTT-Pyeongchang. I also take part in ongoing fast radio burst (FRB) observations with BURSTT. My goal is to observe FRBs with VLBI.",
+      "relatedTalks": ["burstt-instrumentation", "korea-australia-vlbi", "low-frequency-instrumentation-iswi", "lambda-burstt-science-preparation"],
       "links": [
         { "label": "BURSTT project", "url": "https://www.burstt.org/" }
       ]
-    },
-    {
-      "title": "Fast radio burst observations",
-      "focus": "Toward VLBI observations of FRBs",
-      "description": "FRB observations are both a current part of my work with BURSTT and a continuing research interest. My goal is to observe FRBs with VLBI.",
-      "details": ["This goal connects my work on BURSTT calibration and cross-correlation with my broader interest in low-frequency VLBI."],
-      "links": []
     }
   ],
   "publications": [
@@ -91,6 +82,8 @@
       "date": "9–10 December 2026",
       "status": "Scheduled",
       "type": "Poster",
+      "authors": "Eunchan Lee, Jiwon Jang, Junhan Kim",
+      "shortVenue": "Top-Tier & G-Hub Global Symposium",
       "venue": "Top-Tier & G-Hub Global Symposium, Conrad Seoul, Seoul, Korea",
       "links": []
     },
@@ -100,6 +93,7 @@
       "date": "27 October 2026",
       "type": "Joint presentation",
       "authors": "Eunchan Lee and Thanawat Nakmorn",
+      "shortVenue": "LAMBDA-Korea Mini-workshop",
       "venue": "LAMBDA-Korea Mini-workshop, KAIST, Daejeon, Korea",
       "links": []
     },
@@ -108,6 +102,7 @@
       "title": "Preparing Low-Frequency VLBI in Korea with LAMBDA and BURSTT",
       "date": "19–23 October 2026",
       "type": "Poster",
+      "authors": "Eunchan Lee, Jiwon Jang, Junhan Kim",
       "venue": "SPARCS XIV: The SKAO Awakens, Seoul MICE Plaza, Seoul, Korea",
       "links": []
     },
@@ -116,6 +111,8 @@
       "title": "Preparing for Korea-Australia Low-Frequency VLBI with LAMBDA and BURSTT-Pyeongchang",
       "date": "14–16 October 2026",
       "type": "Presentation",
+      "authors": "Eunchan Lee, Thanawat Nakmorn, Junhan Kim and BURSTT-Pyeongchang collaboration team",
+      "shortVenue": "2026 Fall Korean Astronomical Society Meeting",
       "venue": "2026 Fall Korean Astronomical Society Meeting, Gwacheon National Science Museum, Korea",
       "links": []
     },
@@ -124,6 +121,8 @@
       "title": "Science Preparation with LAMBDA and BURSTT-Pyeongchang",
       "date": "20 August 2026",
       "type": "Talk",
+      "authors": "Eunchan Lee, Thanawat Nakmorn, Junhan Kim and BURSTT-Pyeongchang collaboration team",
+      "shortVenue": "2026 SKA Korea Summer Workshop",
       "venue": "2026 SKA Korea Summer Workshop, KAIST, Daejeon, Korea",
       "links": [{ "label": "Program", "url": "https://sites.google.com/view/ska-korea/meetings/aug-2026-ska-korea-summer-workshop" }]
     },
@@ -149,11 +148,13 @@
       "links": [{ "label": "Abstract (PDF)", "url": "https://www.aappsdpp.org/DPP2026/html/3contents/pdf/A5610.pdf" }]
     },
     {
+      "id": "low-frequency-instrumentation-iswi",
       "title": "Low-Frequency Radio Astronomy Instrumentation in Korea",
       "date": "7–11 September 2026",
       "type": "Poster",
       "role": "Co-author",
       "authors": "Junhan Kim, Jiwon Jang, Eunchan Lee, and Thanawat Nakmorn",
+      "shortVenue": "UN/Republic of Korea ISWI Workshop",
       "venue": "United Nations/Republic of Korea Workshop on the International Space Weather Initiative, Glad Hotel Yeouido, Seoul, Korea",
       "links": []
     },
@@ -179,17 +180,16 @@
   ],
   "software": [
     {
-      "title": "Mutual Visibility",
+      "title": "Mutual Sky",
       "subtitle": "공통하늘",
-      "description": "A tool for finding when astronomical targets are simultaneously visible from multiple observing sites.",
+      "description": "A web tool for planning observations across multiple sites, with altitude–time plots, simultaneous visibility searches, and a BURSTT field-of-view display. Targets can be selected from catalogs and checked against a chosen observing window.",
       "links": [
-        { "label": "Source code", "url": "https://github.com/ecsupernova78/Project_mutual_visibility_260811" }
+        { "label": "Open Mutual Sky", "url": "https://mutual-visibility-260811.onrender.com/" }
       ]
     }
   ],
   "cv": {
     "url": "assets/documents/eunchan-lee-cv.pdf",
-    "updated": "December 2026",
     "note": "",
     "sourceDate": "2025-11-05"
   },
@@ -221,20 +221,6 @@
       "period": "2026–present",
       "institution": "KAIST",
       "description": "Station-sensitivity calculations and VLBI simulations for LAMBDA-Korea and SKA-Low VLBI; calibration and VLBI cross-correlation for BURSTT-Pyeongchang; ongoing FRB observations with BURSTT, with the goal of observing FRBs using VLBI.",
-      "links": []
-    },
-    {
-      "title": "RFI measurement campaign",
-      "period": "17–19 September 2026",
-      "institution": "KVN Pyeongchang, Korea",
-      "description": "Site measurements with an SKA-Low antenna, supporting BURSTT operations and planning for a possible LAMBDA installation.",
-      "links": []
-    },
-    {
-      "title": "Research visit: BURSTT data analysis and operations",
-      "period": "29 June–10 July 2026",
-      "institution": "National Taiwan University and Academia Sinica Institute of Astronomy and Astrophysics, Taiwan",
-      "description": "Collaborative work on data analysis and operations for the Bustling Universe Radio Survey Telescope in Taiwan (BURSTT).",
       "links": []
     },
     {
@@ -292,6 +278,7 @@
     }
   ],
   "training": [
+    { "title": "Radio Summer School 2026", "period": "24–25 August 2026", "institution": "KASI, Daejeon", "links": [{ "label": "Program", "url": "https://radio.kasi.re.kr/event/event.php?id=radio26" }] },
     { "title": "9th ALMA Summer School", "period": "27–31 July 2026", "institution": "KASI, Daejeon", "links": [] },
     { "title": "KIAS Astrophysics Summer School: Extragalactic Astronomy and Cosmology", "period": "13–16 July 2026", "institution": "KIAS, Yangpyeong Hanok Village", "links": [] },
     { "title": "ATNF Radio School", "period": "1–5 June 2026", "institution": "CSIRO / ATNF · Online", "links": [] },
@@ -302,6 +289,7 @@
     { "title": "Numerical Relativity and Gravitational Wave Summer School", "period": "August 2021", "institution": "KASI · Online", "links": [] }
   ],
   "service": [
+    { "title": "Local Organizing Committee, LAMBDA-Korea Mini-workshop", "period": "27 October 2026", "institution": "KAIST, Daejeon", "links": [] },
     { "title": "Local Organizing Committee, SKA Korea Summer Workshop", "period": "19–21 August 2026", "institution": "KAIST, Daejeon", "links": [{ "label": "Committee", "url": "https://sites.google.com/view/ska-korea/meetings/aug-2026-ska-korea-summer-workshop" }] },
     { "title": "Chief Editor, GISTNEWS", "period": "March 2022–February 2023", "links": [] },
     { "title": "Reporter, GISTNEWS", "period": "March 2021–February 2022", "links": [] }
@@ -325,9 +313,5 @@
       "institution": "KASI, Daejeon, Korea",
       "links": [{ "label": "Group record", "url": "https://astro.kaist.ac.kr/kaist-atnf-g-hub" }]
     }
-  ],
-  "languages": [
-    { "title": "Korean", "description": "Native", "links": [] },
-    { "title": "English", "description": "Professional working proficiency (TOEIC 830)", "links": [] }
   ]
 }

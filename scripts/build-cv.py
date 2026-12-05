@@ -1,6 +1,5 @@
 """Generate the public CV in the original centered, ruled, serif format."""
 import argparse
-from datetime import date
 import json
 from pathlib import Path
 import re
@@ -52,7 +51,6 @@ class RuledHeading(Flowable):
         self.canv.line(-INDENT, 1, self.width, 1)
 
 class NumberedCanvas(canvas.Canvas):
-    updated_label = ''
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         self.saved = []
@@ -65,7 +63,7 @@ class NumberedCanvas(canvas.Canvas):
             self.__dict__.update(state)
             self.setFont('Serif', 8)
             self.setFillColor(colors.HexColor('#555555'))
-            self.drawString(MARGIN, 22, f'Eunchan Lee | Updated {self.updated_label}')
+            self.drawString(MARGIN, 22, 'Eunchan Lee')
             self.drawRightString(PAGE_WIDTH-MARGIN, 22, f'{self._pageNumber} / {total}')
             canvas.Canvas.showPage(self)
         canvas.Canvas.save(self)
@@ -81,8 +79,6 @@ def main():
     pdfmetrics.registerFontFamily('Serif', normal='Serif', bold='SerifBold', italic='SerifItalic', boldItalic='SerifBoldItalic')
     pdfmetrics.registerFontFamily('Korean', normal='Korean', bold='KoreanBold', italic='Korean', boldItalic='KoreanBold')
     p = json.loads((ROOT/'content/profile.json').read_text(encoding='utf-8'))
-    updated = date.fromisoformat(p['site']['updated']).strftime('%B %Y')
-    NumberedCanvas.updated_label = updated
     output = args.output.resolve()
     if not output.is_relative_to(ROOT/'output/pdf') or output.suffix != '.pdf':
         raise ValueError('Output must be a PDF inside output/pdf/.')
@@ -106,8 +102,10 @@ def main():
         return Paragraph(value if markup else text(value), styles[style])
     def heading(label):
         pending_heading.append(RuledHeading(label))
-    def subheading(label):
-        pending_heading.append(para(label, 'subheading'))
+    def subheading(label, separated=False):
+        if separated:
+            pending_heading.append(Spacer(1, 12.7))
+        pending_heading.append(para(f'<b>{text(label)}</b>' if separated else label, 'subheading', markup=separated))
     def href(url, label):
         url = escape(url, {chr(34): '&quot;'})
         return f'<a href="{url}" color="#000000"><u>{text(label)}</u></a>'
@@ -124,7 +122,9 @@ def main():
         return row
     def block(parts, after=6):
         # Keep a heading with its first complete entry, including subsections.
-        story.append(KeepTogether(pending_heading+parts+[Spacer(1,after)]))
+        # Trailing whitespace must not push an otherwise fitting entry to a new page.
+        story.append(KeepTogether(pending_heading+parts))
+        story.append(Spacer(1,after))
         pending_heading.clear()
     def entry(item, education=False):
         main = item.get('institution',item['title']) if education else item['title']
@@ -171,11 +171,9 @@ def main():
         if item.get('links'):
             parts.append(linked(item['links']))
         block(parts)
-    subheading('Co-authored conference contributions')
+    subheading('Co-authored conference contributions', separated=True)
     for item in p['conferenceContributions']:
         names = item['authors']
-        if len(names)>140:
-            names = f"{names.split(',')[0]} et al. (including Eunchan Lee)"
         parts = [dated_row(f"<b>{text(item['title'])}</b>",item['date']), para(authors(names),markup=True), para(f"{item['type']} | Co-author",'meta'), para(item['venue'])]
         if item.get('presenter'):
             parts.append(para(f"Presented by {item['presenter']}.",'meta'))
@@ -209,11 +207,8 @@ def main():
     heading('Service and editorial work')
     for item in p['service']:
         entry(item)
-    heading('Language proficiency')
-    for item in p['languages']:
-        block([para(f"<b>{text(item['title'])}</b> {text(item['description'])}",markup=True)])
 
-    document = BaseDocTemplate(str(output), pagesize=letter, rightMargin=MARGIN, leftMargin=MARGIN, topMargin=39, bottomMargin=40, title='Eunchan Lee - Curriculum Vitae',author='Eunchan Lee',subject=f'Academic CV, updated {updated}')
+    document = BaseDocTemplate(str(output), pagesize=letter, rightMargin=MARGIN, leftMargin=MARGIN, topMargin=39, bottomMargin=40, title='Eunchan Lee - Curriculum Vitae',author='Eunchan Lee',subject='Academic CV')
     # Explicit zero padding keeps right-aligned dates on the same margin as
     # the section rules, including when a row wraps to a second line.
     frame = Frame(MARGIN, 40, PAGE_WIDTH-2*MARGIN, PAGE_HEIGHT-39-40, leftPadding=0, rightPadding=0, topPadding=0, bottomPadding=0, id='body')

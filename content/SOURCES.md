@@ -10,7 +10,7 @@ The public PDF is generated from the website data using the user's current KAIST
 
 The user subsequently supplied GIST graduation in February and KAIST admission in March. The year is interpreted as 2026 from the November 2025 undergraduate CV and the current KAIST enrollment. Education now lists March 2021–February 2026 at GIST and March 2026–present at KAIST.
 
-Unconfirmed appointment end dates are not invented: two historical appointments still give start dates. Completion of the two minors and the end dates of the HEDP internship and GS1112 teaching appointment await user confirmation. The minors are omitted from the completed degree entry until confirmed. GPA is not reproduced because its scale and final value have not been provided.
+The user confirmed HEDP internship completion in January 2026 and GS1112 teaching completion in December 2025. Completion of the two minors remains unconfirmed, so they are omitted from the completed degree entry. GPA is not reproduced because its scale and final value have not been provided.
 
 ## Journal articles
 
@@ -90,3 +90,13 @@ The PDF was restyled using the original's US Letter paper, centered name, black 
 - Year-only records retain valid `time datetime="YYYY"` values rather than invented months. Other dates use month/day precision from the existing labels, preserving visible text.
 - The requested system font stack replaces the active Noto Sans stack. Colors, font sizes, main layout, body line height, shared navigation/footer, and accessibility features are preserved.
 - Measured at 1440px: CV height 4,731 → 6,031px after adding the publications/presentations; Schools & workshops 839.47 → 647.67px (77.15%). The user explicitly chose to retain the specified design changes rather than further compressing the layout to meet the conflicting height targets.
+
+## Research, presentation authors, and CV follow-up, 5 December 2026
+
+- The user approved keeping year-only dates at their supplied precision and authorized new research prose from the confirmed responsibilities above. Research now has LAMBDA-Korea and BURSTT Pyeongchang project sections; the FRB work and VLBI goal are included in BURSTT. The commissioning wording describes work in preparation, not a completed or operational Korean station.
+- Project context was checked against [KAIST–ATNF G-HUB](https://astro.kaist.ac.kr/kaist-atnf-g-hub) and [ObsCAL low-frequency VLBI](https://astro.kaist.ac.kr/research/low-frequency-vlbi). The related presentations include the existing UN/Republic of Korea ISWI co-authored poster and SKA Summer Workshop talk, with the Fall KAS presentation also included for BURSTT.
+- The user supplied the complete author order for the Top-Tier & G-Hub and SPARCS XIV presentations: Eunchan Lee, Jiwon Jang, Junhan Kim. The Fall KAS and SKA Summer Workshop presentations both use: Eunchan Lee, Thanawat Nakmorn, Junhan Kim and BURSTT-Pyeongchang collaboration team. The previously documented joint talk, KSL talk, and three co-authored contributions retain their existing full lists. Web CV and PDF show all authors without abbreviation and emphasize the user's name.
+- The user added cosmology as a research interest and confirmed LOC service for the LAMBDA-Korea Mini-workshop (27 October 2026, KAIST, Daejeon). No unprovided organizing duties are claimed.
+- The user confirmed participation in Radio Summer School 2026. [KASI's official event page](https://radio.kasi.re.kr/event/event.php?id=radio26) identifies the school dates as 24–25 August 2026; the school took place at KASI in Daejeon. Attendance at the separate 25–26 August Radio Telescope Users' Meeting is not assumed.
+- [Mutual Sky](https://mutual-visibility-260811.onrender.com/) was inspected in the browser: observation-site selection, altitude–time plotting, simultaneous visibility search, catalog search, and a BURSTT FoV tab are available. The software entry now links to the running application.
+- At the user's request, RFI measurements and the Taiwan research visit were removed from Research and the CV experience list; the Languages section and visible Updated stamps were removed from both web and PDF. Their historical provenance above remains for record-keeping only.
