@@ -4,6 +4,8 @@ Last reviewed on 25 December 2026. This file records provenance for future edits
 
 ## Publications and conference records, 25 December 2026
 
+Eunchan Lee confirmed an oral presentation at the KAS Fall Meeting and a joint oral presentation with Thanawat Nakmorn at the LAMBDA-Korea Mini-Workshop. This confirmation supersedes the earlier generic format labels.
+
 Preserve titles, original-language titles, author strings, author order, DOIs and BibTeX from commit `87583fa`. The KCI entries below identify issue 77 for the 2025 article and volume 14, issue 2 for the 2023 article. Use the existing radio astronomy filter for both CVs.
 
 Use the documented presentation date or poster session dates. When the individual day is unknown, use the conference dates. Show the presentation format separately from the contributor's role. Store the conference name in `venue` and the site, city and country in `location`.
