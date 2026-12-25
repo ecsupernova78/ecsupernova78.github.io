@@ -22,7 +22,7 @@ node scripts/build.mjs
 ## 페이지 구성
 
 - `/`에는 이름, 소속, 연구 소개, 이메일과 학술 프로필을 표시합니다.
-- `/research.html`에 LAMBDA-Korea와 BURSTT-Pyeongchang, 진행 중인 연구, 관측 계획 도구 Mutual Sky를 소개합니다.
+- `/research.html`에 LAMBDA-Korea와 BURSTT-Pyeongchang, 진행 중인 연구 주제를 소개합니다.
 - `/publications.html`은 다른 분야를 포함해 확인된 학술지 논문과 저서를 보존합니다.
 - `/talks.html`은 전파천문학 발표와 공저 기여를 먼저 보여 주고 다른 분야의 발표를 별도로 모읍니다.
 - `/cv.html`과 다운로드 PDF는 같은 기준으로 선별한 전파천문학 연구 이력입니다.
@@ -95,7 +95,6 @@ GitHub 공식 문서: [GitHub Pages](https://docs.github.com/en/pages/getting-st
 ## 현재 내용의 근거
 
 - 이름, 소속, 학위과정, 연구 관심사, 영문 중심 구성: 2026-12-04 사용자 제공.
-- Mutual Visibility 프로젝트: 사용자가 언급한 기존 작업의 README와 GitHub 저장소.
 - 이메일, ORCID, Google Scholar 및 GitHub 계정: 2026-12-04 사용자 제공·확인.
 - 논문 두 편: 사용자가 본인 논문이라고 확인했으며, 서지정보는 [2025년 KCI 기록](https://www.kci.go.kr/kciportal/landing/article.kci?arti_id=ART003209899)과 [2023년 KCI 기록](https://www.kci.go.kr/kciportal/landing/article.kci?arti_id=ART003030665)으로 검증했습니다. 공식 영문 제목을 사용하되 2025년 기록의 `Confessionin` 붙임 표기만 `Confession in`으로 바로잡았습니다. 공저자 이름과 저널명은 원문 표기를 보존합니다.
 - 학력·경력·조교·수상·학교·저서 이력은 사용자가 제공한 2025년 11월 CV를 바탕으로 반영했습니다. 현재 소속은 사용자가 확인한 KAIST 석박통합과정입니다.

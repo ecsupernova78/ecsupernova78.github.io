@@ -216,17 +216,7 @@
       "links": []
     }
   ],
-  "software": [
-    {
-      "title": "Mutual Sky",
-      "subtitle": "공통하늘",
-      "description": "To plan a VLBI observation, search radio catalogs for a target and compare its elevation at each station. Mutual Sky highlights the times when the target is above the chosen elevation limit at every station. It also maps BURSTT’s field of view.",
-      "cvDescription": "Built a web tool to calculate common observing windows across multiple sites. Added catalog search, source elevation plots, and BURSTT field-of-view maps.",
-      "links": [
-        { "label": "Open Mutual Sky", "url": "https://mutual-visibility-260811.onrender.com/" }
-      ]
-    }
-  ],
+  "software": [],
   "cv": {
     "field": "Radio astronomy",
     "url": "assets/documents/eunchan-lee-cv.pdf",

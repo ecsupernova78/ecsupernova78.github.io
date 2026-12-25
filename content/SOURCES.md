@@ -19,7 +19,7 @@ Use the documented presentation date or poster session dates. When the individua
 
 ## Radio astronomy CV review, 25 December 2026
 
-- The web and PDF CVs cover low-frequency VLBI, fast radio bursts, instrumentation and observing software. They include five presentations by Eunchan Lee or with a co-presenter and one co-authored radio poster. Two papers, one book and three contributions in other fields remain on the separate Publications and Talks pages.
+- The web and PDF CVs cover low-frequency VLBI, fast radio bursts and instrumentation. They include five presentations by Eunchan Lee or with a co-presenter and one co-authored radio poster. Two papers, one book and three contributions in other fields remain on the separate Publications and Talks pages.
 - [ObsCAL News](https://astro.kaist.ac.kr/news) confirms the poster at the 2026 International GHUB Symposium on 10 December at Andaz Seoul Gangnam. This replaces the preliminary dates, venue and scheduled status. The [KAIST–ATNF project log](https://astro.kaist.ac.kr/kaist-atnf-g-hub) also confirms the poster and the planned status of the Korean station.
 - The 4–6 December entry in [ObsCAL News](https://astro.kaist.ac.kr/news) identifies Eunchan as a team member who helped expand the BURSTT-Pyeongchang array from 16 to 32 antennas. This contribution belongs under research experience.
 - Omit attendance-only meetings, trips, unrelated internships, non-degree coursework and editorial work. Retain formal LOC duties, physics and astrophysics teaching, the NRF scholarship and three specialist schools (KASI Radio, ALMA and ATNF). The four proposed studies remain under Ongoing projects.
@@ -120,7 +120,6 @@ The PDF was restyled using the original's US Letter paper, centered name, black 
 - The user supplied the complete author order for the Top-Tier & G-Hub and SPARCS XIV presentations: Eunchan Lee, Jiwon Jang, Junhan Kim. The Fall KAS and SKA Summer Workshop presentations both use: Eunchan Lee, Thanawat Nakmorn, Junhan Kim and BURSTT-Pyeongchang collaboration team. The previously documented joint talk, KSL talk, and three co-authored contributions retain their existing full lists. Web CV and PDF show all authors without abbreviation and emphasize the user's name.
 - The user added cosmology as a research interest and confirmed LOC service for the LAMBDA-Korea Mini-workshop (27 October 2026, KAIST, Daejeon). No unprovided organizing duties are claimed.
 - The user confirmed participation in Radio Summer School 2026. [KASI's official event page](https://radio.kasi.re.kr/event/event.php?id=radio26) identifies the school dates as 24–25 August 2026; the school took place at KASI in Daejeon. Attendance at the separate 25–26 August Radio Telescope Users' Meeting is not assumed.
-- [Mutual Sky](https://mutual-visibility-260811.onrender.com/) was inspected in the browser: observation-site selection, altitude–time plotting, simultaneous visibility search, catalog search, and a BURSTT FoV tab are available. The software entry now links to the running application.
 - At the user's request, RFI measurements and the Taiwan research visit were removed from Research and the CV experience list; the Languages section and visible Updated stamps were removed from both web and PDF. Their historical provenance above remains for record-keeping only.
 
 ## Ongoing research projects, 6 December 2026
