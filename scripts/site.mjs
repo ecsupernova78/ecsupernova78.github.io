@@ -227,6 +227,11 @@ function section(id, title, content, subtitle = '', detailsUrl = '') {
   </section>`;
 }
 
+function presentationMeta(item, context = '') {
+  return [dateMarkup(item.date), escape(item.type), item.role && escape(item.role), escape(context)]
+    .filter(Boolean).join(' · ');
+}
+
 function research(profile) {
   if (!profile.research.length) return '';
   return profile.research.map((item, index) => {
@@ -234,7 +239,7 @@ function research(profile) {
     return section(`research-${index + 1}`, escape(item.title), `
       ${item.focus ? `<h3 class="research-focus">${escape(item.focus)}</h3>` : ''}
       ${paragraphs([item.description, ...(item.details || [])])}
-      ${related.length ? `<div class="related-work"><h3>Related presentations</h3><ul>${related.map(talk => `<li>${link(`talks.html#presentation-${talk.id}`, talk.title)}<span>${talk.status ? `${escape(talk.status)} · ` : ''}${dateMarkup(talk.date)} · ${escape(talk.shortVenue || talk.venue)}${talk.role ? ` · ${escape(talk.role)}` : ''}</span></li>`).join('')}</ul></div>` : ''}
+      ${related.length ? `<div class="related-work"><h3>Related presentations</h3><ul>${related.map(talk => `<li>${link(`talks.html#presentation-${talk.id}`, talk.title)}<span>${talk.status ? `${escape(talk.status)} · ` : ''}${presentationMeta(talk, talk.shortVenue || talk.venue)}</span></li>`).join('')}</ul></div>` : ''}
       ${links(item.links)}
     `);
   }).join('');
@@ -263,9 +268,9 @@ function presentationList(items, { cv = false, showField = false } = {}) {
   return `<ul class="entry-list${cv ? ' cv-list' : ''}">${items.map(item => {
     const byline = `<p class="authors">${ownName(item.authors)}</p>`;
     const collapseAuthors = !cv && item.role && item.authors.length > 100;
-    const meta = [dateMarkup(item.date), escape(item.type), item.role && escape(item.role), showField && escape(item.field)];
+    const meta = presentationMeta(item, showField ? item.field : '');
     return `<li${!cv && item.id ? ` id="presentation-${escape(item.id)}"` : ''}>
-      <p class="entry-meta">${item.status ? `<strong class="entry-status">${escape(item.status)}</strong> · ` : ''}${meta.filter(Boolean).join(' · ')}</p>
+      <p class="entry-meta">${item.status ? `<strong class="entry-status">${escape(item.status)}</strong> · ` : ''}${meta}</p>
       <h3>${escape(item.title)}</h3>${collapseAuthors ? '' : byline}
       <p class="venue">${escape(item.venue)} · ${escape(item.location)}</p>
       ${item.presenter ? `<p class="entry-description">Presented by ${escape(item.presenter)}.</p>` : ''}
