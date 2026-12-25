@@ -53,10 +53,10 @@
     }
   ],
   "ongoingProjects": [
-    { "title": "Effect of SKA-Low antenna tilt on VLBI sensitivity" },
-    { "title": "Pulsar detection tests at BURSTT-Pyeongchang" },
-    { "title": "Reducing radio-frequency interference in BURSTT data" },
-    { "title": "Preparing BURSTT-Pyeongchang for VLBI observations" }
+    { "project": "LAMBDA-Korea", "title": "How might tilting SKA-Low antennas affect VLBI sensitivity?" },
+    { "project": "BURSTT-Pyeongchang", "title": "Which pulsars could the Pyeongchang array detect?" },
+    { "project": "BURSTT-Pyeongchang", "title": "Which methods could reduce radio-frequency interference in BURSTT data?" },
+    { "project": "BURSTT-Pyeongchang", "title": "How can we operate the Pyeongchang array as a VLBI station?" }
   ],
   "publications": [
     {

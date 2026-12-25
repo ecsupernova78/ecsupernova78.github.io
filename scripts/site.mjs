@@ -58,6 +58,7 @@ export async function readProfile({ production = false } = {}) {
   for (const key of ['research', 'publications', 'talks', 'software', 'education', 'experience', 'awards', ...additionalLists]) {
     for (const [index, item] of (Array.isArray(profile[key]) ? profile[key] : []).entries()) {
       requireText(item.title, `${key}[${index}].title`);
+      if (key === 'ongoingProjects') requireText(item.project, `ongoingProjects[${index}].project`);
       if (['publications', 'talks', 'conferenceContributions'].includes(key)) {
         requireText(item.field, `${key}[${index}].field`);
         requireText(item.authors, `${key}[${index}].authors`);
@@ -247,7 +248,11 @@ function research(profile) {
 
 function ongoingProjects(profile) {
   if (!profile.ongoingProjects.length) return '';
-  return section('ongoing-projects', 'Ongoing projects', `<ul class="entry-list compact">${profile.ongoingProjects.map(item => `<li><h3>${escape(item.title)}</h3></li>`).join('')}</ul>`, 'Research planning and data analysis.');
+  const groups = Map.groupBy(profile.ongoingProjects, item => item.project);
+  const items = Array.from(groups, ([project, topics]) =>
+    `<li><h3>${escape(project)}</h3><ul>${topics.map(topic => `<li>${escape(topic.title)}</li>`).join('')}</ul></li>`
+  ).join('');
+  return section('ongoing-projects', 'Ongoing projects', `<ul class="entry-list">${items}</ul>`, 'These projects are at the planning or data analysis stage.');
 }
 
 function publications(profile) {
