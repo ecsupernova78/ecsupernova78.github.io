@@ -160,7 +160,7 @@ def main():
         heading('Research software')
         for item in p['software']:
             label = href(item['links'][0]['url'], item['title']) if item.get('links') else text(item['title'])
-            block([para(f"<b>{label}</b>", markup=True), para(item['description'])])
+            block([para(f"<b>{label}</b>", markup=True), para(item.get('cvDescription') or item['description'])])
     articles, books = in_field('publications'), in_field('books')
     if articles or books:
         heading('Publications')

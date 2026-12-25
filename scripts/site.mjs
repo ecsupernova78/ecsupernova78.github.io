@@ -277,11 +277,11 @@ function books(profile) {
   </li>`).join('')}</ul>`);
 }
 
-function software(profile) {
+function software(profile, { cv = false } = {}) {
   if (!profile.software.length) return '';
   return section('software', 'Research software', profile.software.map(item => `<article class="software-item">
     <h3>${escape(item.title)}${item.subtitle ? ` <span class="native-subtitle" lang="ko">${escape(item.subtitle)}</span>` : ''}</h3>
-    <p>${escape(item.description)}</p>${links(item.links)}
+    <p>${escape((cv && item.cvDescription) || item.description)}</p>${links(item.links)}
   </article>`).join(''));
 }
 
@@ -376,7 +376,7 @@ export function renderCv(profile) {
   const teaching = profile.teaching.length ? section('teaching', 'Teaching', cvEntries(profile.teaching)) : '';
   const training = profile.training.length ? section('training', 'Radio astronomy training', cvEntries(profile.training, false, true)) : '';
   const service = profile.service.length ? section('service', 'Academic service', cvEntries(profile.service)) : '';
-  return document(profile, 'cv', current + education + experience + software(profile) + cvPublications(profile) + cvPresentations(profile) + teaching + awards + service + training);
+  return document(profile, 'cv', current + education + experience + software(profile, { cv: true }) + cvPublications(profile) + cvPresentations(profile) + teaching + awards + service + training);
 }
 
 export function renderNotFound(profile) {

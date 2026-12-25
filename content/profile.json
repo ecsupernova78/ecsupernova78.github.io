@@ -207,6 +207,7 @@
       "title": "Mutual Sky",
       "subtitle": "공통하늘",
       "description": "Mutual Sky finds when radio telescopes at different sites can observe the same source. It plots source altitude over time, searches catalogs for targets and displays the BURSTT field of view.",
+      "cvDescription": "Built a web tool to calculate common observing windows across multiple sites. Added catalog search, source elevation plots, and BURSTT field-of-view maps.",
       "links": [
         { "label": "Open Mutual Sky", "url": "https://mutual-visibility-260811.onrender.com/" }
       ]
@@ -238,8 +239,8 @@
       "period": "2026–present",
       "institution": "KAIST",
       "contributions": [
-        { "project": "LAMBDA-Korea", "work": "Estimate station sensitivity and simulate low-frequency very long baseline interferometry (VLBI) observations between Korea and Australia in preparation for SKA-Low." },
-        { "project": "BURSTT-Pyeongchang", "work": "Calibrate and cross-correlate array data for VLBI and observe fast radio bursts. Helped expand the array from 16 to 32 antennas." }
+        { "project": "LAMBDA-Korea", "work": "Estimate the planned station’s sensitivity and simulate low-frequency VLBI observations between Korea and Australia." },
+        { "project": "BURSTT-Pyeongchang", "work": "Calibrate array data, cross-correlate signals for VLBI, and observe fast radio bursts. Helped expand the array from 16 to 32 antennas." }
       ],
       "links": []
     }
