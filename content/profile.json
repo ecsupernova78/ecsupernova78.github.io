@@ -14,9 +14,10 @@
   "email": "eunchan_supernova@kaist.ac.kr",
   "location": "",
   "portrait": { "src": "", "alt": "Eunchan Lee", "caption": "" },
-  "introduction": "I work on low-frequency very long baseline interferometry (VLBI) at KAIST.",
+  "introduction": "I work on low-frequency very long baseline interferometry (VLBI).",
   "about": [
-    "I help plan observations between Korea and Australia as part of LAMBDA-Korea, a step toward VLBI with SKA-Low. I also observe fast radio bursts with BURSTT and aim to pinpoint their locations using VLBI. My broader interests include observational cosmology."
+    "I run simulations for LAMBDA-Korea and observe fast radio bursts with BURSTT. My goal is to pinpoint their sources with VLBI.",
+    "I’m also interested in observational cosmology."
   ],
   "profiles": {
     "googleScholar": "https://scholar.google.com/citations?user=Y5hZkmEAAAAJ&hl=en",
@@ -27,8 +28,11 @@
   "research": [
     {
       "title": "LAMBDA-Korea",
-      "focus": "Toward commissioning an SKA-Low-like station in Korea",
-      "description": "KAIST and the Australia Telescope National Facility (ATNF) are developing a Korean station for the Low-frequency Australian Megametre Baseline Demonstrator Array (LAMBDA). I help plan observations that will combine signals from Korea and Australia. The goal is to test intercontinental very long baseline interferometry (VLBI) at low frequencies before observing with SKA-Low.",
+      "focus": "Preparing to commission a Korean station for SKA-Low VLBI",
+      "description": "I estimate the planned station’s sensitivity and simulate joint observations with Australia’s LAMBDA array.",
+      "details": [
+        "We plan to test low-frequency very long baseline interferometry (VLBI) between Korea and Australia."
+      ],
       "relatedTalks": ["lambda-station-sensitivity", "lambda-burstt-sparcs", "low-frequency-instrumentation-iswi", "lambda-burstt-science-preparation"],
       "links": [
         { "label": "KAIST–ATNF project", "url": "https://astro.kaist.ac.kr/kaist-atnf-g-hub" },
@@ -37,8 +41,11 @@
     },
     {
       "title": "BURSTT Pyeongchang",
-      "focus": "Low-frequency VLBI for BURSTT-Pyeongchang",
-      "description": "BURSTT-Pyeongchang is an outrigger station of the Bustling Universe Radio Survey Telescope in Taiwan (BURSTT). I work on calibration and VLBI cross-correlation and helped expand the Pyeongchang array from 16 to 32 antennas. I observe fast radio bursts (FRBs) with BURSTT and aim to use VLBI between Pyeongchang and Taiwan to localize them.",
+      "focus": "Low-frequency VLBI between Pyeongchang and Taiwan",
+      "description": "I calibrate data from the Pyeongchang station and cross-correlate signals for VLBI. I also helped expand the array from 16 to 32 antennas.",
+      "details": [
+        "I plan to localize fast radio bursts by combining these data with observations from BURSTT’s main array in Taiwan."
+      ],
       "relatedTalks": ["burstt-instrumentation", "korea-australia-vlbi", "low-frequency-instrumentation-iswi", "lambda-burstt-science-preparation"],
       "links": [
         { "label": "BURSTT project", "url": "https://www.burstt.org/" }
@@ -46,9 +53,9 @@
     }
   ],
   "ongoingProjects": [
-    { "title": "How SKA-Low antenna tilt affects VLBI sensitivity" },
+    { "title": "Effect of SKA-Low antenna tilt on VLBI sensitivity" },
     { "title": "Pulsar detection tests at BURSTT-Pyeongchang" },
-    { "title": "Mitigating radio-frequency interference in BURSTT data" },
+    { "title": "Reducing radio-frequency interference in BURSTT data" },
     { "title": "Preparing BURSTT-Pyeongchang for VLBI observations" }
   ],
   "publications": [
