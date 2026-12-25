@@ -29,9 +29,10 @@
   "title": "발표 제목",
   "field": "Radio astronomy",
   "authors": "발표에 기재된 순서대로 적은 전체 저자 명단",
-  "date": "October 2026",
-  "type": "Talk",
-  "venue": "학회 이름과 장소",
+  "date": "20 October 2026",
+  "type": "Oral presentation",
+  "venue": "학회 공식 명칭",
+  "location": "개최 기관 또는 행사장, 도시, 국가",
   "links": [{ "label": "Slides", "url": "assets/documents/talk.pdf" }]
 }
 ```

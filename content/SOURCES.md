@@ -2,6 +2,19 @@
 
 Last reviewed on 25 December 2026. This file records provenance for future edits and is not part of the deployed website. Later reviews supersede earlier entries.
 
+## Publications and conference records, 25 December 2026
+
+Preserve titles, original-language titles, author strings, author order, DOIs and BibTeX from commit `87583fa`. The KCI entries below identify issue 77 for the 2025 article and volume 14, issue 2 for the 2023 article. Use the existing radio astronomy filter for both CVs.
+
+Use the documented presentation date or poster session dates. When the individual day is unknown, use the conference dates. Show the presentation format separately from the contributor's role. Store the conference name in `venue` and the site, city and country in `location`.
+
+- [SPARCS XIV program and book of abstracts](https://ska.kasi.re.kr/meetings/oct-2026-sparcs-xiv/program-sparcs-xiv). Page 6 of the timetable assigns Batch 2 to Thursday and Friday, 22–23 October 2026. The abstract on page 29 identifies the poster as P2.09.
+- [UN/Republic of Korea ISWI program](https://www.unoosa.org/unoosa/uploads/documents/pdf/psa/activities/2026/ISWI2026/Progamme_ISWI_2026_Final.pdf) and [abstracts, page 47](https://www.unoosa.org/unoosa/uploads/documents/pdf/psa/activities/2026/ISWI2026/UN_RoK_ISWI_2026_-_Book_of_abstracts_2026_09_07.pdf). Poster 21 was scheduled for 9 September 2026 with Junhan Kim as presenter. Eunchan Lee is the third author.
+- [114th KAS Fall Meeting](https://www.kas.org/html/sub4_01_view.html?gubun=1&idx=109). The meeting took place at Gwacheon National Science Museum, 14–16 October 2026. The [ObsCAL record](https://astro.kaist.ac.kr/news) does not specify the individual format. The group's record identifies a joint presentation on 27 October at the LAMBDA-Korea Mini-Workshop.
+- [AAPPS-DPP poster schedule](https://www.aappsdpp.org/DPP2026/html/3contents/poster2026.html). L1P-10 was in the 14 October 2026 poster session with Eman Elgizawi as presenter.
+- [APS meeting venue](https://www.aps.org/events/2025/67th-dpp) and [oral presentation](https://meetings-archive.aps.org/dpp/2025/to07/8/). Long Beach Convention Center, 20 November 2025. The abstract identifier stays with the abstract link.
+- [Society meeting archive](https://cogpsych.jams.or.kr/co/com/EgovMenu.kci?accnId=AC0000000009&s_MenuId=MENU-000000000030000&s_url=%2Facm%2Fconfig%2FaccnConf%2FacAccnInfoCreateList.kci) and [KCI society record](https://www.kci.go.kr/kciportal/po/search/poInsiSearSoceView.kci?insiGeneInfoBean.insiId=INS000000947). The 2023 meeting took place at Baekyang Hall, Yonsei University, Seoul, 16–17 February. The original CV confirms the oral format.
+
 ## Radio astronomy CV review, 25 December 2026
 
 - The web and PDF CVs cover low-frequency VLBI, fast radio bursts, instrumentation and observing software. They include five presentations by Eunchan Lee or with a co-presenter and one co-authored radio poster. Two papers, one book and three contributions in other fields remain on the separate Publications and Talks pages.

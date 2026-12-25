@@ -26,13 +26,6 @@ def clean(value):
 def text(value):
     return CJK.sub(lambda m: f'<font name="Korean">{m.group(0)}</font>', escape(clean(value)))
 
-def short_date(value):
-    value = clean(value)
-    months = {'January':'Jan.', 'February':'Feb.', 'March':'Mar.', 'April':'Apr.', 'June':'Jun.', 'July':'Jul.', 'August':'Aug.', 'September':'Sep.', 'October':'Oct.', 'November':'Nov.', 'December':'Dec.'}
-    for month, short in months.items():
-        value = value.replace(month, short)
-    return value.replace('present', 'Present')
-
 class RuledHeading(Flowable):
     keepWithNext = True
     def __init__(self, label):
@@ -117,7 +110,7 @@ def main():
         parts = re.split(r'(Eunchan Lee|이은찬)', value)
         return ''.join('<font name="KoreanBold">이은찬</font>' if s == '이은찬' else f'<b>{text(s)}</b>' if s == 'Eunchan Lee' else text(s) for s in parts)
     def dated_row(label, when):
-        when = short_date(when)
+        when = clean(when)
         right = max(62, min(136, pdfmetrics.stringWidth(when,'SerifItalic',10)+13))
         row = Table([[para(label, markup=True), para(when,'date')]], colWidths=[ENTRY_WIDTH-right,right], hAlign='LEFT')
         row.setStyle(TableStyle([('VALIGN',(0,0),(-1,-1),'TOP'), ('LEFTPADDING',(0,0),(-1,-1),0), ('RIGHTPADDING',(0,0),(-1,-1),0), ('TOPPADDING',(0,0),(-1,-1),0), ('BOTTOMPADDING',(0,0),(-1,-1),0)]))
@@ -176,28 +169,27 @@ def main():
         for item in books:
             block([para(f"{authors(item['authors'])}. ({text(item['year'])}). <b>{text(item['title'])}</b>. {text(item['venue'])}.",markup=True)])
     talks, contributions = in_field('talks'), in_field('conferenceContributions')
-    if talks or contributions:
-        heading('Presentations')
-    for item in talks:
-        parts = [dated_row(f"<b>{text(item['title'])}</b>",item['date'])]
-        detail = f"{item['status']} | " if item.get('status') else ''
-        parts.append(para(detail+item['type'],'meta'))
-        if item.get('authors'):
-            parts.append(para(authors(item['authors']),markup=True))
-        parts.append(para(item['venue']))
-        if item.get('links'):
-            parts.append(linked(item['links']))
-        block(parts)
-    if contributions:
-        subheading('Co-authored conference contributions', separated=True)
-    for item in contributions:
-        names = item['authors']
-        parts = [dated_row(f"<b>{text(item['title'])}</b>",item['date']), para(authors(names),markup=True), para(f"{item['type']} | Co-author",'meta'), para(item['venue'])]
+    def presentation(item):
+        detail = ' · '.join(filter(None, (item.get('status'), item['type'], item.get('role'))))
+        parts = [
+            dated_row(f"<b>{text(item['title'])}</b>", item['date']),
+            para(detail, 'meta'),
+            para(authors(item['authors']), markup=True),
+            para(f"{item['venue']} · {item['location']}"),
+        ]
         if item.get('presenter'):
             parts.append(para(f"Presented by {item['presenter']}.",'meta'))
         if item.get('links'):
             parts.append(linked(item['links']))
         block(parts)
+    if talks or contributions:
+        heading('Presentations')
+    for item in talks:
+        presentation(item)
+    if contributions:
+        subheading('Co-authored conference contributions', separated=True)
+    for item in contributions:
+        presentation(item)
     heading('Teaching')
     pending_heading.extend([para('<i>Teaching Assistant</i>',markup=True),Spacer(1,3)])
     for item in p['teaching']:

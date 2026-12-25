@@ -65,12 +65,12 @@
       "originalTitle": "이상의 ｢이런詩｣에 나타난 성경 모티프의 변용과 고백의 중층적 의미 연구",
       "authors": "이은찬, 이수정",
       "year": "2025",
-      "venue": "한국학연구, 77, 271–292",
+      "venue": "한국학연구, no. 77, pp. 271–292",
       "language": "In Korean",
       "status": "Published",
       "links": [
         { "label": "DOI", "url": "https://doi.org/10.23033/inhaks.2025..77.009" },
-        { "label": "Journal record", "url": "https://www.kci.go.kr/kciportal/landing/article.kci?arti_id=ART003209899" }
+        { "label": "KCI record", "url": "https://www.kci.go.kr/kciportal/landing/article.kci?arti_id=ART003209899" }
       ],
       "bibtex": "@article{Lee2025YiSang,\n  author = {{이은찬} and {이수정}},\n  title = {이상의 ｢이런詩｣에 나타난 성경 모티프의 변용과 고백의 중층적 의미 연구},\n  journal = {한국학연구},\n  year = {2025},\n  number = {77},\n  pages = {271--292},\n  doi = {10.23033/inhaks.2025..77.009}\n}"
     },
@@ -80,12 +80,12 @@
       "originalTitle": "한국수어의 단어 재인 과정에서 나타나는 사람 및 아바타 수어 영상에 대한 정보처리 양상 비교 연구",
       "authors": "이은찬, 백현아, 최원일, 김태욱",
       "year": "2023",
-      "venue": "장애인복지연구, 14(2), 186–209",
+      "venue": "장애인복지연구, vol. 14, no. 2, pp. 186–209",
       "language": "In Korean",
       "status": "Published",
       "links": [
         { "label": "DOI", "url": "https://doi.org/10.36064/koddi.2023.14.2.007" },
-        { "label": "Journal record", "url": "https://www.kci.go.kr/kciportal/landing/article.kci?arti_id=ART003030665" }
+        { "label": "KCI record", "url": "https://www.kci.go.kr/kciportal/landing/article.kci?arti_id=ART003030665" }
       ],
       "bibtex": "@article{Lee2023KSL,\n  author = {{이은찬} and {백현아} and {최원일} and {김태욱}},\n  title = {한국수어의 단어 재인 과정에서 나타나는 사람 및 아바타 수어 영상에 대한 정보처리 양상 비교 연구},\n  journal = {장애인복지연구},\n  year = {2023},\n  volume = {14},\n  number = {2},\n  pages = {186--209},\n  doi = {10.36064/koddi.2023.14.2.007}\n}"
     }
@@ -98,8 +98,8 @@
       "date": "10 December 2026",
       "type": "Poster",
       "authors": "Eunchan Lee, Jiwon Jang, Junhan Kim",
-      "shortVenue": "2026 International GHUB Symposium",
-      "venue": "2026 International GHUB Symposium, Andaz Seoul Gangnam, Seoul, Korea",
+      "venue": "2026 International GHUB Symposium",
+      "location": "Andaz Seoul Gangnam, Seoul, Korea",
       "links": []
     },
     {
@@ -109,20 +109,21 @@
       "date": "27 October 2026",
       "type": "Joint presentation",
       "authors": "Eunchan Lee and Thanawat Nakmorn",
-      "shortVenue": "LAMBDA-Korea Mini-workshop",
-      "venue": "LAMBDA-Korea Mini-workshop, KAIST, Daejeon, Korea",
+      "venue": "LAMBDA-Korea Mini-Workshop",
+      "location": "KAIST, Daejeon, Korea",
       "links": []
     },
     {
       "id": "lambda-burstt-sparcs",
       "field": "Radio astronomy",
       "title": "Preparing Low-Frequency VLBI in Korea with LAMBDA and BURSTT",
-      "date": "19–23 October 2026",
+      "date": "22–23 October 2026",
       "type": "Poster",
       "authors": "Eunchan Lee, Jiwon Jang, Junhan Kim",
       "shortVenue": "SPARCS XIV",
-      "venue": "SPARCS XIV: The SKAO Awakens, Seoul MICE Plaza, Seoul, Korea",
-      "links": []
+      "venue": "SPARCS XIV: The SKAO Awakens",
+      "location": "Seoul MICE Plaza, Seoul, Korea",
+      "links": [{ "label": "Program (P2.09)", "url": "https://ska.kasi.re.kr/meetings/oct-2026-sparcs-xiv/program-sparcs-xiv" }]
     },
     {
       "id": "korea-australia-vlbi",
@@ -131,8 +132,9 @@
       "date": "14–16 October 2026",
       "type": "Presentation",
       "authors": "Eunchan Lee, Thanawat Nakmorn, Junhan Kim and BURSTT-Pyeongchang collaboration team",
-      "shortVenue": "2026 Fall Korean Astronomical Society Meeting",
-      "venue": "2026 Fall Korean Astronomical Society Meeting, Gwacheon National Science Museum, Korea",
+      "shortVenue": "114th KAS Fall Meeting",
+      "venue": "114th Korean Astronomical Society Meeting (Fall 2026)",
+      "location": "Gwacheon National Science Museum, Gwacheon, Korea",
       "links": []
     },
     {
@@ -140,20 +142,21 @@
       "field": "Radio astronomy",
       "title": "Science Preparation with LAMBDA and BURSTT-Pyeongchang",
       "date": "20 August 2026",
-      "type": "Talk",
+      "type": "Oral presentation",
       "authors": "Eunchan Lee, Thanawat Nakmorn, Junhan Kim and BURSTT-Pyeongchang collaboration team",
-      "shortVenue": "2026 SKA Korea Summer Workshop",
-      "venue": "2026 SKA Korea Summer Workshop, KAIST, Daejeon, Korea",
+      "venue": "2026 SKA Korea Summer Workshop",
+      "location": "KAIST, Daejeon, Korea",
       "links": [{ "label": "Program", "url": "https://sites.google.com/view/ska-korea/meetings/aug-2026-ska-korea-summer-workshop" }]
     },
     {
       "id": "korean-sign-language",
       "field": "Psycholinguistics",
       "title": "한국수어의 단어 재인 과정에서 나타나는 사람 및 아바타 수어 영상에 대한 정보처리 양상 비교 연구",
-      "date": "February 2023",
-      "type": "Talk",
+      "date": "16–17 February 2023",
+      "type": "Oral presentation",
       "authors": "이은찬, 백현아, 최원일",
-      "venue": "2023 한국 인지 및 생물 심리학회 연차 학술대회",
+      "venue": "2023 Annual Meeting of the Korean Society for Cognitive and Biological Psychology",
+      "location": "Baekyang Hall, Yonsei University, Seoul, Korea",
       "links": []
     }
   ],
@@ -161,41 +164,52 @@
     {
       "title": "Investigation of the Electronic Thermal Conductivity of Iron in the Warm Dense Matter Regime",
       "field": "Plasma physics",
-      "date": "11–16 October 2026",
-      "type": "Conference abstract",
+      "date": "14 October 2026",
+      "type": "Poster",
       "role": "Co-author",
       "authors": "Eman Elgizawi, Gyusang Lee, Changhoo Lee, Kyungbae Lee, Sang Han Park, Gyeongbo Kang, Abhishek Katoch, Beomsuk Kwon, Eunchan Lee, Gisu Park, Hyeongi Choi, and Byoung Ick Cho",
       "presenter": "Eman Elgizawi",
-      "venue": "10th Asia-Pacific Conference on Plasma Physics (AAPPS-DPP 2026), BPEX, Busan, Korea",
-      "links": [{ "label": "Abstract (PDF)", "url": "https://www.aappsdpp.org/DPP2026/html/3contents/pdf/A5610.pdf" }]
+      "venue": "10th Asia-Pacific Conference on Plasma Physics (AAPPS-DPP 2026)",
+      "location": "BPEX, Busan, Korea",
+      "links": [
+        { "label": "Abstract (PDF)", "url": "https://www.aappsdpp.org/DPP2026/html/3contents/pdf/A5610.pdf" },
+        { "label": "Poster program (L1P-10)", "url": "https://www.aappsdpp.org/DPP2026/html/3contents/poster2026.html" }
+      ]
     },
     {
       "id": "low-frequency-instrumentation-iswi",
       "field": "Radio astronomy",
       "title": "Low-Frequency Radio Astronomy Instrumentation in Korea",
-      "date": "7–11 September 2026",
+      "date": "9 September 2026",
       "type": "Poster",
       "role": "Co-author",
       "authors": "Junhan Kim, Jiwon Jang, Eunchan Lee, and Thanawat Nakmorn",
+      "presenter": "Junhan Kim",
       "shortVenue": "UN/Republic of Korea ISWI Workshop",
-      "venue": "United Nations/Republic of Korea Workshop on the International Space Weather Initiative, Glad Hotel Yeouido, Seoul, Korea",
-      "links": []
+      "venue": "United Nations/Republic of Korea Workshop on the International Space Weather Initiative (ISWI)",
+      "location": "GLAD Hotel Yeouido, Seoul, Korea",
+      "links": [
+        { "label": "Program (Poster 21)", "url": "https://www.unoosa.org/unoosa/uploads/documents/pdf/psa/activities/2026/ISWI2026/Progamme_ISWI_2026_Final.pdf" },
+        { "label": "Book of abstracts (p. 47)", "url": "https://www.unoosa.org/unoosa/uploads/documents/pdf/psa/activities/2026/ISWI2026/UN_RoK_ISWI_2026_-_Book_of_abstracts_2026_09_07.pdf" }
+      ]
     },
     {
       "title": "Frustrated Brunel heating by relativistic gyromagnetic effects in ultra-intense laser-matter interactions",
       "field": "Plasma physics",
       "date": "20 November 2025",
-      "type": "Oral conference contribution",
+      "type": "Oral presentation",
       "role": "Co-author",
       "authors": "Kyungbae Lee, Changhoo Lee, Jeongwoo Nam, Hyeonjin Lee, Gyusang Lee, Janghyup Sohn, Elgizawi Eman, Eunchan Lee, Leejin Bae, Chul Min Kim, and Byoung-ick Cho",
       "presenter": "Kyungbae Lee",
-      "venue": "67th Annual Meeting of the APS Division of Plasma Physics, abstract TO07.00008",
-      "links": [{ "label": "Abstract", "url": "https://meetings-archive.aps.org/dpp/2025/to07/8/" }]
+      "venue": "67th Annual Meeting of the APS Division of Plasma Physics",
+      "location": "Long Beach Convention Center, Long Beach, CA, USA",
+      "links": [{ "label": "Abstract TO07.00008", "url": "https://meetings-archive.aps.org/dpp/2025/to07/8/" }]
     }
   ],
   "books": [
     {
       "title": "지스트의 온도",
+      "language": "In Korean",
       "authors": "이은찬, 심수연, 김현아, 최승규, 윤세림, 이수민",
       "year": "2023",
       "venue": "퍼플 · ISBN 9788924119091",
@@ -285,7 +299,7 @@
     { "title": "ATNF Radio School", "period": "1–5 June 2026", "institution": "CSIRO / ATNF · Online", "links": [] }
   ],
   "service": [
-    { "title": "Local Organizing Committee, LAMBDA-Korea Mini-workshop", "period": "27 October 2026", "institution": "KAIST, Daejeon", "links": [] },
-    { "title": "Local Organizing Committee, SKA Korea Summer Workshop", "period": "19–21 August 2026", "institution": "KAIST, Daejeon", "links": [{ "label": "Committee", "url": "https://sites.google.com/view/ska-korea/meetings/aug-2026-ska-korea-summer-workshop" }] }
+    { "title": "Local Organizing Committee, LAMBDA-Korea Mini-Workshop", "period": "27 October 2026", "institution": "KAIST, Daejeon, Korea", "links": [] },
+    { "title": "Local Organizing Committee, 2026 SKA Korea Summer Workshop", "period": "19–21 August 2026", "institution": "KAIST, Daejeon, Korea", "links": [{ "label": "Committee", "url": "https://sites.google.com/view/ska-korea/meetings/aug-2026-ska-korea-summer-workshop" }] }
   ]
 }

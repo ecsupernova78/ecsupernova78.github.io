@@ -62,6 +62,11 @@ export async function readProfile({ production = false } = {}) {
         requireText(item.field, `${key}[${index}].field`);
         requireText(item.authors, `${key}[${index}].authors`);
       }
+      if (['talks', 'conferenceContributions'].includes(key)) {
+        for (const field of ['date', 'type', 'venue', 'location']) {
+          requireText(item[field], `${key}[${index}].${field}`);
+        }
+      }
       if (item.contributions) {
         if (!Array.isArray(item.contributions)) errors.push(`${key}[${index}].contributions must be an array.`);
         else for (const contribution of item.contributions) {
@@ -229,7 +234,7 @@ function research(profile) {
     return section(`research-${index + 1}`, escape(item.title), `
       ${item.focus ? `<h3 class="research-focus">${escape(item.focus)}</h3>` : ''}
       ${paragraphs([item.description, ...(item.details || [])])}
-      ${related.length ? `<div class="related-work"><h3>Related presentations</h3><ul>${related.map(talk => `<li>${link(`talks.html#presentation-${talk.id}`, talk.title)}<span>${talk.status ? `${escape(talk.status)} · ` : ''}${dateMarkup(talk.date)}${talk.shortVenue ? ` · ${escape(talk.shortVenue)}` : ''}${talk.role ? ` · ${escape(talk.role)}` : ''}</span></li>`).join('')}</ul></div>` : ''}
+      ${related.length ? `<div class="related-work"><h3>Related presentations</h3><ul>${related.map(talk => `<li>${link(`talks.html#presentation-${talk.id}`, talk.title)}<span>${talk.status ? `${escape(talk.status)} · ` : ''}${dateMarkup(talk.date)} · ${escape(talk.shortVenue || talk.venue)}${talk.role ? ` · ${escape(talk.role)}` : ''}</span></li>`).join('')}</ul></div>` : ''}
       ${links(item.links)}
     `);
   }).join('');
@@ -258,10 +263,11 @@ function presentationList(items, { cv = false, showField = false } = {}) {
   return `<ul class="entry-list${cv ? ' cv-list' : ''}">${items.map(item => {
     const byline = `<p class="authors">${ownName(item.authors)}</p>`;
     const collapseAuthors = !cv && item.role && item.authors.length > 100;
-    const meta = [dateMarkup(item.date), showField && escape(item.field), item.role && escape(item.role), escape(item.type)];
+    const meta = [dateMarkup(item.date), escape(item.type), item.role && escape(item.role), showField && escape(item.field)];
     return `<li${!cv && item.id ? ` id="presentation-${escape(item.id)}"` : ''}>
       <p class="entry-meta">${item.status ? `<strong class="entry-status">${escape(item.status)}</strong> · ` : ''}${meta.filter(Boolean).join(' · ')}</p>
-      <h3>${escape(item.title)}</h3>${collapseAuthors ? '' : byline}<p>${escape(item.venue)}</p>
+      <h3>${escape(item.title)}</h3>${collapseAuthors ? '' : byline}
+      <p class="venue">${escape(item.venue)} · ${escape(item.location)}</p>
       ${item.presenter ? `<p class="entry-description">Presented by ${escape(item.presenter)}.</p>` : ''}
       ${collapseAuthors ? `<details class="author-details"><summary>Authors</summary>${byline}</details>` : ''}
       ${cv ? '' : links(item.links)}
@@ -272,8 +278,8 @@ function presentationList(items, { cv = false, showField = false } = {}) {
 function books(profile) {
   if (!profile.books.length) return '';
   return section('books', 'Books', `<ul class="entry-list">${profile.books.map(item => `<li>
-    <p class="entry-meta">${dateMarkup(item.year)}</p><h3>${escape(item.title)}</h3>
-    <p class="authors">${ownName(item.authors)}</p><p>${escape(item.venue)}</p>${links(item.links)}
+    <p class="entry-meta">${dateMarkup(item.year)}${item.language ? ` · ${escape(item.language)}` : ''}</p><h3>${escape(item.title)}</h3>
+    <p class="authors">${ownName(item.authors)}</p><p class="venue">${escape(item.venue)}</p>${links(item.links)}
   </li>`).join('')}</ul>`);
 }
 
