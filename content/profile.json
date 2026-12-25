@@ -220,7 +220,7 @@
     {
       "title": "Mutual Sky",
       "subtitle": "공통하늘",
-      "description": "Mutual Sky finds when radio telescopes at different sites can observe the same source. It plots source altitude over time, searches catalogs for targets and displays the BURSTT field of view.",
+      "description": "To plan a VLBI observation, search radio catalogs for a target and compare its elevation at each station. Mutual Sky highlights the times when the target is above the chosen elevation limit at every station. It also maps BURSTT’s field of view.",
       "cvDescription": "Built a web tool to calculate common observing windows across multiple sites. Added catalog search, source elevation plots, and BURSTT field-of-view maps.",
       "links": [
         { "label": "Open Mutual Sky", "url": "https://mutual-visibility-260811.onrender.com/" }
