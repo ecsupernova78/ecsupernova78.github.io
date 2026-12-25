@@ -79,6 +79,8 @@ def main():
     pdfmetrics.registerFontFamily('Serif', normal='Serif', bold='SerifBold', italic='SerifItalic', boldItalic='SerifBoldItalic')
     pdfmetrics.registerFontFamily('Korean', normal='Korean', bold='KoreanBold', italic='Korean', boldItalic='KoreanBold')
     p = json.loads((ROOT/'content/profile.json').read_text(encoding='utf-8'))
+    def in_field(key):
+        return [item for item in p.get(key, []) if item.get('field') == p['cv']['field']]
     output = args.output.resolve()
     if not output.is_relative_to(ROOT/'output/pdf') or output.suffix != '.pdf':
         raise ValueError('Output must be a PDF inside output/pdf/.')
@@ -135,6 +137,9 @@ def main():
             parts.append(para(item['institution']))
         if item.get('description'):
             parts.append(para(item['description']))
+        for part in item.get('contributions', []):
+            parts.append(Spacer(1, 4))
+            parts.append(para(f"<b>{text(part['project'])}</b> · {text(part['work'])}", markup=True))
         if item.get('links'):
             parts.append(linked(item['links']))
         block(parts)
@@ -151,17 +156,29 @@ def main():
     heading('Research experience')
     for item in p['experience']:
         entry(item)
-    heading('Publications')
-    subheading('Journal articles')
-    for item in p['publications']:
-        block([para(f"{authors(item['authors'])}. ({text(item['year'])}). <b>{text(item['title'])}</b>.",markup=True), para(f"<i>{text(item['venue'])}</i>. In Korean.",markup=True), linked(item['links'])])
-    if p.get('books'):
+    if p.get('software'):
+        heading('Research software')
+        for item in p['software']:
+            label = href(item['links'][0]['url'], item['title']) if item.get('links') else text(item['title'])
+            block([para(f"<b>{label}</b>", markup=True), para(item['description'])])
+    articles, books = in_field('publications'), in_field('books')
+    if articles or books:
+        heading('Publications')
+    if articles:
+        subheading('Journal articles')
+        for item in articles:
+            parts = [para(f"{authors(item['authors'])}. ({text(item['year'])}). <b>{text(item['title'])}</b>.", markup=True), para(f"<i>{text(item['venue'])}</i>. {text(item.get('language'))}", markup=True)]
+            if item.get('links'):
+                parts.append(linked(item['links']))
+            block(parts)
+    if books:
         subheading('Books')
-        for item in p['books']:
+        for item in books:
             block([para(f"{authors(item['authors'])}. ({text(item['year'])}). <b>{text(item['title'])}</b>. {text(item['venue'])}.",markup=True)])
-    heading('Conferences')
-    subheading('Talks and posters')
-    for item in p['talks']:
+    talks, contributions = in_field('talks'), in_field('conferenceContributions')
+    if talks or contributions:
+        heading('Presentations')
+    for item in talks:
         parts = [dated_row(f"<b>{text(item['title'])}</b>",item['date'])]
         detail = f"{item['status']} | " if item.get('status') else ''
         parts.append(para(detail+item['type'],'meta'))
@@ -171,8 +188,9 @@ def main():
         if item.get('links'):
             parts.append(linked(item['links']))
         block(parts)
-    subheading('Co-authored conference contributions', separated=True)
-    for item in p['conferenceContributions']:
+    if contributions:
+        subheading('Co-authored conference contributions', separated=True)
+    for item in contributions:
         names = item['authors']
         parts = [dated_row(f"<b>{text(item['title'])}</b>",item['date']), para(authors(names),markup=True), para(f"{item['type']} | Co-author",'meta'), para(item['venue'])]
         if item.get('presenter'):
@@ -180,15 +198,18 @@ def main():
         if item.get('links'):
             parts.append(linked(item['links']))
         block(parts)
-    heading('Teaching experience')
+    heading('Teaching')
     pending_heading.extend([para('<i>Teaching Assistant</i>',markup=True),Spacer(1,3)])
     for item in p['teaching']:
         course = item['title'].removeprefix('Teaching Assistant, ')
         block([dated_row(f"<b>{text(item['institution'])}</b> - {text(course)}",item['period'])],after=3)
-    heading('Honors and scholarships')
+    heading('Honors & awards')
     for item in p['awards']:
         entry(item)
-    heading('Schools and workshops')
+    heading('Academic service')
+    for item in p['service']:
+        entry(item)
+    heading('Radio astronomy training')
     for item in p['training']:
         label = f"<b>{text(item['title'])}</b>"
         if item.get('institution'):
@@ -197,16 +218,6 @@ def main():
         if item.get('links'):
             parts.append(linked(item['links']))
         block(parts,after=5)
-    if p.get('academicActivities'):
-        heading('Meetings and academic activities')
-        for item in p['academicActivities']:
-            parts = [dated_row(f"<b>{text(item['title'])}</b>",item['period'])]
-            if item.get('institution'):
-                parts.append(para(item['institution']))
-            block(parts,after=5)
-    heading('Service and editorial work')
-    for item in p['service']:
-        entry(item)
 
     document = BaseDocTemplate(str(output), pagesize=letter, rightMargin=MARGIN, leftMargin=MARGIN, topMargin=39, bottomMargin=40, title='Eunchan Lee - Curriculum Vitae',author='Eunchan Lee',subject='Academic CV')
     # Explicit zero padding keeps right-aligned dates on the same margin as

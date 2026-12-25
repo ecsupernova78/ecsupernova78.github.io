@@ -1,6 +1,13 @@
 # Academic record sources
 
-Content checked on 5 December 2026. This file records provenance for future edits and is not part of the deployed website.
+Last reviewed on 25 December 2026. This file records provenance for future edits and is not part of the deployed website. Later reviews supersede earlier entries.
+
+## Radio astronomy CV review, 25 December 2026
+
+- The web and PDF CVs cover low-frequency VLBI, fast radio bursts, instrumentation and observing software. They include five presentations by Eunchan Lee or with a co-presenter and one co-authored radio poster. Two papers, one book and three contributions in other fields remain on the separate Publications and Talks pages.
+- [ObsCAL News](https://astro.kaist.ac.kr/news) confirms the poster at the 2026 International GHUB Symposium on 10 December at Andaz Seoul Gangnam. This replaces the preliminary dates, venue and scheduled status. The [KAIST–ATNF project log](https://astro.kaist.ac.kr/kaist-atnf-g-hub) also confirms the poster and the planned status of the Korean station.
+- The 4–6 December entry in [ObsCAL News](https://astro.kaist.ac.kr/news) identifies Eunchan as a team member who helped expand the BURSTT-Pyeongchang array from 16 to 32 antennas. This contribution belongs under research experience.
+- Omit attendance-only meetings, trips, unrelated internships, non-degree coursework and editorial work. Retain formal LOC duties, physics and astrophysics teaching, the NRF scholarship and three specialist schools (KASI Radio, ALMA and ATNF). The four proposed studies remain under Ongoing projects.
 
 ## User-supplied CV
 

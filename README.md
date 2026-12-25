@@ -21,13 +21,21 @@ node scripts/build.mjs
 
 ## 페이지 구성
 
-- `/`: 이름, 소속, 소개, 이메일과 학술 프로필
-- `/research.html`: 연구 관심사와 Mutual Visibility 소프트웨어
-- `/publications.html`: 학술지 논문과 저서
-- `/talks.html`: 발표·포스터와 공동저자 학회 실적
-- `/cv.html`: 학력·경력·논문·발표·교육·수상·봉사·학교·언어 및 전체 PDF CV
+- `/`에는 이름, 소속, 연구 소개, 이메일과 학술 프로필을 표시합니다.
+- `/research.html`에 LAMBDA-Korea와 BURSTT-Pyeongchang, 진행 중인 연구, 관측 계획 도구 Mutual Sky를 소개합니다.
+- `/publications.html`은 다른 분야를 포함해 확인된 학술지 논문과 저서를 보존합니다.
+- `/talks.html`은 전파천문학 발표와 공저 기여를 먼저 보여 주고 다른 분야의 발표를 별도로 모읍니다.
+- `/cv.html`과 다운로드 PDF는 같은 기준으로 선별한 전파천문학 연구 이력입니다.
 
 상단 메뉴는 별도 HTML 페이지로 연결됩니다. 각 페이지는 직접 접속하거나 새로고침할 수 있고 현재 메뉴가 표시됩니다. 새 페이지를 추가할 때는 `scripts/site.mjs`의 `sitePages()`에 등록하면 메뉴·빌드·사이트맵·링크 검증에 함께 반영됩니다.
+
+## 연구용 CV 검수 기준
+
+1. **분야 관련성**을 먼저 봅니다. 저주파 VLBI, SKA-Low, FRB 관측, 전파망원경과 관측 소프트웨어를 우선합니다. 학력은 학위과정 위주로, 교육·장학 이력은 물리학과 천문학 연구 경력을 뒷받침하는 항목으로 한정합니다.
+2. **본인의 역할**이 드러나야 합니다. 관측 준비, 보정, 상관 처리, 장비 증설처럼 직접 한 일을 프로젝트 아래에 씁니다. 단순 출장, 기관 방문, 회의 참석은 제외합니다. 발표, 공저, 조직위원 활동은 각각 구분합니다.
+3. **교육 이력**은 전파 관측과 직접 관련된 전문학교만 선별합니다. 같은 행사에 발표나 운영 기록이 있으면 별도로 참석 이력을 덧붙이지 않습니다.
+4. **실적과 진행 상태**를 구분합니다. 연구 계획과 분석 주제는 Research의 Ongoing projects에 둡니다. 발표가 실제로 진행됐는지, 발표자·저자 순서·발표일·장소가 맞는지 본인 확인과 공식 기록으로 대조합니다.
+5. **공개 전** 웹과 PDF의 항목, 날짜, 저자 순서와 본인 이름 강조를 대조합니다. PDF의 모든 쪽을 렌더링하고 375px과 1440px 화면에서 다섯 페이지의 가로 넘침, 콘솔 오류, 메뉴와 발표 링크를 확인합니다. 배포 후 공개 파일과 빌드 결과를 비교합니다.
 
 ## 내용 수정
 
@@ -37,18 +45,18 @@ node scripts/build.mjs
 - `introduction`, `about`: 소개. HTML을 넣지 않는 일반 텍스트입니다.
 - `research`: 연구 프로젝트와 관측 주제. `title`, `focus`, `description`, `details`(추가 문단), `links`를 사용합니다. `relatedTalks`에는 `talks[].id` 또는 `conferenceContributions[].id`를 적으면 발표 페이지의 해당 항목으로 연결됩니다. `shortVenue`는 관련 발표 링크 옆의 짧은 행사명입니다.
 - `ongoingProjects`: 연구 계획·분석 단계의 주제 목록. 각 항목의 `title`을 Research의 Ongoing projects에 표시하며, 논문 실적이나 CV 목록에는 포함하지 않습니다.
-- `publications`, `talks`: 확인된 논문과 발표를 추가하면 메뉴와 본문에 자동으로 나타납니다. 빈 목록은 표시하지 않습니다.
+- 논문과 발표에는 `field`와 `authors`를 적습니다. 웹과 PDF의 CV에는 `publications`, `books`, `talks`, `conferenceContributions` 중 `field`가 `cv.field`(현재 `Radio astronomy`)와 일치하는 항목만 실립니다. 빈 섹션은 표시하지 않습니다.
+- `experience[].contributions`의 각 항목에 `project`와 `work`를 적습니다. `software`에는 관측 도구의 용도와 실제 서비스 주소를 넣습니다.
 - `profiles`: Google Scholar, ORCID, NASA ADS, GitHub 주소. 없는 링크는 숨깁니다.
 - `email`: 홈페이지에 공개할 이메일
 - `portrait`: 사진을 `assets/images/`에 넣고 `src`, `alt`, 필요하면 `caption`을 지정합니다. 사진이 없으면 사진 없는 문서형 구성을 사용합니다.
 - `cv`: PDF를 `assets/documents/`에 넣고 `url`에 파일 경로를 적습니다. 예: `assets/documents/eunchan-lee-cv.pdf`. `note`에 파일의 범위를 명시할 수 있습니다. 웹과 PDF에는 갱신 날짜를 표시하지 않습니다.
 - `education`, `experience`, `awards`: CV 페이지에 표시할 이력. 없는 날짜나 실적은 추정하지 않습니다.
-- `teaching`, `training`, `service`, `books`: 조교 활동, 학교·워크숍 참여, 학술·편집 활동, 저서 이력
+- `teaching`, `training`, `service`, `books`는 각각 조교 활동, 전파천문학 전문교육, 학술 봉사, 저서를 담습니다.
 - `conferenceContributions`: 공동저자 학회 실적. 발표자가 확인된 항목은 별도로 표시하며 학술지 논문과 구분합니다.
 - `talks[].status`: `Scheduled`를 사용하면 예정 발표임을 표시합니다. 날짜가 지났다는 이유로 발표 완료로 자동 변경하지 않습니다.
 - `talks[].id`, `conferenceContributions[].id`: 다른 페이지에서 특정 발표를 가리킬 때 사용하는 고유 영문 ID. 한 번 공개한 ID는 유지합니다.
 - `talks[].authors`, `conferenceContributions[].authors`: 발표에 기재된 순서의 전체 저자 명단. CV 웹페이지와 PDF에서 본인 이름을 굵게 표시합니다.
-- `academicActivities`: 발표 실적과 별도로 기록하는 회의·연구실 학술 활동 참여. 연구 방문과 현장 측정은 `experience`, 학교는 `training`에서 관리합니다.
 - `site.updated`: 확인된 내용을 수정한 날짜
 
 항목 작성 예시는 [content/EXAMPLES.md](content/EXAMPLES.md)에 있습니다. 실제 논문·학위·실적 대신 예시를 공개하지 마세요.
@@ -91,7 +99,7 @@ GitHub 공식 문서: [GitHub Pages](https://docs.github.com/en/pages/getting-st
 - 이메일, ORCID, Google Scholar 및 GitHub 계정: 2026-12-04 사용자 제공·확인.
 - 논문 두 편: 사용자가 본인 논문이라고 확인했으며, 서지정보는 [2025년 KCI 기록](https://www.kci.go.kr/kciportal/landing/article.kci?arti_id=ART003209899)과 [2023년 KCI 기록](https://www.kci.go.kr/kciportal/landing/article.kci?arti_id=ART003030665)으로 검증했습니다. 공식 영문 제목을 사용하되 2025년 기록의 `Confessionin` 붙임 표기만 `Confession in`으로 바로잡았습니다. 공저자 이름과 저널명은 원문 표기를 보존합니다.
 - 학력·경력·조교·수상·학교·저서 이력은 사용자가 제공한 2025년 11월 CV를 바탕으로 반영했습니다. 현재 소속은 사용자가 확인한 KAIST 석박통합과정입니다.
-- 학회 초록 두 건, 사용자가 복사해 준 연구실 행사 기록, 공개 학회 프로그램을 반영했습니다. 자세한 근거와 아직 확인하지 못한 종료일은 [콘텐츠 근거](content/SOURCES.md)에 기록합니다.
+- 학회 초록, 사용자가 제공한 연구실 행사 기록, 공개 학회 프로그램과 ObsCAL 소식을 대조했습니다. 출처와 선별 근거는 [콘텐츠 근거](content/SOURCES.md)에 기록합니다.
 - 사진은 제공받은 후 반영합니다.
 
 외부 분석 스크립트나 방문자 추적, 외부 폰트 호출을 추가하지 않았습니다.

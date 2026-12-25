@@ -1,7 +1,7 @@
 import { readFile, stat } from 'node:fs/promises';
 import path from 'node:path';
 import { build } from './build.mjs';
-import { output, sitePages } from './site.mjs';
+import { escape as escapeHtml, output, sitePages } from './site.mjs';
 
 try {
   const profile = await build();
@@ -39,8 +39,22 @@ try {
     if (!profile.site.draft && html.includes('Working draft')) failures.push(`${name}: published page contains draft notice.`);
   }
   if (/<section[^>]*id="(?:research|publications|talks|software)"/.test(pages.get('index.html'))) failures.push('Home should contain only the profile introduction.');
+  // Check the rendered selection separately from the full bibliographic record.
+  const cv = pages.get('cv.html') || '';
+  for (const [section, records] of [
+    ['publications', [...profile.publications, ...profile.books]],
+    ['presentations', [...profile.talks, ...profile.conferenceContributions]]
+  ]) {
+    const expected = records.filter(item => item.field === profile.cv.field);
+    const fragment = cv.split(`id="${section}"`)[1]?.split('</section>')[0];
+    const headings = [...(fragment || '').matchAll(/<h3>(.*?)<\/h3>/gs)].map(match => match[1]);
+    if (Boolean(fragment) !== Boolean(expected.length) || headings.length !== expected.length ||
+        expected.some((item, index) => headings[index] !== escapeHtml(item.title))) {
+      failures.push(`cv.html: ${section} must contain only the ${profile.cv.field} records in profile order.`);
+    }
+  }
   if (failures.length) throw new Error(failures.join('\n'));
-  console.log('Passed: content validation, generated pages, unique headings/IDs, local links, anchors, assets, and draft metadata.');
+  console.log('Passed: content validation, CV selection, generated pages, unique headings/IDs, local links, anchors, assets, and draft metadata.');
 } catch (error) {
   console.error(error.message);
   process.exitCode = 1;

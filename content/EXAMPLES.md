@@ -7,6 +7,7 @@
 ```json
 {
   "title": "확인된 논문 제목",
+  "field": "Radio astronomy",
   "authors": "논문의 실제 저자 순서",
   "year": "2026",
   "venue": "저널, 권, 페이지 또는 논문 번호",
@@ -19,13 +20,15 @@
 }
 ```
 
-논문 상태는 실제 상태에 맞춰 `Published`, `Accepted`, `Submitted`, `In preparation` 등으로 구분합니다. 링크가 없는 항목은 넣지 않습니다. BibTeX는 펼쳐서 읽고 복사할 수 있습니다.
+논문 상태는 확인된 단계에 맞춰 기재합니다. 아직 원고가 없는 계획이나 분석은 `ongoingProjects`에만 넣습니다. 논문과 발표의 `field`에는 실제 분야를 적습니다. `cv.field`와 일치하는 항목만 연구용 CV에도 실립니다.
 
 ## 발표
 
 ```json
 {
   "title": "발표 제목",
+  "field": "Radio astronomy",
+  "authors": "발표에 기재된 순서대로 적은 전체 저자 명단",
   "date": "October 2026",
   "type": "Talk",
   "venue": "학회 이름과 장소",
